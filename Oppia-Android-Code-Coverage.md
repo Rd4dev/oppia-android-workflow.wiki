@@ -2,8 +2,7 @@
 
 - [Overview](#overview)
 - [Understanding code coverage](#understanding-code-coverage)
-  - [Code coverage Report](#code-coverage-report)
-- [Why is Code Coverage Important?](#oppia-project-organization-for-tests)
+- [Why is Code Coverage Important?](#why-is-code-coverage-important)
 - [How to use the code coverage tool?](#testing-recyclerviews-at-specific-positions)
   - [Code Coverage in CI Environment](#recyclerviewactions)
   - [Code Coverage in local Development](#recyclerviewmatcher)
@@ -14,7 +13,7 @@
 In software engineering, code coverage, also called test coverage, is a percentage measure of the degree to which the source code of a program is executed when a particular test suite is run. A program with high code coverage has more of its source code executed during testing, which suggests it has a lower chance of containing undetected software bugs compared to a program with low code coverage. 
 
 # Understanding code coverage
-Code coverage measures the extent to which your code is tested when you run your tests. It indicates whether all parts of your code are examined to ensure they function correctly.
+Code coverage measures the extent to which the code is tested by the automated tests. It indicates whether all parts of the code are examined to ensure they function correctly.
 
 Let's take a look at how code coverage works with a simple Kotlin function.
 
@@ -67,9 +66,9 @@ class checkSignTest {
 }
 ```
 
-# Code coverage Report
-## Visual Representation through HTML Reports
-With only a portion of the function's behaviour being tested the respective code coverage report
+# Why is code coverage important?
+1. Reduces Bugs
+
 
 _`testAction_withOneCondition_withSecondCondition_hasExpectedOutcome`_
 
