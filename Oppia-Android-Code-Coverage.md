@@ -1,11 +1,12 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [Understanding code coverage](#understanding-code-coverage)
+- [Understanding Code Coverage](#understanding-code-coverage)
 - [Why is Code Coverage Important?](#why-is-code-coverage-important)
-- [How to use the code coverage tool?](#testing-recyclerviews-at-specific-positions)
-  - [Code Coverage in CI Environment](#recyclerviewactions)
-  - [Code Coverage in local Development](#recyclerviewmatcher)
+- [How to use the code coverage tool?](#how-to-use-the-code-coverage-tool)
+  - [CI-Pull Request Environment](#continuous-integration-checks-on-pull-requests)
+    - [Understanding the CI Coverage Report](#understanding-the-ci-coverage-report)
+  - [Local Development Environment](#local-command-line-interface-tools)
     - [Generating Html Reports](#generating-html-reports)
 - [Limitations of the code coverage tool](#tips-to-run-test-cases-in-both-espresso-and-robolectric)
 
@@ -83,5 +84,85 @@ Striving for high code coverage encourages to write tests for all parts of the c
 Achieving a high percentage of code coverage gives confidence in the quality of the code. It also helps in maintaining a high standard of code quality over time.
 
 #
-**The Goal is to reach 100% Code Coverage.**
+>The ultimate Goal is to reach 100% Code Coverage.
 #
+
+# How to use the code coverage tool?
+
+Oppia supports code coverage analysis through two primary methods:
+1. Continuous Integration (CI) Checks on Pull Requests (PRs)
+2. Local Command-Line Interface (CLI) Tools
+
+## 1. Continuous Integration Checks on Pull Requests
+
+Once a pull request (PR) is created, the Continuous Integration (CI) system automatically triggers a coverage check on all modified files. The coverage checks are initiated only after the unit tests have successfully passed.
+
+![image](https://github.com/user-attachments/assets/728071ae-992b-4847-aa8c-d179bbc922df)
+
+Following the completion of the coverage analysis, a detailed coverage analysis report is uploaded as a comment on your PR.
+Let's look at a sample coverage report to understand the details it provides.
+
+## Coverage Report
+
+### Results
+Number of files assessed: 5 <br>
+Overall Coverage: **94.26%** <br>
+Coverage Analysis: **FAIL** :x: <br>
+##
+
+### Failure Cases
+
+| File | Failure Reason |
+|------|----------------|
+| File.kt | No appropriate test file found for File.kt. |
+
+### Failing coverage
+
+| File | Coverage | Lines Hit | Status | Min Required |
+|------|:--------:|----------:|:------:|:------------:|
+| <details><summary>RunCoverage.kt</summary>scripts/src/java/org/oppia/android/scripts/coverage/RunCoverage.kt</details> | 51.38% | 148 / 288 | :x: | 70% |
+| <details><summary>MathModel.kt</summary>utility/src/main/java/org/oppia/android/util/parser/math/MathModel.kt</details> | 77.78% | 7 / 9 | :x: | 80% _*_ |
+| <details><summary>MultipleChoiceInputModule.kt</summary>domain/src/main/java/org/oppia/android/domain/classify/rules/multiplechoiceinput/MultipleChoiceInputModule.kt</details> | 10.00% | 1 / 10 | :x: | 30% _*_ |
+
+>**_*_** represents tests with custom overridden pass/fail coverage thresholds
+
+### Passing coverage
+
+<details>
+<summary>Files with passing code coverage</summary><br>
+
+| File | Coverage | Lines Hit | Status | Min Required |
+|------|:--------:|----------:|:------:|:------------:|
+| <details><summary>MathTokenizer.kt</summary>utility/src/main/java/org/oppia/android/util/math/MathTokenizer.kt</details> | 94.26% | 197 / 209 | :white_check_mark: | 70% |
+</details>
+
+### Exempted coverage
+<details><summary>Files exempted from coverage</summary> <br>
+<details><summary>ActivityComponent.kt</summary>app/src/main/java/org/oppia/android/app/activity/ActivityComponent.kt</details>
+<details><summary>TestExemptedFile.kt</summary>app/src/main/java/org/oppia/android/app/activity/TestExemptedFile.kt</details>
+<details><summary>SourceIncompatible.kt</summary>app/src/main/java/org/oppia/android/app/activity/SourceIncompatible.kt</details>
+</details>
+
+#
+
+## Understanding the CI Coverage Report
+
+The coverage report header provides an overview of the coverage analysis:
+
+### Overview Section
+
+#
+
+### Results
+Number of files assessed: 5 <br>
+Overall Coverage: **94.26%** <br>
+Coverage Analysis: **FAIL** :x: <br>
+
+#
+
+- **Number of Files Assessed:** <br>This shows how many Kotlin files are included in the coverage analysis. Files with other extensions, such as .xml, .json, or .md, are excluded from this analysis.
+
+- **Overall Coverage:** <br>This reflects the average code coverage percentage for the files modified in the current pull request. It provides a snapshot of how thoroughly the new code is tested.
+
+- **Coverage Analysis:** <br>This indicates whether the pull request passes the coverage analysis. A check mark denotes a passing result, while an X mark indicates a failure.
+
