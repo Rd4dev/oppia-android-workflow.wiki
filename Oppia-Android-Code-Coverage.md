@@ -4,8 +4,8 @@
 - [Understanding Code Coverage](#understanding-code-coverage)
 - [Why is Code Coverage Important?](#why-is-code-coverage-important)
 - [How to use the code coverage tool?](#how-to-use-the-code-coverage-tool)
-  - [CI-Pull Request Environment](#continuous-integration-checks-on-pull-requests)
-    - [Understanding the CI Coverage Report](#understanding-the-ci-coverage-report)
+  - [CI-Pull Request Environment](#1-continuous-integration-checks-on-pull-requests)
+    - [1.1 Understanding the CI Coverage Report](#understanding-the-ci-coverage-report)
   - [Local Development Environment](#local-command-line-interface-tools)
     - [Generating Html Reports](#generating-html-reports)
 - [Limitations of the code coverage tool](#tips-to-run-test-cases-in-both-espresso-and-robolectric)
@@ -97,9 +97,22 @@ Oppia supports code coverage analysis through two primary methods:
 
 Once a pull request (PR) is created, the Continuous Integration (CI) system automatically triggers a coverage check on all modified files. The coverage checks are initiated only after the unit tests have successfully passed.
 
+![image](https://github.com/user-attachments/assets/d6ff03cf-4d85-4a8b-87c7-f2c654646777)
+
+![image](https://github.com/user-attachments/assets/5539e45b-3552-4b68-ad8a-bf4f98321090)
+
+![image](https://github.com/user-attachments/assets/c8140ec1-0d82-4e31-b5e8-c171551181af)
+
 ![image](https://github.com/user-attachments/assets/728071ae-992b-4847-aa8c-d179bbc922df)
 
+![image](https://github.com/user-attachments/assets/9505377b-d858-4a27-816d-61e1f3805f98)
+
+![image](https://github.com/user-attachments/assets/6abc24c1-5bd7-4ffa-aaaa-703caf0595d2)
+
 Following the completion of the coverage analysis, a detailed coverage analysis report is uploaded as a comment on your PR.
+
+![image](https://github.com/user-attachments/assets/855aadb9-a0bd-401e-8a04-4b6551eb427e)
+
 Let's look at a sample coverage report to understand the details it provides.
 
 ## Coverage Report
@@ -145,11 +158,11 @@ Coverage Analysis: **FAIL** :x: <br>
 
 #
 
-## Understanding the CI Coverage Report
+## 1.1 Understanding the CI Coverage Report
 
 The coverage report header provides an overview of the coverage analysis:
 
-### Overview Section
+### 1. Report Overview Section
 
 #
 
@@ -166,3 +179,50 @@ Coverage Analysis: **FAIL** :x: <br>
 
 - **Coverage Analysis:** <br>This indicates whether the pull request passes the coverage analysis. A check mark denotes a passing result, while an X mark indicates a failure.
 
+### 2. Report Details Section
+
+#
+
+**2.a. Failure Cases**
+
+#
+
+**2.b. Failing coverages**
+
+#
+
+**2.c. Passing coverages**
+
+#
+
+**2.d. Exempted coverages**
+
+
+
+
+
+
+
+
+
+
+<br>
+<br>
+<br>
+
+---
+
+### Dump resources
+
+
+![image](https://github.com/user-attachments/assets/d6ff03cf-4d85-4a8b-87c7-f2c654646777)
+
+![image](https://github.com/user-attachments/assets/5539e45b-3552-4b68-ad8a-bf4f98321090)
+
+![image](https://github.com/user-attachments/assets/c8140ec1-0d82-4e31-b5e8-c171551181af)
+
+![image](https://github.com/user-attachments/assets/728071ae-992b-4847-aa8c-d179bbc922df)
+
+![image](https://github.com/user-attachments/assets/9505377b-d858-4a27-816d-61e1f3805f98)
+
+![image](https://github.com/user-attachments/assets/6abc24c1-5bd7-4ffa-aaaa-703caf0595d2)
