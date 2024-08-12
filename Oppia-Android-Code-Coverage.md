@@ -4,9 +4,9 @@
 - [Understanding Code Coverage](#understanding-code-coverage)
 - [Why is Code Coverage Important?](#why-is-code-coverage-important)
 - [How to use the code coverage tool?](#how-to-use-the-code-coverage-tool)
-  - [CI-Pull Request Environment](#1-continuous-integration-checks-on-pull-requests)
+  - [Continuous Itegration Checks on Pull Request](#1-continuous-integration-checks-on-pull-requests)
   - [Understanding the CI Coverage Report](#11-understanding-the-ci-coverage-report)
-  - [Local Development Environment](#local-command-line-interface-tools)
+  - [Local Command Line Interface Tools](#local-command-line-interface-tools)
   - [Understanding the Html Reports](#generating-html-reports)
 - [Limitations of the code coverage tool](#tips-to-run-test-cases-in-both-espresso-and-robolectric)
 
