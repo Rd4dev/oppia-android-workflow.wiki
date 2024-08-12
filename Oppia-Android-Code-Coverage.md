@@ -99,12 +99,11 @@ Once a pull request (PR) is created, the Continuous Integration (CI) system auto
 
 Note: The coverage checks are initiated only after the unit tests have successfully passed.
 
-![image](https://github.com/user-attachments/assets/c8140ec1-0d82-4e31-b5e8-c171551181af)
+![Screenshot (1596)](https://github.com/user-attachments/assets/5bacbb09-cf75-4811-b24c-84692f34916e)
 
 Following the completion of the coverage analysis, a detailed coverage analysis report will be uploaded as a comment on your PR.
 
-![image](https://github.com/user-attachments/assets/855aadb9-a0bd-401e-8a04-4b6551eb427e)
-
+![image](https://github.com/user-attachments/assets/f0b5ae9d-9e64-4431-b493-c35eae94d2c1)
 
 ## 1.1 Understanding the CI Coverage Report
 
@@ -350,7 +349,7 @@ Let's examine the coverage.html report located at coverage_reports/utility/src/m
 
 #
 
-- **File Path:** The location of the file within your project.
+- **File Path:** The relative path of the file to the oppia-android codebase.
 - **Coverage Percentage:** The percentage of code covered by tests.
 - **Line Coverage Data:** Details on the coverage of individual lines.
 - **Main Content:**
