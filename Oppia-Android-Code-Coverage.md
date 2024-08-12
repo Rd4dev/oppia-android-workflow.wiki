@@ -7,7 +7,7 @@
   - [CI-Pull Request Environment](#1-continuous-integration-checks-on-pull-requests)
   - [Understanding the CI Coverage Report](#understanding-the-ci-coverage-report)
   - [Local Development Environment](#local-command-line-interface-tools)
-  - [Generating Html Reports](#generating-html-reports)
+  - [Understanding the Html Reports](#generating-html-reports)
 - [Limitations of the code coverage tool](#tips-to-run-test-cases-in-both-espresso-and-robolectric)
 
 # Overview
@@ -325,34 +325,26 @@ One can provide more than one file path to do coverage analysis on the list of f
 bazel run //scripts:run_coverage -- $(pwd) utility/src/main/java/org/oppia/android/util/math/MathTokenizer.kt utility/src/main/java/org/oppia/android/util/parser/math/MathModel.kt
 ```
 
+Let's examine the coverage.html report located at coverage_reports/utility/src/main/java/org/oppia/android/util/math/MathTokenizer/coverage.html to understand its contents.
 
+Header Section: At the top of the report, you'll find information including:
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+![image](https://github.com/user-attachments/assets/b259ecf4-00ec-486c-a9cb-ebd911ffb76a)
 
----
+#
 
-### Dump resources
+File Path: The location of the file within your project.
+Coverage Percentage: The percentage of code covered by tests.
+Line Coverage Data: Details on the coverage of individual lines.
+Main Content:
 
+Visual Coverage Representation: The report visually highlights which lines are covered and which are not.
 
-![image](https://github.com/user-attachments/assets/d6ff03cf-4d85-4a8b-87c7-f2c654646777)
+![image](https://github.com/user-attachments/assets/32a31a91-6ba9-4b27-83ce-04f87e63249a)
 
-![image](https://github.com/user-attachments/assets/5539e45b-3552-4b68-ad8a-bf4f98321090)
+#
 
-![image](https://github.com/user-attachments/assets/c8140ec1-0d82-4e31-b5e8-c171551181af)
+- **Red Lines:** Indicate lines not covered by test cases.
+- **Green Lines:** Represent lines that are covered by test cases.
 
-![image](https://github.com/user-attachments/assets/728071ae-992b-4847-aa8c-d179bbc922df)
-
-![image](https://github.com/user-attachments/assets/9505377b-d858-4a27-816d-61e1f3805f98)
-
-![image](https://github.com/user-attachments/assets/6abc24c1-5bd7-4ffa-aaaa-703caf0595d2)
+This visual format helps you quickly identify areas of your code that may need additional testing.
