@@ -8,7 +8,7 @@
     - [Understanding the CI Coverage Report](#11-understanding-the-ci-coverage-report)
   - [Local Command Line Interface Tools](#2-local-command-line-interface-cli-tools)
     - [Understanding the Html Reports](#21-understanding-the-ci-coverage-report)
-- [Increasing Code Coverage Metrics](#increasing code coverage metrics)
+- [Increasing Code Coverage Metrics](#increasing-code-coverage-metrics)
 - [Limitations of the code coverage tool](#limitations-of-the-code-coverage-tool)
 
 # Overview
