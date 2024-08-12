@@ -300,9 +300,13 @@ With this report, you can review the coverage percentages for various files and 
 
 ## 2. Local Command-Line Interface (CLI) Tools
 
-While the CI check provides an overview of coverage, you might want to visualize how tests cover specific files locally, including which lines are covered and which are not. For this, Oppia's local command-line coverage tooling is useful. Follow these [Bazel setup instructions](https://github.com/oppia/oppia-android/wiki/Oppia-Bazel-Setup-Instructions) if Bazel isn't yet set up on your device:
+While the CI check provides an overview of coverage, you might want to visualize how tests cover specific files locally, including which lines are covered and which are not. For this, Oppia's local command-line coverage tooling is useful. 
+
+Note: Follow these [Bazel setup instructions](https://github.com/oppia/oppia-android/wiki/Oppia-Bazel-Setup-Instructions) if Bazel isn't yet set up on your device:
 
 Oppia Android allows you to generate coverage reports in HTML format using the command:
+
+### Run Coverage
 
 ```
 bazel run //scripts:run_coverage -- <path_to_root> <list_of_relative_path_to_files>
@@ -319,7 +323,7 @@ bazel run //scripts:run_coverage -- $(pwd) utility/src/main/java/org/oppia/andro
 
 By default, this will generate an HTML report in the coverage_reports directory. For the given file, the report will be saved as **coverage_reports/utility/src/main/java/org/oppia/android/util/math/MathTokenizer/coverage.html**
 
-One can provide more than one file path to do coverage analysis on the list of files like
+A list of files can be provided as an input to generate coverage reports for all the files.
 
 ```
 bazel run //scripts:run_coverage -- $(pwd) 
@@ -327,26 +331,33 @@ utility/src/main/java/org/oppia/android/util/math/MathTokenizer.kt
 utility/src/main/java/org/oppia/android/util/parser/math/MathModel.kt
 ```
 
+### Process Timeout
+
+The default wait time for a process to complete is 300 seconds (5 minutes). If the process does not finish within this period, you may encounter a "Process Did Not Finish Within Intended Time" error. To extend the wait time, you can modify the timeout setting by adding the flag --processTimeout=15 (The Time unit is minutes).
+
+## 2.1 Understanding the CI Coverage Report
+
 Let's examine the coverage.html report located at coverage_reports/utility/src/main/java/org/oppia/android/util/math/MathTokenizer/coverage.html to understand its contents.
 
-Header Section: At the top of the report, you'll find information including:
+**Header Section:** At the top of the report, you'll find information including:
 
-![image](https://github.com/user-attachments/assets/b259ecf4-00ec-486c-a9cb-ebd911ffb76a)
+![image](https://github.com/user-attachments/assets/08c4f0a0-51b5-4d8e-a2f3-ff13d8b6cb2f)
 
 #
 
-File Path: The location of the file within your project.
-Coverage Percentage: The percentage of code covered by tests.
-Line Coverage Data: Details on the coverage of individual lines.
-Main Content:
+- **File Path:** The location of the file within your project.
+- **Coverage Percentage:** The percentage of code covered by tests.
+- **Line Coverage Data:** Details on the coverage of individual lines.
+- **Main Content:**
 
 Visual Coverage Representation: The report visually highlights which lines are covered and which are not.
 
-![image](https://github.com/user-attachments/assets/32a31a91-6ba9-4b27-83ce-04f87e63249a)
+![image](https://github.com/user-attachments/assets/0e36fde3-639b-4874-b809-59d33827388d)
+
 
 #
 
 - **Red Lines:** Indicate lines not covered by test cases.
 - **Green Lines:** Represent lines that are covered by test cases.
 
-This visual format helps you quickly identify areas of your code that may need additional testing.
+These generated html reports are be used to identify areas of your code that may need additional testing.
