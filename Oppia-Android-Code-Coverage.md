@@ -67,6 +67,10 @@ class checkSignTest {
 }
 ```
 
+#
+>The ultimate Goal is to reach 100% Code Coverage.
+#
+
 # Why is code coverage important?
 ### 1. Minimizes the Risk of Bugs
 High code coverage means your code is thoroughly tested. This helps find and fix bugs early.
@@ -82,10 +86,6 @@ Striving for high code coverage encourages to write tests for all parts of the c
 
 ### 5. Provides Confidence in Code Quality
 Achieving a high percentage of code coverage gives confidence in the quality of the code. It also helps in maintaining a high standard of code quality over time.
-
-#
->The ultimate Goal is to reach 100% Code Coverage.
-#
 
 # How to use the code coverage tool?
 
@@ -239,7 +239,31 @@ The data presented includes:
 
 **2.c. Passing coverages**
 
+### Passing coverage
+
+<details open>
+<summary>Files with passing code coverage</summary><br>
+
+| File | Coverage | Lines Hit | Status | Min Required |
+|------|:--------:|----------:|:------:|:------------:|
+| <details><summary>Pass.kt</summary>utility/src/main/java/org/oppia/android/util/Pass.kt</details> | 94.26% | 197 / 209 | :white_check_mark: | 70% |
+</details>
+
 #
+
+This section highlights files that have met the minimum coverage requirements. Files with overridden coverage thresholds are marked with an asterisk (*), and their specific required percentages are provided. 
+
+These files have meet their overridden minimum coverage to achieve a passing status. 
+
+For a complete list of files with overridden coverage thresholds, refer to the [test_file_exemptions.textproto](https://github.com/oppia/oppia-android/blob/develop/scripts/assets/test_file_exemptions.textproto) file.
+
+The data presented includes:
+
+1. **File:** Name of the file that met the coverage threshold (Clicking the drop-down reveals the file's path in the codebase).
+2. **Coverage Percentage:** Percentage of coverage achieved for the file.
+3. **Lines Covered:** Number of lines covered by the test cases, shown in "lines hit / lines found" format.
+4. **Status:** Indicates whether the coverage status is a pass or fail.
+5. **Required Percentage:** Minimum percentage required to pass the coverage check for the file.
 
 **2.d. Exempted coverages**
 
@@ -252,6 +276,8 @@ The data presented includes:
 | <details><summary>SourceIncompatible.kt</summary>app/src/main/java/org/oppia/android/app/activity/SourceIncompatible.kt</details> | This file is incompatible with code coverage tooling; skipping coverage check. |
 
 </details>
+
+#
 
 Certain files are exempt from coverage checks. These exemptions include:
 
