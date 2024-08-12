@@ -5,9 +5,9 @@
 - [Why is Code Coverage Important?](#why-is-code-coverage-important)
 - [How to use the code coverage tool?](#how-to-use-the-code-coverage-tool)
   - [CI-Pull Request Environment](#1-continuous-integration-checks-on-pull-requests)
-    - [1.1 Understanding the CI Coverage Report](#understanding-the-ci-coverage-report)
+  - [Understanding the CI Coverage Report](#understanding-the-ci-coverage-report)
   - [Local Development Environment](#local-command-line-interface-tools)
-    - [Generating Html Reports](#generating-html-reports)
+  - [Generating Html Reports](#generating-html-reports)
 - [Limitations of the code coverage tool](#tips-to-run-test-cases-in-both-espresso-and-robolectric)
 
 # Overview
@@ -292,10 +292,38 @@ This section appears at the bottom of the report, as a drop-down. It includes a 
 1. **File:** Displays the file name that is exempted (Clicking the drop-down reveals the file's path in the codebase).
 2. **Failure Reason:** Describes the specific reason for its exemption.
 
+#
 
+With this report, you can review the coverage percentages for various files and identify which files pass or fail the coverage check.
 
+#
 
+## 2. Local Command-Line Interface (CLI) Tools
 
+While the CI check provides an overview of coverage, you might want to visualize how tests cover specific files locally, including which lines are covered and which are not. For this, Oppia's local command-line coverage tooling is useful. Follow these [Bazel setup instructions](https://github.com/oppia/oppia-android/wiki/Oppia-Bazel-Setup-Instructions) if Bazel isn't yet set up on your device:
+
+Oppia Android allows you to generate coverage reports in HTML format using the command:
+
+```
+bazel run //scripts:run_coverage -- <path_to_root> <list_of_relative_path_to_files>
+```
+
+- <path_to_root>: Your root directory.
+- <list_of_relative_path_to_files>: Files you want to generate coverage reports for.
+
+For example, to analyze coverage for the file MathTokenizer.kt, use the relative path:
+
+```
+bazel run //scripts:run_coverage -- $(pwd) utility/src/main/java/org/oppia/android/util/math/MathTokenizer.kt
+```
+
+By default, this will generate an HTML report in the coverage_reports directory. For the given file, the report will be saved as **coverage_reports/utility/src/main/java/org/oppia/android/util/math/MathTokenizer/coverage.html**
+
+One can provide more than one file path to do coverage analysis on the list of files like
+
+```
+bazel run //scripts:run_coverage -- $(pwd) utility/src/main/java/org/oppia/android/util/math/MathTokenizer.kt utility/src/main/java/org/oppia/android/util/parser/math/MathModel.kt
+```
 
 
 
