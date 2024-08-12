@@ -95,11 +95,13 @@ Oppia supports code coverage analysis through two primary methods:
 
 ## 1. Continuous Integration Checks on Pull Requests
 
-Once a pull request (PR) is created, the Continuous Integration (CI) system automatically triggers a coverage check on all modified files. The coverage checks are initiated only after the unit tests have successfully passed.
+Once a pull request (PR) is created, the Continuous Integration (CI) system automatically triggers a coverage check on all modified files. 
+
+Note: The coverage checks are initiated only after the unit tests have successfully passed.
 
 ![image](https://github.com/user-attachments/assets/c8140ec1-0d82-4e31-b5e8-c171551181af)
 
-Following the completion of the coverage analysis, a detailed coverage analysis report is uploaded as a comment on your PR.
+Following the completion of the coverage analysis, a detailed coverage analysis report will be uploaded as a comment on your PR.
 
 ![image](https://github.com/user-attachments/assets/855aadb9-a0bd-401e-8a04-4b6551eb427e)
 
