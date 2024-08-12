@@ -322,7 +322,9 @@ By default, this will generate an HTML report in the coverage_reports directory.
 One can provide more than one file path to do coverage analysis on the list of files like
 
 ```
-bazel run //scripts:run_coverage -- $(pwd) utility/src/main/java/org/oppia/android/util/math/MathTokenizer.kt utility/src/main/java/org/oppia/android/util/parser/math/MathModel.kt
+bazel run //scripts:run_coverage -- $(pwd) 
+utility/src/main/java/org/oppia/android/util/math/MathTokenizer.kt 
+utility/src/main/java/org/oppia/android/util/parser/math/MathModel.kt
 ```
 
 Let's examine the coverage.html report located at coverage_reports/utility/src/main/java/org/oppia/android/util/math/MathTokenizer/coverage.html to understand its contents.
