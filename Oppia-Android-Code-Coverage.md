@@ -105,6 +105,10 @@ Following the completion of the coverage analysis, a detailed coverage analysis 
 
 ![image](https://github.com/user-attachments/assets/855aadb9-a0bd-401e-8a04-4b6551eb427e)
 
+
+## 1.1 Understanding the CI Coverage Report
+
+
 Let's look at a sample coverage report to understand the details it provides.
 
 ## Coverage Report
@@ -117,9 +121,9 @@ Coverage Analysis: **FAIL** :x: <br>
 
 ### Failure Cases
 
-| File | Failure Reason |
-|------|----------------|
-| File.kt | No appropriate test file found for File.kt. |
+| File | Failure Reason | Status |
+|------|----------------|:------:|
+| File.kt | No appropriate test file found for File.kt. | :x: |
 
 ### Failing coverage
 
@@ -150,8 +154,6 @@ Coverage Analysis: **FAIL** :x: <br>
 
 #
 
-## 1.1 Understanding the CI Coverage Report
-
 The coverage report header provides an overview of the coverage analysis:
 
 ### 1. Report Overview Section
@@ -165,7 +167,7 @@ Coverage Analysis: **FAIL** :x: <br>
 
 #
 
-- **Number of Files Assessed:** <br>This shows how many Kotlin files are included in the coverage analysis. Files with other extensions, such as .xml, .json, or .md, are excluded from this analysis.
+- **Number of Files Assessed:** <br>This displays the number of Kotlin files included in the coverage analysis. Files with other extensions, such as .xml, .json, or .md, are excluded from this analysis.
 
 - **Overall Coverage:** <br>This reflects the average code coverage percentage for the files modified in the current pull request. It provides a snapshot of how thoroughly the new code is tested.
 
@@ -176,6 +178,25 @@ Coverage Analysis: **FAIL** :x: <br>
 #
 
 **2.a. Failure Cases**
+
+### Failure Cases
+
+| File | Failure Reason | Status |
+|------|----------------|:------:|
+| File.kt | No appropriate test file found for File.kt. | :x: |
+
+This section lists files that failed to acquire coverage data. Failures may occur due to various reasons, including:
+
+- The absence of an appropriate test file for the respective source file, preventing coverage analysis.
+- Bazel failing to collect coverage data for the source file.
+- Bazel lacking a reference to the required source file in the collected data.
+- Other potential reasons are still under exploration.
+The table has two columns:
+
+1. **File:** Displays the file for which the error occurred.
+2. **Failure Reason:** Describes the reason for the failure.
+
+Note: If this table or section is not present in the coverage report, it indicates that no changes exhibited failure
 
 #
 
