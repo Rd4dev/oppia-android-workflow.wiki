@@ -7,7 +7,7 @@
   - [Continuous Itegration Checks on Pull Request](#1-continuous-integration-checks-on-pull-requests)
   - [Understanding the CI Coverage Report](#11-understanding-the-ci-coverage-report)
   - [Local Command Line Interface Tools](#local-command-line-interface-tools)
-  - [Understanding the Html Reports](#generating-html-reports)
+  - [Understanding the Html Reports](#21-understanding-the-ci-coverage-report)
 - [Limitations of the code coverage tool](#tips-to-run-test-cases-in-both-espresso-and-robolectric)
 
 # Overview
