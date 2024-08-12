@@ -8,7 +8,8 @@
     - [Understanding the CI Coverage Report](#11-understanding-the-ci-coverage-report)
   - [Local Command Line Interface Tools](#2-local-command-line-interface-cli-tools)
     - [Understanding the Html Reports](#21-understanding-the-ci-coverage-report)
-- [Limitations of the code coverage tool](#tips-to-run-test-cases-in-both-espresso-and-robolectric)
+- [Increasing Code Coverage Metrics](#increasing code coverage metrics)
+- [Limitations of the code coverage tool](#limitations-of-the-code-coverage-tool)
 
 # Overview
 In software engineering, code coverage, also called test coverage, is a percentage measure of the degree to which the source code of a program is executed when a particular test suite is run. A program with high code coverage has more of its source code executed during testing, which suggests it has a lower chance of containing undetected software bugs compared to a program with low code coverage. 
@@ -365,3 +366,15 @@ Visual Coverage Representation: The report visually highlights which lines are c
 - **Green Lines:** Represent lines that are covered by test cases.
 
 These generated html reports are be used to identify areas of your code that may need additional testing.
+
+## Increasing Code Coverage Metrics
+
+While figuring out which lines are covered and which are not, you can increase code coverage by ensuring that each line is thoroughly tested. To enhance code coverage effectiveness, locate the test files associated with the source file (typically found in the same package but within the test directories). 
+
+Note: Some files in the app module may have multiple test files, located in the sharedTest and test packages, all testing a single source file. (eg: The file StateFragment.kt has 2 test files StateFragmentTest.kt under sharedTest and StateFragmentLocalTest.kt under test folder)
+
+By identifying and adding appropriate test scenarios to cover previously uncovered lines, you will boost the coverage percentage and improve the overall quality and reliability of your code.
+
+## Limitations of the code coverage tool
+
+
