@@ -1,7 +1,7 @@
 ## Table of Contents
 
 - [What is Behavioral Coverage?](#what-is-behavioral-coverage)
-- [Why Focus on Behavioral Coverage?](#why-focus-on-behavioral-coverage)
+- [Understanding Behavioral Coverage and its Importance](#understanding-behavioral-coverage-and-its-importance)
 - [Writing Effective Tests](#writing-effective-tests)
   - [Understand the Requirements](#1-understanding-the-requirements)
   - [Writing Clear and Descriptive Test Cases](#2-writing-clear-and-descriptive-test-cases)
@@ -14,7 +14,7 @@
 
 Behavioral coverage refers to the practice of testing various behaviors or functional aspects of your code to ensure it operates correctly under different scenarios. Instead of merely executing lines of code, it focuses on validating that all specified behaviors, edge cases, and conditions are correctly handled by the code.
 
-# Why is Behavioral Coverage Necessary?
+## Understanding Behavioral Coverage and its Importance
 
 Focusing on behavioral coverage is essential because:
 
@@ -36,7 +36,8 @@ A basic test case for line coverage might look like this:
 
 ```
 @Test fun testValidName() {
-    assertThat(getName("Alice"), equalTo("Alice")) // Tests line coverage by hitting the line where name is accessed
+    // Tests line coverage by hitting the line where name is accessed
+    assertThat(getName("Alice"), equalTo("Alice")) 
 }
 ```
 
@@ -48,23 +49,28 @@ To ensure behavioral coverage, the test needs to verify various conditions:
 
 ```
 @Test fun testGetName_withDefaultValue_result(getName()) {
-    assertThat(getName(), equalTo(" ")) // Default value when no name is provided
+    // Default value when no name is provided
+    assertThat(getName(), equalTo(" ")) 
 }
 
 @Test fun testGetName_withNullName_throwsException() {
-    assertThrows<IllegalArgumentException> { getName(null) } // Exception for null value
+    // Exception for null value
+    assertThrows<IllegalArgumentException> { getName(null) } 
 }
 
 @Test fun testGetName_withSpecialCharacters_throwsException() {
-    assertThrows<IllegalArgumentException> { getName("!@#$%^&*()") } // Exception for special characters
+    // Exception for special characters
+    assertThrows<IllegalArgumentException> { getName("!@#$%^&*()") } 
 }
 
 @Test fun testGetName_withEmptyName_result(getName("")) {
-    assertThat(getName(""), equalTo(" ")) // Empty string should use default value
+    // Empty string should use default value
+    assertThat(getName(""), equalTo(" ")) 
 }
 
 @Test fun testGetName_withWhitespaceName_result(getName("   ")) {
-    assertThat(getName("   "), equalTo("   ")) // Whitespace name
+    // Whitespace name
+    assertThat(getName("   "), equalTo("   ")) 
 }
 ```
 
@@ -72,9 +78,7 @@ To ensure behavioral coverage, the test needs to verify various conditions:
 
 ### Quality > Percentage
 
-While line coverage might reach 100% with a single test, it doesn’t ensure that all scenarios are tested. 
-
-Behavioral coverage ensures quality by validating all possible scenarios and edge cases, which is more important for reliable software.
+While line coverage might reach 100% with a single test, it doesn’t ensure that all scenarios are tested. Behavioral coverage ensures quality by validating all possible scenarios and edge cases, which is more important for reliable software.
 
 For more details on testing methodologies specific to Oppia Android, please refer to the [Oppia Android Testing](https://github.com/oppia/oppia-android/wiki/Oppia-Android-Testing).
 
