@@ -1,7 +1,7 @@
 ## Table of Contents
 
-- [Writing Tests with Good Behavioral Coverage](##writing-tests-with-good-behavioral-coverage)
-- [Why is Behavioral Coverage Necessary?](#why-is-behavioral-coverage-necessary)
+- [What is Behavioral Coverage?](#what-is-behavioral-coverage)
+- [Why Focus on Behavioral Coverage?](#why-focus-on-behavioral-coverage)
 - [Writing Effective Tests](#writing-effective-tests)
   - [Understand the Requirements](#1-understanding-the-requirements)
   - [Writing Clear and Descriptive Test Cases](#2-writing-clear-and-descriptive-test-cases)
@@ -10,19 +10,96 @@
   - [Checking all Conditions](#5-checking-all-conditions)
 
 
-# Writing Tests with Good Behavioral Coverage
+# What is Behavioral Coverage?
 
-Writing tests with good behavioral coverage involves ensuring that your code is tested thoroughly to meet its requirements and behave correctly in various scenarios. This approach aims to verify not only that your code works but also that it handles different inputs and edge cases as expected.
+Behavioral coverage refers to the practice of testing various behaviors or functional aspects of your code to ensure it operates correctly under different scenarios. Instead of merely executing lines of code, it focuses on validating that all specified behaviors, edge cases, and conditions are correctly handled by the code.
 
 # Why is Behavioral Coverage Necessary?
 
-Behavioral coverage is crucial because it helps ensure that your code functions correctly under all expected conditions, not just the typical use cases. By covering various scenarios, you can:
+Focusing on behavioral coverage is essential because:
 
-- Detect Bugs Early: Identify and fix issues before they affect users.
-- Improve Code Quality: Ensure that the code meets its requirements and handles edge cases.
-- Maintain Robustness: Ensure that changes or additions to the codebase do not introduce new issues.
+- Multiple Behaviors per Line: A single line of code can produce multiple behaviors depending on input values and conditions.
+- Comprehensive Testing: High line coverage doesn’t guarantee all behaviors are tested. Behavioral coverage ensures every scenario, including edge cases and exceptions, is validated.
+- Quality Over Quantity: Achieving high line coverage might give a false sense of security. Testing all possible behaviors ensures higher quality and robustness.
 
-For more details on testing methodologies specific to Oppia Android, please refer to the Oppia Testing Wiki.
+Let's understand it better with a sample function. Consider this function that validates a name:
+
+```
+fun getName(name: String? = " ") =
+    name?.takeIf { it.all { char -> char.isLetterOrWhitespace() } }
+        ?: throw IllegalArgumentException("Invalid name")
+```
+
+### Line Coverage Testing
+
+A basic test case for line coverage might look like this:
+
+```
+@Test fun testValidName() {
+    assertThat(getName("Alice"), equalTo("Alice")) // Tests line coverage by hitting the line where name is accessed
+}
+```
+
+**Line Coverage Result:** This test covers the line of code but doesn’t test all scenarios.
+
+### Behavioural Coverage Testing
+
+To ensure behavioral coverage, the test needs to verify various conditions:
+
+```
+@Test fun testGetName_withDefaultValue_result(getName()) {
+    assertThat(getName(), equalTo(" ")) // Default value when no name is provided
+}
+
+@Test fun testGetName_withNullName_throwsException() {
+    assertThrows<IllegalArgumentException> { getName(null) } // Exception for null value
+}
+
+@Test fun testGetName_withSpecialCharacters_throwsException() {
+    assertThrows<IllegalArgumentException> { getName("!@#$%^&*()") } // Exception for special characters
+}
+
+@Test fun testGetName_withEmptyName_result(getName("")) {
+    assertThat(getName(""), equalTo(" ")) // Empty string should use default value
+}
+
+@Test fun testGetName_withWhitespaceName_result(getName("   ")) {
+    assertThat(getName("   "), equalTo("   ")) // Whitespace name
+}
+```
+
+**Behavioural Coverage Result:** These tests ensure that all potential behaviors, including edge cases and exceptions, are covered, providing a more thorough validation.
+
+### Quality > Percentage
+
+While line coverage might reach 100% with a single test, it doesn’t ensure that all scenarios are tested. 
+
+Behavioral coverage ensures quality by validating all possible scenarios and edge cases, which is more important for reliable software.
+
+For more details on testing methodologies specific to Oppia Android, please refer to the [Oppia Android Testing](https://github.com/oppia/oppia-android/wiki/Oppia-Android-Testing).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Writing Effective Tests
 
