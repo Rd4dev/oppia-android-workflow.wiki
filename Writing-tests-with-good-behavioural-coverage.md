@@ -6,14 +6,8 @@
   - [Understand the Requirements](#1-understanding-the-requirements)
   - [Writing Clear and Descriptive Test Cases](#2-writing-clear-and-descriptive-test-cases)
   - [Covering Different Scenarios](#3-covering-different-scenarios)
-  - []()
-- [How to use the code coverage tool?](#how-to-use-the-code-coverage-tool)
-  - [Continuous Itegration Checks on Pull Request](#1-continuous-integration-checks-on-pull-requests)
-    - [Understanding the CI Coverage Report](#11-understanding-the-ci-coverage-report)
-  - [Local Command Line Interface Tools](#2-local-command-line-interface-cli-tools)
-    - [Understanding the Html Reports](#21-understanding-the-ci-coverage-report)
-- [Increasing Code Coverage Metrics](#increasing-code-coverage-metrics)
-- [Limitations of the code coverage tool](#limitations-of-the-code-coverage-tool)
+  - [Exception Handling](#4-exception-handling)
+
 
 # Writing Tests with Good Behavioral Coverage
 
@@ -93,4 +87,61 @@ fun testCheckSign_forNegativeBoundaryInput_returnsNegative() {
 }
 ```
 
+## 4. Exception Handling
 
+Exception Handling is a critical aspect of testing that ensures your code can handle and recover from error conditions gracefully.
+
+- Ensure Error Conditions Are Managed Gracefully:
+  - You need to verify that your application responds correctly when invalid or unexpected inputs are provided. For instance, if your function is designed to throw an exception when it receives null, you should test that it does so correctly.
+
+- Verify Correct Exception Types:
+  - Testing should confirm that the correct type of exception is thrown. This ensures that your error handling logic is specific and accurate.
+
+```
+@Test
+fun testCheckSign_forNullInput_throwsIllegalArgumentException() {
+    assertThrows<IllegalArgumentException> {
+        checkSign(null)
+    }
+}
+```
+
+- Check for Proper Exception Messages:
+  - It's important to ensure that exceptions include meaningful and informative messages that help diagnose issues. This can be tested by verifying the content of the exception message.
+
+```
+@Test
+fun testCheckSign_forNullInput_throwsIllegalArgumentException() {
+    val exception = assertThrows<IllegalArgumentException> {
+        checkNumber(null)
+    }
+    assertThat(exception).contains("Value cannot be null")
+}
+```
+
+- Ensure Exceptions Are Thrown at Correct Times:
+  - Ensure that exceptions are thrown only under the right conditions and not during normal operations.
+
+```
+@Test
+fun testCheckSign_forNullInput_throwsIllegalArgumentException() {
+    // Normal case exception should not be thrown
+    assertThrows<IllegalArgumentException> {
+        checkSign(null)
+    }
+}
+
+@Test
+fun testCheckSign_forNullInput_throwsIllegalArgumentException() {
+    // Null case exception should be thrown
+    val exception = assertThrows<IllegalArgumentException> {
+        checkNumber(null)
+    }
+    assertThat(exception).contains("Value cannot be null")
+}
+```
+
+- Include Edge Cases:
+  - Consider edge cases where exceptions might be thrown, such as boundary values or extreme input scenarios.
+
+### WIP
