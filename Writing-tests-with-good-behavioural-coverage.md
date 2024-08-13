@@ -7,6 +7,7 @@
   - [Writing Clear and Descriptive Test Cases](#2-writing-clear-and-descriptive-test-cases)
   - [Covering Different Scenarios](#3-covering-different-scenarios)
   - [Exception Handling](#4-exception-handling)
+  - [Checking all Conditions](#5-checking-all-conditions)
 
 
 # Writing Tests with Good Behavioral Coverage
@@ -43,7 +44,7 @@ fun testCheckNumber_forNegativeInput_returnsNegative() {
 }
 ```
 
-# 2. Writing Clear and Descriptive Test Cases
+## 2. Writing Clear and Descriptive Test Cases
 
 Each test case should:
 
@@ -143,5 +144,34 @@ fun testCheckSign_forNullInput_throwsIllegalArgumentException() {
 
 - Include Edge Cases:
   - Consider edge cases where exceptions might be thrown, such as boundary values or extreme input scenarios.
+
+## 5. Checking all Conditions
+
+To ensure your code is thoroughly tested, you need to check all relevant conditions and paths through your code. This means evaluating every possible scenario that your code might encounter.
+
+Consider this example function:
+```
+fun calculateFee(age: Int, isMember: Boolean): Double {
+    return if (isMember) {
+        if (age < 18) {
+            5.0
+        } else {
+            10.0
+        }
+    } else {
+        if (age < 18) {
+            10.0
+        } else {
+            20.0
+        }
+    }
+}
+```
+
+The test should verify all possible conditions:
+- Test if isMember is true and age < 18.
+- Test if isMember is true and age >= 18.
+- Test if isMember is false and age < 18.
+- Test if isMember is false and age >= 18.
 
 ### WIP
