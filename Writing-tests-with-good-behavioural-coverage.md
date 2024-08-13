@@ -82,32 +82,56 @@ While line coverage might reach 100% with a single test, it doesn’t ensure tha
 
 For more details on testing methodologies specific to Oppia Android, please refer to the [Oppia Android Testing](https://github.com/oppia/oppia-android/wiki/Oppia-Android-Testing).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Writing Effective Tests
 
+Writing effective tests is crucial for ensuring that your code behaves correctly under various conditions. Good testing practices help you identify issues early, maintain high code quality, and ensure that changes or new features do not break existing functionality. This guide focuses on how to write tests that not only check if your code runs but also verify that it performs as expected in different scenarios.
+
 ## 1. Understanding the Requirements
+
+Before you start writing tests, it's essential to thoroughly understand the requirements or specifications for the functionality you are testing. This ensures that your tests accurately reflect what the code is supposed to do.
+
+#
+
+**Example User Story and Specification:**
+
+| **Aspect**               | **Details**                                   |
+|--------------------------|-----------------------------------------------|
+| **User Story**           | As a shopper, I want to check if an item’s price is within my budget. If the price is above my budget, I shouldn’t buy it. If it’s within my budget, I should buy it. |
+| **Function Name**        | `shouldBuyItem`                               |
+| **Inputs**               | - `price`: A double representing the item's price.<br>- `budget`: A double representing the maximum amount you’re willing to spend. |
+| **Output**              | A boolean indicating whether the item should be bought. |
+| **Behavior**            | - Return `true` if the price is less than or equal to the budget.<br>- Return `false` if the price is greater than the budget. |
+
+**Requested Feature Code**
+
+The function to determine if an item should be bought based on the price and budget is:
+
+```
+fun shouldBuyItem(price: Double, budget: Double): Boolean {
+    return price <= budget
+}
+```
+
+
+To ensure that the shouldBuyItem function works correctly, we can add the following test cases:
+
+```
+@Test
+fun testShouldBuyItem_withPriceWithinBudget_returnsTrue() {
+    assertTrue(shouldBuyItem(50.0, 100.0))
+}
+
+@Test
+fun testShouldBuyItem_withPriceAboveBudget_returnsFalse() {
+    assertFalse(shouldBuyItem(150.0, 100.0))
+}
+```
+
+
+
+
+
+
 
 Before writing tests thoroughly review documentation, user stories, or specifications for the functionality you're testing.
 **Example:**
