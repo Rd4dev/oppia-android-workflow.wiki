@@ -9,6 +9,7 @@
     - [Local Command Line Interface Tools](#2-local-command-line-interface-cli-tools)
         - [Understanding the Html Reports](#21-understanding-the-ci-coverage-report)
 - [Increasing Code Coverage Metrics](#increasing-code-coverage-metrics)
+- [Unit-Centric Coverage Philosophy](#unit-centric-coverage-philosophy)
 - [Limitations of the code coverage tool](#limitations-of-the-code-coverage-tool)
 
 # Overview
@@ -376,6 +377,82 @@ To improve code coverage, start by identifying which lines are covered and which
 For more guidance on best practices, refer to the [Writing Tests with Good Behavioural Coverage](https://github.com/oppia/oppia-android/wiki/Writing-Tests-With-Good-Behavioural-Coverage) wiki page.
 
 Note: Some files in the app module may have multiple test files, located in the sharedTest and test packages, all testing a single source file. For example: [StateFragment.kt](https://github.com/oppia/oppia-android/blob/develop/app/src/main/java/org/oppia/android/app/player/state/StateFragment.kt) has 2 test files [StateFragmentTest.kt](https://github.com/oppia/oppia-android/blob/develop/app/src/sharedTest/java/org/oppia/android/app/player/state/StateFragmentTest.kt) under ``app/src/sharedTest`` and [StateFragmentLocalTest.kt](https://github.com/oppia/oppia-android/blob/develop/app/src/test/java/org/oppia/android/app/player/state/StateFragmentLocalTest.kt) under ``app/src/test``.
+
+## Unit-Centric Coverage Philosophy
+
+Oppia Android's approach to code coverage is focused on analyzing each source unit within the context of its own tests. This means that only the tests specifically written for a particular source file are considered when determining that file's coverage. Incidental coverage—when a source file is indirectly tested through another test file—is not counted towards the coverage metrics of the original file.
+
+This approach ensures that coverage percentages are more meaningful, as they reflect deliberate and thorough testing of each source file. This makes it essential to write comprehensive tests for every source unit to achieve accurate and reliable coverage metrics.
+
+### Example Scenario
+
+To clarify the concept, consider the following example with source files and their corresponding test files:
+
+| **Source File**              | **Tested By** | **Test File**                  |
+|------------------------------|:-------------:|--------------------------------|
+| `OppiaCommentBot.kt`         |       ->      |`OppiaCommentBotTest.kt`        |
+| `UploadReviewComment.kt`     |       ->      |`UploadReviewCommentTest.kt`    |
+
+**OppiaCommentBot.kt (Source file):**
+
+It manages the logic for uploading comments and interacting with the Oppia project’s comment system.
+
+```
+class OppiaCommentBot {
+    fun uploadComment(comment: String): String {
+        // Uploads a comment to a repository
+        return "Comment uploaded: $comment"
+    }
+}
+```
+
+**OppiaCommentBotTest.kt (Test file for OppiaCommentBot):**
+
+```
+import org.junit.Test
+import com.google.common.truth.Truth.assertThat
+
+class OppiaCommentBotTest {
+    @Test
+    fun testUploadComment_returnsExpectedMessage() {
+        val bot = OppiaCommentBot()
+        val result = bot.uploadComment("Great job!")
+        assertThat(result).isEqualTo("Comment uploaded: Great job!")
+    }
+}
+```
+
+**UploadReviewComment.kt (Another Source file):**
+
+It handles the creation and submission of review comments, utilizing features from OppiaCommentBot.kt.
+
+```
+class UploadReviewComment {
+    fun createAndUploadReview(comment: String) {
+        // generates review
+        val bot = OppiaCommentBot()
+        bot.uploadComment(review)
+    }
+}
+```
+
+**UploadReviewCommentTest.kt (Test file for UploadReviewComment):**
+
+```
+import org.junit.Test
+
+class UploadReviewCommentTest {
+    @Test
+    fun testCreateAndUploadReview_callsUploadComment() {
+        val review = UploadReviewComment()
+        review.createAndUploadReview("Needs revision")
+    }
+}
+```
+
+In this example, the `OppiaCommentBot` class is used in both `UploadReviewComment.kt` and `OppiaCommentBotTest.kt`. However, the code coverage tool only considers the tests in `OppiaCommentBotTest.kt` when calculating the coverage for `OppiaCommentBot.kt`. Tests in `UploadReviewCommentTest.kt` that indirectly call `OppiaCommentBot` do not count toward its coverage.
+
+It’s essential to ensure that each source file is directly tested by its own corresponding test file to accurately reflect the unit's coverage. This approach helps maintain a high standard of code quality and ensures that the coverage metrics genuinely represent the code’s reliability.
 
 ## Limitations of the code coverage tool
 
