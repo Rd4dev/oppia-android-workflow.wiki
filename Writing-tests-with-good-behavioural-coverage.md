@@ -1156,6 +1156,8 @@ if (needReceipt) {
 }
 ```
 
+Flow Diagram
+
 ```mermaid
 graph TD
     D[Condition - if needReceipt is true] --> E[Method Call - printReceipt]
@@ -1181,6 +1183,8 @@ fun withdraw(
     }
 }
 ```
+
+Flow Diagram
 
 ```mermaid
 graph TD
@@ -1219,6 +1223,8 @@ fun withdraw(
 ) {  }
 ```
 
+Flow Diagram
+
 ```mermaid
 graph TD
     A[Public API - withdraw] --> B[needReceipt Default to false]
@@ -1226,5 +1232,30 @@ graph TD
     E --> F[printReceipt]
     F --> G[print - Receipt: Withdrew $400]
 ```
+
+**3. Add Test Case to Cover the Line:**
+
+To ensure that the `printReceipt` method is covered, we need to add a test case that sets the **needReceipt** parameter to **true**.
+
+Test:
+
+```
+@Test
+fun testWithdraw_withReceipt_printsReceipt() {
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    // Call withdraw with needReceipt set to true
+    account.withdraw("user", "password", 200.0, needReceipt = true)
+
+    // Verify that receipt was printed
+    assertThat(output.toString().trim()).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
+    System.setOut(System.out)
+}
+```
+
+This test ensures that the printReceipt method is invoked and behaves as intended. By covering this line, you verify that the receipt functionality is properly executed, which is crucial for ensuring complete test coverage and the reliability of the feature.
+
+Performing a code coverage analysis with the added test case would generate a report as below:
 
 
