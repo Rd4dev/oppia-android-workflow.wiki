@@ -1228,7 +1228,9 @@ Flow Diagram
 ```mermaid
 graph TD
     A[Public API - withdraw] --> B[needReceipt Default to false]
-    D[Condition - if needReceipt is true] --> E[Method Call - printReceipt]
+    A[Public API - withdraw] --> C[needReceipt set to true]
+    C  --> D[Condition - if needReceipt is true]
+    D --> E[Method Call - printReceipt]
     E --> F[printReceipt]
     F --> G[print - Receipt: Withdrew $400]
 ```
@@ -1254,8 +1256,10 @@ fun testWithdraw_withReceipt_printsReceipt() {
 }
 ```
 
-This test ensures that the printReceipt method is invoked and behaves as intended. By covering this line, you verify that the receipt functionality is properly executed, which is crucial for ensuring complete test coverage and the reliability of the feature.
+This test ensures that the `printReceipt` method is invoked and behaves as intended. By covering this line, you verify that the receipt functionality is properly executed, which is crucial for ensuring complete test coverage and the reliability of the feature.
 
 Performing a code coverage analysis with the added test case would generate a report as below:
 
+![image](https://github.com/user-attachments/assets/cc4b8ca5-5d10-48a1-893e-19e06c7bff95)
 
+By following these steps, you can effectively map an uncovered line of code to its calling point and understand why it was not covered. Adjusting your test cases to trigger the conditions required for the line to be executed will help ensure comprehensive test coverage and minimize the risk of regression issues.
