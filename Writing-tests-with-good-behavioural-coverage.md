@@ -7,7 +7,8 @@
   - [Writing Clear and Descriptive Test Cases](#2-writing-clear-and-descriptive-test-cases)
   - [Focusing on Specific Test Cases](#3-focusing-on-specific-test-cases)
   - [Covering Different Scenarios](#4-covering-different-scenarios)
-  - [Exception Handling](#4-exception-handling)
+  - [Covering All Branches, Paths, and Conditions]()
+  - [Exception and Error Handling](#4-exception-handling)
   - [Checking all Conditions](#5-checking-all-conditions)
 
 
@@ -323,6 +324,214 @@ fun testCheckNumber_forMinValue_returnsNegative() {
 }
 ```
 
+## 5. Covering All Branches, Paths, and Conditions
+
+Testing all branches, paths, and conditions within your code is essential to ensure that every possible execution path is verified. This approach helps in identifying edge cases and logic errors that could otherwise go unnoticed. Effective testing covers all possible scenarios, including combinations of conditions and branching logic.
+
+Let's see the function to evaluate a user's access level based on their age and membership status.
+
+```
+fun evaluateAccess(age: Int, isMember: Boolean): String {
+    var result: String
+
+    if (age >= 18 && isMember) {
+        result = "Access granted"
+    } else if (age >= 18 && !isMember) {
+        result = "Membership required"
+    } else {
+        result = "Access denied"
+    }
+
+    return result
+}
+```
+
+The different scenarios and the expected outcomes are,
+
+| Scenario         | Description                           | Expected Outcome           |
+|------------------|---------------------------------------|----------------------------|
+| Adult Member     | `age >= 18` and `isMember = true`     | Returns "Access granted"   |
+| Adult Non-Member | `age >= 18` and `isMember = false`    | Returns "Membership required" |
+| Minor Member     | `age < 18` and `isMember = true`      | Returns "Access denied"    |
+| Minor Non-Member | `age < 18` and `isMember = false`     | Returns "Access denied"    |
+
+Testing needs to be performed to cover all branches, paths and conditions.
+
+```
+@Test
+fun testEvaluateAccess_adultMember() {
+  assertThat(evaluateAccess(25, true), equalTo("Access granted"))
+}
+
+@Test
+fun testEvaluateAccess_adultNonMember() {
+  assertThat(evaluateAccess(30, false), equalTo("Membership required"))
+}
+
+@Test
+fun testEvaluateAccess_minorMember() {
+  assertThat(evaluateAccess(16, true), equalTo("Access denied"))
+}
+
+@Test
+fun testEvaluateAccess_minorNonMember() {
+  assertThat(evaluateAccess(15, false), equalTo("Access denied"))
+}
+```
+
+Testing all branches and conditions ensures that your function can handle all possible scenarios, making it more reliable and easier to maintain.
+
+## 6. Exception and Error Handling
+
+**Exception Handling:**
+
+Exceptions are unexpected conditions or events that disrupt the normal flow of a program. They handle situations not part of the regular program flow, like invalid user input or file operation issues.
+
+Examples:
+- `NullPointerException` (accessing a null reference)
+- `IllegalArgumentException` (invalid function argument)
+- `IOException` (I/O operation failure)
+
+This allows to catch and handle issues, allowing the program to continue running or fail in a controlled manner.
+
+For instance, to handle division by zero error.
+
+```
+fun divide(a: Int, b: Int): Int {
+    if (b == 0) throw ArithmeticException("Division by zero")
+    return a / b
+}
+```
+
+**Error Handling:**
+
+Errors are more severe issues indicating fundamental problems with the program's environment or state, often beyond the program's control. In Java/Kotlin, these are represented by classes extending Error, like `OutOfMemoryError` or `StackOverflowError`.
+
+This allows to manage situations where the application may not continue running properly, ensuring the program does not enter an unstable state.
+
+For instance, 
+
+```
+fun simulateError() {
+    val arr = IntArray(Int.MAX_VALUE) // May cause OutOfMemoryError
+}
+```
+
+### Testing Exceptions
+
+Ensure that the code handles invalid or unexpected inputs gracefully and verify that appropriate errors or exceptions are triggered.
+
+**Functionality**
+
+```
+fun divideNumbers(numerator: Int, denominator: Int): Int {
+    if (denominator == 0) throw IllegalArgumentException("Denominator cannot be zero")
+    return numerator / denominator
+}
+```
+
+**Test Case**
+
+```
+@Test
+fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
+    val exception = assertThrows<IllegalArgumentException> {
+        divideNumbers(10, 0)
+    }
+    assertThat(exception).contains("Denominator cannot be zero")
+}
+```
+
+Testing exceptions and error handling is vital to ensure that applications behave correctly under error conditions, provide meaningful feedback, and maintain reliability. Without these tests, applications are prone to unpredictable failures, poor user experiences, and potential security issues.
+
+### Verifying Correct Exception Types
+
+Ensure that the correct type of exception is thrown in response to error conditions. This confirms that your error handling logic is specific and accurate.
+
+```
+@Test
+fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
+    assertThrows<IllegalArgumentException> {
+        divideNumbers(10, 0)
+    }
+}
+```
+
+### Checking for Proper Exception Messages
+
+It's crucial that exceptions contain meaningful messages that help diagnose issues. Verify that the exception messages are informative and relevant.
+
+```
+@Test
+fun testDivideNumbers_forZeroDenominator_containsCorrectMessage() {
+    val exception = assertThrows<IllegalArgumentException> {
+        divideNumbers(10, 0)
+    }
+    assertThat(exception.message).contains("Denominator cannot be zero")
+}
+```
+
+### Ensuring Exceptions Are Thrown at Correct Times
+
+Exceptions should be thrown only under specific conditions, not during normal operations. Verify that exceptions are correctly managed according to the context.
+
+```
+@Test
+fun testDivideNumbers_forValidInputs_returnsExpectedResult() {
+    val result = divideNumbers(10, 2)
+    assertThat(result).isEqualTo(5)
+}
+```
+
+### Testing Edge Cases
+
+Test edge cases where exceptions might be thrown, such as boundary values or extreme input scenarios.
+
+**Function with Edge Case Handling:**
+
+```
+fun calculateDiscount(price: Double, discountPercent: Double): Double {
+    if (price < 0 || discountPercent < 0) throw IllegalArgumentException("Price and discount cannot be negative")
+    return price - (price * discountPercent / 100)
+}
+```
+
+**Test Case:**
+
+```
+@Test
+fun testCalculateDiscount_forNegativePrice_throwsIllegalArgumentException() {
+    val exception = assertThrows<IllegalArgumentException> {
+        calculateDiscount(-100.0, 10.0)
+    }
+    assertThat(exception.message).contains("Price and discount cannot be negative")
+}
+
+@Test
+fun testCalculateDiscount_forNegativeDiscount_throwsIllegalArgumentException() {
+    val exception = assertThrows<IllegalArgumentException> {
+        calculateDiscount(100.0, -10.0)
+    }
+    assertThat(exception.message).contains("Price and discount cannot be negative")
+}
+```
+
+## 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -349,91 +558,3 @@ fun testCheckSign_forNegativeBoundaryInput_returnsNegative() {
   assertEquals("Negative", checkSign(-1)) // Just below the boundary value
 }
 ```
-
-## 4. Exception Handling
-
-Exception Handling is a critical aspect of testing that ensures your code can handle and recover from error conditions gracefully.
-
-- Ensure Error Conditions Are Managed Gracefully:
-  - You need to verify that your application responds correctly when invalid or unexpected inputs are provided. For instance, if your function is designed to throw an exception when it receives null, you should test that it does so correctly.
-
-- Verify Correct Exception Types:
-  - Testing should confirm that the correct type of exception is thrown. This ensures that your error handling logic is specific and accurate.
-
-```
-@Test
-fun testCheckSign_forNullInput_throwsIllegalArgumentException() {
-    assertThrows<IllegalArgumentException> {
-        checkSign(null)
-    }
-}
-```
-
-- Check for Proper Exception Messages:
-  - It's important to ensure that exceptions include meaningful and informative messages that help diagnose issues. This can be tested by verifying the content of the exception message.
-
-```
-@Test
-fun testCheckSign_forNullInput_throwsIllegalArgumentException() {
-    val exception = assertThrows<IllegalArgumentException> {
-        checkNumber(null)
-    }
-    assertThat(exception).contains("Value cannot be null")
-}
-```
-
-- Ensure Exceptions Are Thrown at Correct Times:
-  - Ensure that exceptions are thrown only under the right conditions and not during normal operations.
-
-```
-@Test
-fun testCheckSign_forNullInput_throwsIllegalArgumentException() {
-    // Normal case exception should not be thrown
-    assertThrows<IllegalArgumentException> {
-        checkSign(null)
-    }
-}
-
-@Test
-fun testCheckSign_forNullInput_throwsIllegalArgumentException() {
-    // Null case exception should be thrown
-    val exception = assertThrows<IllegalArgumentException> {
-        checkNumber(null)
-    }
-    assertThat(exception).contains("Value cannot be null")
-}
-```
-
-- Include Edge Cases:
-  - Consider edge cases where exceptions might be thrown, such as boundary values or extreme input scenarios.
-
-## 5. Checking all Conditions
-
-To ensure your code is thoroughly tested, you need to check all relevant conditions and paths through your code. This means evaluating every possible scenario that your code might encounter.
-
-Consider this example function:
-```
-fun calculateFee(age: Int, isMember: Boolean): Double {
-    return if (isMember) {
-        if (age < 18) {
-            5.0
-        } else {
-            10.0
-        }
-    } else {
-        if (age < 18) {
-            10.0
-        } else {
-            20.0
-        }
-    }
-}
-```
-
-The test should verify all possible conditions:
-- Test if isMember is true and age < 18.
-- Test if isMember is true and age >= 18.
-- Test if isMember is false and age < 18.
-- Test if isMember is false and age >= 18.
-
-### WIP
