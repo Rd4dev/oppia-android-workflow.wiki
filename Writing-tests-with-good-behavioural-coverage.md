@@ -518,7 +518,7 @@ fun testCalculateDiscount_forNegativeDiscount_throwsIllegalArgumentException() {
 }
 ```
 
-# Guidelines for Testing Public Methods
+# Guidelines for Testing Public API
 
 A public API (Application Programming Interface) refers to the set of methods, properties, and functionalities exposed by a class or module for use by external code. It defines how other parts of a system or external systems can interact with the functionality provided by that class or module.
 
