@@ -10,7 +10,7 @@
   - [Covering All Branches, Paths, and Conditions](#5-covering-all-branches-paths-and-conditions)
   - [Exception and Error Handling](#6-exception-and-error-handling)
 - [Guidelines for Testing Public API](#guidelines-for-testing-public-api)
-- []()
+- [How to Map a Line of Code to Its Corresponding Behaviors?](#how-to-map-a-line-of-code-to-its-corresponding-behaviors)
 
 # What is Behavioral Coverage?
 
@@ -547,7 +547,7 @@ class BankAccount(
         // Print a receipt if needed
         println("Withdrawing $amount for $requestedUsername")
         if (needReceipt) {
-            println("Receipt: Withdrew $amount.")
+            printReceipt(amount)
         }
 
         // Process the file if provided
@@ -1055,4 +1055,15 @@ fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
 - Documentation: Serves as self-documentation, providing insight into test purpose and scope.
 - Maintenance: Simplifies updates and modifications by clearly defining what each test covers.
 
+# How to Map a Line of Code to Its Corresponding Behaviors?
+
+Understanding how to map a line of code to its corresponding behaviors is essential for improving code coverage and writing effective tests. Here’s a structured approach to locate and cover lines of code:
+
+Let's use our Bank API code from previous examples to understand how to map uncovered lines of code to their corresponding behaviors and effectively write tests to cover them.
+
+### 1. Identify the Line of Code
+
+You can use the Oppia Android code coverage tooling to analyze the code coverage. This will generate an HTML report that helps you visualize the lines covered in green highlight and those not covered in red highlight.
+
+![image](https://github.com/user-attachments/assets/53bde5dd-3f96-4454-8ed8-159fb090f20e)
 
