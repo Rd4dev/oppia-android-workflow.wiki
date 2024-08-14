@@ -1097,7 +1097,68 @@ println("Receipt: Withdrew $amount. Current balance: $balance")
 
 and its function call `printReceipt` are marked in red, indicating that this line was never executed by the test case. This suggests that the functionality is not covered by the current tests, potentially exposing it to issues or regressions if the code is modified in the future. The green highlights indicate the lines of code that are covered by test cases.
 
-For more information on how to utilize this tool effectively, please refer to the [Oppia Android Code Coverage](https://github.com/oppia/oppia-android/wiki/Oppia-Android-Code-Coverage) page.
+For more information on how to utilize the code coverage analysis tool, please refer to the [Oppia Android Code Coverage](https://github.com/oppia/oppia-android/wiki/Oppia-Android-Code-Coverage) page.
 
+### 2. Map to the Line of Code
 
+**1. Locate the Uncovered Line:**
 
+Locate to the corresponding line number of the uncovered line in the source file. That would locate to these lines:
+
+BankAccount.kt
+
+```
+private fun printReceipt(amount: Double) {
+    println("Receipt: Withdrew $amount. Current balance: $balance")
+}
+```
+
+Flow Diagram
+
+```mermaid
+graph TD
+    F[printReceipt] --> G[print - Receipt: Withdrew $400]
+```
+
+**2. Traceback to the calling point:**
+
+Next, trace the uncovered line back to where it is called in the code. This helps to understand why it wasn’t executed by the test case.
+
+```
+fun withdraw(
+    requestedUsername: String,
+    requestedPassword: String,
+    amount: Double,
+    needReceipt: Boolean = false, // Defaults to false
+    file: File? = null
+) {
+    // Other code here
+
+    if (needReceipt) {                               --------------------.         
+        printReceipt(amount)                                             :
+    }                                                                    :
+}                                                                        :
+                                                                         :
+...                                                                      :
+                                                      < -----------------`
+private fun printReceipt(amount: Double) {           
+    println("Receipt: Withdrew $amount. Current balance: $balance")
+}
+```
+
+2.1 The Conditional Call
+
+Identify the condition that controls whether the line of code is executed, here it is the condition to have the **needReceipt** set to **true** to call the `printReceipt` method.
+
+```
+if (needReceipt) {
+    printReceipt(amount)
+}
+```
+
+```mermaid
+graph TD
+    D[Condition if needReceipt is true] --> E[Method Call - printReceipt]
+    E --> F[printReceipt]
+    F --> G[print - Receipt: Withdrew $400]
+```
