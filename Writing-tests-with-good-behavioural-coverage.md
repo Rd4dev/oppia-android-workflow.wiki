@@ -7,9 +7,9 @@
   - [Writing Clear and Descriptive Test Cases](#2-writing-clear-and-descriptive-test-cases)
   - [Focusing on Specific Test Cases](#3-focusing-on-specific-test-cases)
   - [Covering Different Scenarios](#4-covering-different-scenarios)
-  - [Covering All Branches, Paths, and Conditions]()
-  - [Exception and Error Handling](#4-exception-handling)
-  - [Checking all Conditions](#5-checking-all-conditions)
+  - [Covering All Branches, Paths, and Conditions](#5-covering-all-branches-paths-and-conditions)
+  - [Exception and Error Handling](#6-exception-and-error-handling)
+- [Guidelines for Testing Public Methods](#guidelines-for-testing-public-methods)
 
 
 # What is Behavioral Coverage?
@@ -517,3 +517,6 @@ fun testCalculateDiscount_forNegativeDiscount_throwsIllegalArgumentException() {
     assertThat(exception.message).contains("Price and discount cannot be negative")
 }
 ```
+
+# Guidelines for Testing Public Methods
+
