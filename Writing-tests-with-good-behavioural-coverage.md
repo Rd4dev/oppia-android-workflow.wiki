@@ -421,7 +421,7 @@ fun simulateError() {
 
 Ensure that the code handles invalid or unexpected inputs gracefully and verify that appropriate errors or exceptions are triggered.
 
-**Functionality**
+**Functionality:**
 
 ```
 fun divideNumbers(numerator: Int, denominator: Int): Int {
@@ -430,7 +430,7 @@ fun divideNumbers(numerator: Int, denominator: Int): Int {
 }
 ```
 
-**Test Case**
+**Test Case:**
 
 ```
 @Test
@@ -513,48 +513,5 @@ fun testCalculateDiscount_forNegativeDiscount_throwsIllegalArgumentException() {
         calculateDiscount(100.0, -10.0)
     }
     assertThat(exception.message).contains("Price and discount cannot be negative")
-}
-```
-
-## 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Ensure tests cover:
-
-- Positive Cases: Valid inputs that should pass.
-- Negative Cases: Invalid inputs or edge cases.
-- Boundary Cases: Inputs at the edge of acceptable ranges.
-
-```
-@Test
-fun testCheckSign_forZeroInput_returnsNeitherPositiveNorNegative() {
-  assertEquals("Neither Positive Nor Negative", checkSign(0)) // Boundary value
-}
-
-@Test
-fun testCheckSign_forPositiveBoundaryInput_returnsPositive() {
-  assertEquals("Positive", checkSign(1)) // Just above the boundary value
-}
-
-@Test
-fun testCheckSign_forNegativeBoundaryInput_returnsNegative() {
-  assertEquals("Negative", checkSign(-1)) // Just below the boundary value
 }
 ```
