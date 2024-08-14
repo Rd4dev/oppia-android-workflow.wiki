@@ -9,8 +9,8 @@
   - [Covering Different Scenarios](#4-covering-different-scenarios)
   - [Covering All Branches, Paths, and Conditions](#5-covering-all-branches-paths-and-conditions)
   - [Exception and Error Handling](#6-exception-and-error-handling)
-- [Guidelines for Testing Public Methods](#guidelines-for-testing-public-methods)
-
+- [Guidelines for Testing Public API](#guidelines-for-testing-public-api)
+- []()
 
 # What is Behavioral Coverage?
 
@@ -845,6 +845,97 @@ fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
 ```
 
 This test verifies that no receipt message is output when the default receipt flag is in use, ensuring that the API respects the default behavior and does not produce unintended output.
+
+### 8. Testing a Single Outcome in Multiple Ways
+
+When testing a single outcome like a successful withdrawal, you can use multiple approaches to verify the if the balance is updated correctly. Here are different ways to ensure the single outcome of withdrawal was processed correctly, each following a distinct approach.
+
+**a. To verify correctness of output:**
+
+Verifies that after withdrawing $200, the balance is updated to $800. This checks that the core functionality of updating the balance works correctly.
+
+```
+@Test
+fun testWithdraw_withSufficientBalance_updatesBalance() {
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0)
+
+    assertThat(output.toString().trim()).isEqualTo("Withdrew 200.0. New balance is 800.0")
+    System.setOut(System.out)
+}
+```
+
+**b. To verify with receipt:**
+
+Ensures that when a receipt is requested, it includes the correct balance details of the withdrawal.
+
+```
+@Test
+fun testWithdraw_withReceipt_generatesReceipt() {
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0, needReceipt = true)
+
+    assertThat(output.toString().trim()).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
+    System.setOut(System.out)
+}
+```
+
+**c. To verify with passbook details:**
+
+Confirms balance statement with the passbook file being updated when a file is provided. 
+
+```
+@Test
+fun testWithdraw_withPassbook_updatesPassbook() {
+    val passbookFile = File("passbook.pdf")
+    passbookFile.createNewFile()
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0, file = passbookFile)
+
+    // Read the passbook file and check its contents
+    val fileContents = passbookFile.readText()
+    assertThat(fileContents).contains("Withdrew 200.0. New balance is 800.0")
+
+    System.setOut(System.out)
+}
+```
+
+**d. To verify based on the log message:**
+
+Validates that the correct message about the withdrawal is logged.
+
+```
+@Test
+fun testWithdraw_withSufficientBalance_logsCorrectMessage() {
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0)
+
+    assertThat(output.toString().trim()).contains("New balance is 800.0")
+    System.setOut(System.out)
+}
+```
+
+**e. To verify with the balance is updated correctly:**
+
+Ensures that the balance is updated correctly after a withdrawal.
+
+```
+@Test
+fun testWithdraw_withSufficientBalance_updatesBalanceCorrectly() {
+    account.withdraw("user", "password", 200.0)
+    assertThat(account.balance).isEqualTo(800.0)
+}
+```
+
+These tests cover various aspects of the withdrawal functionality, ensuring that the balance updates correctly with receipts, passbooks and output messages. Although the core functionality of withdrawing funds and updating the balance is consistent, it can be observed in multiple ways. Each test focuses on a specific verification method while ultimately validating the same core functionality.
 
 ## Testing Practices for Effective Validation
 
