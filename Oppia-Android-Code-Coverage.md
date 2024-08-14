@@ -4,15 +4,15 @@
 - [Understanding Code Coverage](#understanding-code-coverage)
 - [Why is Code Coverage Important?](#why-is-code-coverage-important)
 - [How to use the code coverage tool?](#how-to-use-the-code-coverage-tool)
-  - [Continuous Itegration Checks on Pull Request](#1-continuous-integration-checks-on-pull-requests)
-    - [Understanding the CI Coverage Report](#11-understanding-the-ci-coverage-report)
-  - [Local Command Line Interface Tools](#2-local-command-line-interface-cli-tools)
-    - [Understanding the Html Reports](#21-understanding-the-ci-coverage-report)
+    - [Continuous Itegration Checks on Pull Request](#1-continuous-integration-checks-on-pull-requests)
+        - [Understanding the CI Coverage Report](#11-understanding-the-ci-coverage-report)
+    - [Local Command Line Interface Tools](#2-local-command-line-interface-cli-tools)
+        - [Understanding the Html Reports](#21-understanding-the-ci-coverage-report)
 - [Increasing Code Coverage Metrics](#increasing-code-coverage-metrics)
 - [Limitations of the code coverage tool](#limitations-of-the-code-coverage-tool)
 
 # Overview
-In software engineering, code coverage, also called test coverage, is a percentage measure of the degree to which the source code of a program is executed when a particular test suite is run. A program with high code coverage has more of its source code executed during testing, which suggests it has a lower chance of containing undetected software bugs compared to a program with low code coverage. 
+In software engineering, code coverage, also called test coverage, is a percentage measure of the degree to which the source code of a program is executed when a particular test suite is run. A program with high code coverage has more of its source code executed during testing, which suggests it has a lower chance of containing undetected software bugs compared to a program with low code coverage.
 
 # Understanding code coverage
 Code coverage measures the extent to which the code is tested by the automated tests. It indicates whether all parts of the code are examined to ensure they function correctly.
@@ -36,53 +36,53 @@ Please refer to the [Oppia Android testing documentation](https://github.com/opp
 
 ```
 import org.junit.Test
-import kotlin.test.assertEquals
+import com.google.common.truth.Truth.assertThat
 
 class checkSignTest {
     @Test
     fun testCheckSign_withPositiveInteger_returnsPositive() {
-        assertEquals("Positive", checkSign(4))
+        assertThat(checkSign(4)).isEqualTo("Positive")
     }
 }
 ```
 
-This test checks whether passing a positive integer '+4' `checkSign(4)` correctly returns "Positive" as output. 
-However, it doesn’t test how the function handles negative numbers. This means that only a portion of the function’s behavior is being tested, leaving the handling of negative numbers unverified. 
+This test checks whether passing a positive integer '+4' `checkSign(4)` correctly returns "Positive" as output.
+However, it doesn’t test how the function handles negative numbers. This means that only a portion of the function’s behavior is being tested, leaving the handling of negative numbers unverified.
 
 For thorough testing, the tests should also check how the function responds to negative inputs, this can be done by adding a test case by passing a negative integer to expect a return of "Negative" as output.
 
 ```diff
 import org.junit.Test
-import kotlin.test.assertEquals
+import com.google.common.truth.Truth.assertThat
 
 class checkSignTest {
     @Test
     fun testCheckSign_withPositiveInteger_returnsPositive() {
-        assertEquals("Positive", checkSign(4))
+        assertThat(checkSign(4)).isEqualTo("Positive")
     }
 
 +  @Test
 +  fun testCheckSign_withNegativeInteger_returnsNegative() {
-+      assertEquals("Negative", checkSign(-7))
++      assertThat(checkSign(-7)).isEqualTo("Negative")
 +  }
 }
 ```
 
 # Why is code coverage important?
 - **Minimizes the Risk of Bugs:**
-High code coverage means your code is thoroughly tested. This helps find and fix bugs early.
+  High code coverage means your code is thoroughly tested. This helps find and fix bugs early.
 
 - **Maintains Code Stability:**
-When you make changes to your code, high coverage helps ensure that those changes don’t break existing functionality.
+  When you make changes to your code, high coverage helps ensure that those changes don’t break existing functionality.
 
 - **Facilitates Continuous Integration and Deployment:**
-With high code coverage, you can confidently integrate and deploy code changes more frequently. Automated tests act as a safety check, allowing you to release updates automatically with reduced risk.
+  With high code coverage, you can confidently integrate and deploy code changes more frequently. Automated tests act as a safety check, allowing you to release updates automatically with reduced risk.
 
 - **Encourages Comprehensive Testing:**
-Striving for high code coverage encourages to write tests for all parts of the code, including edge cases and less common scenarios, while preparing the application to handle unexpected conditions gracefully.
+  Striving for high code coverage encourages to write tests for all parts of the code, including edge cases and less common scenarios, while preparing the application to handle unexpected conditions gracefully.
 
 - **Provides Confidence in Code Quality:**
-Achieving a high percentage of code coverage gives confidence in the quality of the code. It also helps in maintaining a high standard of code quality over time.
+  Achieving a high percentage of code coverage gives confidence in the quality of the code. It also helps in maintaining a high standard of code quality over time.
 
 # How to use the code coverage tool?
 
@@ -92,7 +92,7 @@ Oppia Android supports code coverage analysis through two primary methods:
 
 ## 1. Continuous Integration Checks on Pull Requests
 
-Once a pull request (PR) is created, the Continuous Integration (CI) system automatically triggers a coverage check on all modified files. 
+Once a pull request (PR) is created, the Continuous Integration (CI) system automatically triggers a coverage check on all modified files.
 
 Note: The coverage checks are initiated only after the unit tests have successfully passed.
 
@@ -192,12 +192,14 @@ This section lists files that failed to acquire coverage data. Failures may occu
 - Bazel failing to collect coverage data for the source file.
 - Bazel lacking a reference to the required source file in the collected data.
 - Other potential reasons are still under exploration.
-The table has two columns:
+  
+  The table has three columns:
 
 1. **File:** Displays the file for which the error occurred (Clicking the drop-down reveals the file's path in the codebase).
 2. **Failure Reason:** Describes the reason for the failure.
+3. **Status:** Indicates that the coverage status is a failure.
 
-Note: If this table or section is not present in the coverage report, it indicates that no changes exhibited failure
+Note: If this table or section is not present in the coverage report, it indicates that no changes exhibited failure.
 
 #
 
@@ -215,9 +217,9 @@ Note: If this table or section is not present in the coverage report, it indicat
 
 #
 
-This section highlights files that have failed to meet the minimum coverage percentage. Any file that does not meet the minimum threshold percentage is considered to have a failing status. The minimum threshold is set to a standard value (currently as 70%) and displayed alongside the status for each file. 
+This section highlights files that have failed to meet the minimum coverage percentage. Any file that does not meet the minimum threshold percentage is considered to have a failing status. The minimum threshold is configured to a standard value, as specified in [CoverageReporter.kt](https://github.com/oppia/oppia-android/blob/develop/scripts/src/java/org/oppia/android/scripts/coverage/reporter/CoverageReporter.kt), and this value is shown alongside the status for each file.
 
-Files with overridden coverage thresholds are indicated by an asterisk (*) and include the specific required percentage. 
+Files with overridden coverage thresholds are indicated by an asterisk (*) and include the specific required percentage.
 
 Note: Files listed may have met the standard minimum threshold but still fail if they do not achieve the required overridden coverage percentage. These files are strictly obligated to meet their specific required percentage and do not consider the minimum threshold.
 
@@ -247,9 +249,9 @@ The data presented includes:
 
 #
 
-This section highlights files that have met the minimum coverage requirements. Files with overridden coverage thresholds are marked with an asterisk (*), and their specific required percentages are provided. 
+This section highlights files that have met the minimum coverage requirements. Files with overridden coverage thresholds are marked with an asterisk (*), and their specific required percentages are provided.
 
-These files have meet their overridden minimum coverage to achieve a passing status. 
+These files have meet their overridden minimum coverage to achieve a passing status.
 
 For a complete list of files with overridden coverage thresholds, refer to the [test_file_exemptions.textproto](https://github.com/oppia/oppia-android/blob/develop/scripts/assets/test_file_exemptions.textproto) file.
 
@@ -277,13 +279,13 @@ The data presented includes:
 
 Certain files are exempt from coverage checks. These exemptions include:
 
-1. **Test File Exemptions:** Files that do not have corresponding test files are exempt from coverage checks. Since no test files are available for these sources, coverage analysis cannot be performed, and these files are therefore skipped.
+1. **Test File Exemptions:** Files that are exempted from having corresponding test files are also exempted from coverage checks. Since no test files are available for these sources, coverage analysis cannot be performed, and these files are therefore skipped.
 
 2. **Source File Incompatibility Exemptions:** Some files are currently incompatible with Bazel coverage execution ([see tracking issue #5481](https://github.com/oppia/oppia-android/issues/5481)) and are temporarily excluded from coverage checks.
 
 You can find the complete list of exemptions in this file: [test_file_exemptions.textproto](https://github.com/oppia/oppia-android/blob/develop/scripts/assets/test_file_exemptions.textproto)
 
-This section appears at the bottom of the report, as a drop-down. It includes a table listing the exemptions as,
+This section appears at the bottom of the report, as a drop-down. It includes a table listing the exemptions with columns:
 
 1. **File:** Displays the file name that is exempted (Clicking the drop-down reveals the file's path in the codebase).
 2. **Failure Reason:** Describes the specific reason for its exemption.
@@ -293,15 +295,15 @@ With this report, you can review the coverage percentages for various files and 
 
 ## 2. Local Command-Line Interface (CLI) Tools
 
-While the CI check provides an overview of coverage, you might want to visualize how tests cover specific files locally, including which lines are covered and which are not. For this, Oppia's local command-line coverage tooling is useful. 
+While the CI check provides an overview of coverage, you might want to visualize how tests cover specific files locally, including which lines are covered and which are not. For this, Oppia's local command-line coverage tooling is useful.
 
-Note: Follow these [Bazel setup instructions](https://github.com/oppia/oppia-android/wiki/Oppia-Bazel-Setup-Instructions) if Bazel isn't yet set up on your device:
+Note: Follow these [Bazel setup instructions](https://github.com/oppia/oppia-android/wiki/Oppia-Bazel-Setup-Instructions) if Bazel isn't yet set up in your local development environment.
 
 Oppia Android allows you to generate coverage reports in HTML format using the command:
 
 ### Run Coverage
 
-```
+```sh
 bazel run //scripts:run_coverage -- <path_to_root> <list_of_relative_path_to_files>
 ```
 
@@ -310,15 +312,15 @@ bazel run //scripts:run_coverage -- <path_to_root> <list_of_relative_path_to_fil
 
 For example, to analyze coverage for the file MathTokenizer.kt, use the relative path:
 
-```
+```sh
 bazel run //scripts:run_coverage -- $(pwd) utility/src/main/java/org/oppia/android/util/math/MathTokenizer.kt
 ```
 
 By default, this will generate an HTML report in the coverage_reports directory. For the given file, the report will be saved as **coverage_reports/utility/src/main/java/org/oppia/android/util/math/MathTokenizer/coverage.html**
 
-A list of files can be provided as an input to generate coverage reports for all the files.
+A list of files can be provided as an input to generate coverage reports for each of the provided the files. An example of this is:
 
-```
+```sh
 bazel run //scripts:run_coverage -- $(pwd) 
 utility/src/main/java/org/oppia/android/util/math/MathTokenizer.kt 
 utility/src/main/java/org/oppia/android/util/parser/math/MathModel.kt
@@ -328,48 +330,55 @@ utility/src/main/java/org/oppia/android/util/parser/math/MathModel.kt
 
 The default wait time for a process to complete is 300 seconds (5 minutes). If the process does not finish within this period, you may encounter a "Process Did Not Finish Within Intended Time" error. To extend the wait time, you can modify the timeout setting by adding the flag --processTimeout=15 (The Time unit is minutes).
 
-```
+```sh
 bazel run //scripts:run_coverage -- $(pwd)
 utility/src/main/java/org/oppia/android/util/parser/math/MathModel.kt --processTimeout=15
 ```
 
 ## 2.1 Understanding the CI Coverage Report
 
-Let's examine the coverage.html report located at coverage_reports/utility/src/main/java/org/oppia/android/util/math/MathTokenizer/coverage.html to understand its contents.
+Let's examine the example coverage.html report (generated using the sample command in the previous section) to understand its contents. The report should be located at ``coverage_reports/utility/src/main/java/org/oppia/android/util/math/MathTokenizer/coverage.html``.
 
-**Header Section:** At the top of the report, you'll find information including:
-
-![image](https://github.com/user-attachments/assets/08c4f0a0-51b5-4d8e-a2f3-ff13d8b6cb2f)
+The report is divided into two sections:
+- Coverage Overview 
+- Line-by-Line Coverage Breakdown
 
 #
+
+### Coverage Overview
+
+In the top section of the report, you'll find the following details:
+
+![image](https://github.com/user-attachments/assets/e366af1f-2f64-4f14-a7e4-f7a592688c6c)
 
 - **File Path:** The relative path of the file to the oppia-android codebase.
 - **Coverage Percentage:** The percentage of code covered by tests.
 - **Line Coverage Data:** Details on the coverage of individual lines.
 - **Main Content:**
 
-Visual Coverage Representation: The report visually highlights which lines are covered and which are not.
-
-![image](https://github.com/user-attachments/assets/0e36fde3-639b-4874-b809-59d33827388d)
-
-
 #
+
+### Line-by-Line Coverage Breakdown
+
+The subsequent section of the report visually represents the coverage status of each line of the source code.
 
 - **Red Lines:** Indicate lines not covered by test cases.
 - **Green Lines:** Represent lines that are covered by test cases.
+
+![image](https://github.com/user-attachments/assets/1ab89162-845f-4c30-91ce-f21fee8e692d)
 
 These generated html reports are be used to identify areas of your code that may need additional testing.
 
 ## Increasing Code Coverage Metrics
 
-While figuring out which lines are covered and which are not, you can increase code coverage by ensuring that each line is thoroughly tested. To enhance code coverage effectiveness, locate the test files associated with the source file (typically found in the same package but within the test directories). 
+While figuring out which lines are covered and which are not, you can increase code coverage by ensuring that each line is thoroughly tested. To enhance code coverage effectiveness, locate the test files associated with the source file (typically found in the same package but within the test directories).
 
-Note: Some files in the app module may have multiple test files, located in the sharedTest and test packages, all testing a single source file. (eg: The file StateFragment.kt has 2 test files StateFragmentTest.kt under sharedTest and StateFragmentLocalTest.kt under test folder)
+Note: Some files in the app module may have multiple test files, located in the sharedTest and test packages, all testing a single source file. For example: [StateFragment.kt](https://github.com/oppia/oppia-android/blob/develop/app/src/main/java/org/oppia/android/app/player/state/StateFragment.kt) has 2 test files [StateFragmentTest.kt](https://github.com/oppia/oppia-android/blob/develop/app/src/sharedTest/java/org/oppia/android/app/player/state/StateFragmentTest.kt) under ``app/src/sharedTest`` and [StateFragmentLocalTest.kt](https://github.com/oppia/oppia-android/blob/develop/app/src/test/java/org/oppia/android/app/player/state/StateFragmentLocalTest.kt) under ``app/src/test``.
 
 By identifying and adding appropriate test scenarios to cover previously uncovered lines, you will boost the coverage percentage and improve the overall quality and reliability of your code.
 
 ## Limitations of the code coverage tool
 
-1. **Incompatibility with Code Coverage Analysis:** Certain test targets in the Oppia-Android codebase fail to execute and collect coverage using the Bazel coverage command. The underlying issues are still being investigated ([see tracking issue #5481](https://github.com/oppia/oppia-android/issues/5481)), and these files are currently exempt from coverage checks.
+1. **Incompatibility with Code Coverage Analysis:** Certain test targets in the Oppia-Android codebase fail to execute and collect coverage using the Bazel coverage command. The underlying issues are still being investigated ([see tracking issue #5481](https://github.com/oppia/oppia-android/issues/5481)), and these files are currently exempt from coverage checks. However, it's expected that all new test files should work without needing this exemption.
 
 2. **Function and Branch Coverage:** The Oppia-Android code coverage tool currently provides only line coverage data. It does not include information on function or branch coverage.
