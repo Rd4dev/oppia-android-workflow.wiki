@@ -892,7 +892,7 @@ class BankAccountTests {
 }
 ```
 
-### 3. Test Specific Names
+### 3. Descriptive Test Names
 
 Naming test functions descriptively helps in identifying the purpose and scope of each test. Use names that reflect the specific behavior being tested.
 
