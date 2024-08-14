@@ -1148,7 +1148,7 @@ private fun printReceipt(amount: Double) {
 
 2.1 The Conditional Call
 
-Identify the condition that controls whether the line of code is executed, here it is the condition to have the **needReceipt** set to **true** to call the `printReceipt` method.
+Identify the condition that controls whether the line of code is executed. Here it is the condition to have the value of **needReceipt** set to **true** to call the `printReceipt` method.
 
 ```
 if (needReceipt) {
@@ -1158,7 +1158,73 @@ if (needReceipt) {
 
 ```mermaid
 graph TD
-    D[Condition if needReceipt is true] --> E[Method Call - printReceipt]
+    D[Condition - if needReceipt is true] --> E[Method Call - printReceipt]
     E --> F[printReceipt]
     F --> G[print - Receipt: Withdrew $400]
 ```
+
+2.2 Determine the Origin of the Conditional Value
+
+Next, trace where this conditional value is set in the method. This helps to identify the requirement of the condition to set a passing value and access the method call.
+
+```
+fun withdraw(
+    requestedUsername: String,
+    requestedPassword: String,
+    amount: Double,
+    needReceipt: Boolean = false, // Defaults to false   ---------.
+    file: File? = null                                            :
+) {                                                               :
+                                                                  :  
+    if (needReceipt) {                    <-----------------------`
+        printReceipt(amount)
+    }
+}
+```
+
+```mermaid
+graph TD
+    B[needReceipt Default to false]
+    D[Condition - if needReceipt is true] --> E[Method Call - printReceipt]
+    E --> F[printReceipt]
+    F --> G[print - Receipt: Withdrew $400]
+```
+
+It can be seen that the **needReceipt** value is passed as a parameter while having a **default value** of **false**. Since the value was **never set to true** in our test case, 
+
+```
+@Test
+fun testWithdraw_withValidCredentials_printsWithdrawMessage() {
+    ...
+
+    account.withdraw("user", "password", 200.0, file = file)
+
+    ...
+}
+```
+
+it defaulted to being false thereby never meeting the condition to perform the `printReceipt`.
+
+2.3 Trace Back to the Method Call
+
+Identify the method or function that influences the needReceipt parameter and trace it to the public API where it is used. By understanding this connection, you can modify the needReceipt parameter’s default value in withdraw to affect the behavior of the code.
+
+```
+fun withdraw(
+    requestedUsername: String,
+    requestedPassword: String,
+    amount: Double,
+    needReceipt: Boolean = false, // Defaults to false   
+    file: File? = null                                          
+) {  }
+```
+
+```mermaid
+graph TD
+    A[Public API - withdraw] --> B[needReceipt Default to false]
+    D[Condition - if needReceipt is true] --> E[Method Call - printReceipt]
+    E --> F[printReceipt]
+    F --> G[print - Receipt: Withdrew $400]
+```
+
+
