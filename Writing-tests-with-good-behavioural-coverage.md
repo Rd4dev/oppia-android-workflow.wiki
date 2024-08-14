@@ -1061,9 +1061,43 @@ Understanding how to map a line of code to its corresponding behaviors is essent
 
 Let's use our Bank API code from previous examples to understand how to map uncovered lines of code to their corresponding behaviors and effectively write tests to cover them.
 
+Consider that our test suite covers the code as follows:
+
+**Test:**
+
+```
+@Test
+fun testWithdraw_withValidCredentials_printsWithdrawMessage() {
+    val account = BankAccount(1000.0, "user", "password")
+    val file = File("file.pdf")
+
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0, file = file)
+
+    assertThat(output.toString().trim()).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
+    System.setOut(System.out)
+}
+```
+
+This validates the code behaviour to function properly with valid inputs.
+
 ### 1. Identify the Line of Code
 
-You can use the Oppia Android code coverage tooling to analyze the code coverage. This will generate an HTML report that helps you visualize the lines covered in green highlight and those not covered in red highlight.
+You can utilize the Oppia Android code coverage tool to assess the coverage for this code. This will generate an HTML report that helps you visualize the lines covered in green highlight and those not covered in red highlight.
 
 ![image](https://github.com/user-attachments/assets/53bde5dd-3f96-4454-8ed8-159fb090f20e)
+
+Analyzing the report reveals that the line, 
+
+```
+println("Receipt: Withdrew $amount. Current balance: $balance")
+``` 
+
+and its function call `printReceipt` are marked in red, indicating that this line was never executed by the test case. This suggests that the functionality is not covered by the current tests, potentially exposing it to issues or regressions if the code is modified in the future. The green highlights indicate the lines of code that are covered by test cases.
+
+For more information on how to utilize this tool effectively, please refer to the [Oppia Android Code Coverage](https://github.com/oppia/oppia-android/wiki/Oppia-Android-Code-Coverage) page.
+
+
 
