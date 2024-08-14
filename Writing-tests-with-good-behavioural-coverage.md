@@ -491,7 +491,9 @@ Test edge cases where exceptions might be thrown, such as boundary values or ext
 
 ```
 fun calculateDiscount(price: Double, discountPercent: Double): Double {
-    if (price < 0 || discountPercent < 0) throw IllegalArgumentException("Price and discount cannot be negative")
+    if (price < 0 || discountPercent < 0) { 
+        throw IllegalArgumentException("Price and discount cannot be negative")
+    }
     return price - (price * discountPercent / 100)
 }
 ```
