@@ -619,6 +619,7 @@ fun testWithdraw_validData_outputsCorrectBalance() {
 
     val outputLines = output.toString().trim()
     assertThat(outputLines).isEqualTo("Withdrew 200.0. New balance is 800.0")
+    System.setOut(System.out)
 }
 ```
 
@@ -709,6 +710,7 @@ fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
 
     val outputLines = output.toString().trim()
     assertThat(outputLines).doesNotContain("Receipt: Withdrew 200.0. Current balance: 800.0")
+    System.setOut(System.out)
 }
 
 @Test
@@ -721,6 +723,7 @@ fun testWithdraw_withNeedReceipt_receiptPrinted() {
 
     val outputLines = output.toString().trim()
     assertThat(outputLines).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
+    System.setOut(System.out)
 }
 
 @Test
@@ -733,12 +736,13 @@ fun testWithdraw_withoutNeedReceipt_noReceiptPrinted() {
 
     val outputLines = output.toString().trim()
     assertThat(outputLines).doesNotContain("Receipt: Withdrew 200.0. Current balance: 800.0")
+    System.setOut(System.out)
 }
 ```
 
 These tests check if the receipt value is correctly processed. They ensure that receipts are printed when requested and not printed otherwise.
 
-### 6. Testing File 
+### 6. Testing Validity of File 
 
 Testing how an API handles file inputs is crucial because:
 
@@ -793,6 +797,7 @@ fun testWithdraw_withValidFile_processesFile() {
     account.withdraw("user", "password", 200.0, file = validFile)
 
     assertThat(output.toString().trim()).isEqualTo("Processing file: passbook.pdf")
+    System.setOut(System.out)
 }
 ```
 
@@ -817,6 +822,7 @@ fun testWithdraw_withNoFile_producesNoFileProcessingOutput() {
     account.withdraw("user", "password", 200.0) // No file provided
 
     assertThat(output.toString().trim()).doesNotContain("Processing file")
+    System.setOut(System.out)
 }
 ```
 
@@ -834,6 +840,128 @@ fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
     account.withdraw("user", "password", 200.0) // Using default receipt flag (false)
 
     assertThat(output.toString().trim()).doesNotContain("Receipt:")
+    System.setOut(System.out)
 }
 ```
+
+This test verifies that no receipt message is output when the default receipt flag is in use, ensuring that the API respects the default behavior and does not produce unintended output.
+
+## Testing Practices for Effective Validation
+
+The following best practices are meant to assist in the organization and execution of tests. By following these guidelines, you can ensure that your testing process is efficient, thorough, and well-structured.
+
+### 1. Use of Helper Functions
+
+Helper functions are crucial for avoiding repetitive code, especially for pre-setup tasks that are used across multiple test cases. In this scenario, initializing the bank data or ensuring the proper state of the BankAccount object can be encapsulated in helper functions.
+
+```
+// Helper function to initialize a BankAccount with default data
+fun createDefaultBankAccount(): BankAccount {
+    return BankAccount(1000.0, "user", "password")
+}
+```
+
+This helps to reduce redundancy and maintain consistency across multiple test cases by centralizing repetitive setup tasks.
+
+### 2. Setup and Teardown using `@Before` and `@After`
+
+Using `@Before` and `@After` annotations ensures that common setup and cleanup tasks are automatically executed before and after each test case, maintaining a clean and consistent test environment.
+
+**Example:**
+
+```
+class BankAccountTests {
+
+    private lateinit var account: BankAccount
+
+    @Before
+    fun setUp() {
+        // Initialize a BankAccount instance before each test
+        account = createDefaultBankAccount()
+    }
+
+    @After
+    fun cleanup() {
+        // Clean up any resources or data after each test
+    
+        // Restore the original system output stream after test
+        System.setOut(System.out)
+    }
+
+    // Test cases here
+}
+```
+
+### 3. Test Specific Names
+
+Naming test functions descriptively helps in identifying the purpose and scope of each test. Use names that reflect the specific behavior being tested.
+
+```
+@Test
+fun testWithdraw_withValidData_updatesBalance() {
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0)
+
+    // Check that the withdrawal output is correct and no exceptions are thrown
+    assertThat(output.toString().trim()).contains("Withdrew 200.0. New balance is 800.0")
+    System.setOut(System.out)
+}
+
+@Test
+fun testWithdraw_withNoFile_producesNoFileProcessingOutput() {
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0)
+
+    // Ensure no file processing message is output when no file is provided
+    assertThat(output.toString().trim()).doesNotContain("Processing file")
+    System.setOut(System.out)
+}
+
+@Test
+fun testWithdraw_withInvalidFileFormat_throwsException() {
+    val invalidFile = File("invalidFile.txt")
+
+    // Verify that an invalid file format results in an appropriate exception
+    val exception = assertThrows<IllegalArgumentException> {
+        account.withdraw("user", "password", 200.0, file = invalidFile)
+    }
+    assertThat(exception.message).contains("Invalid file format")
+}
+
+@Test
+fun testWithdraw_withUnavailableFile_throwsException() {
+    val unavailableFile = File("nonExistentFile.pdf")
+
+    // Verify that attempting to use a non-existent file results in an exception
+    val exception = assertThrows<IllegalArgumentException> {
+        account.withdraw("user", "password", 200.0, file = unavailableFile)
+    }
+    assertThat(exception.message).contains("File not found")
+}
+
+@Test
+fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0)
+
+    // Ensure that no receipt is printed when the default receipt flag is used
+    assertThat(output.toString().trim()).doesNotContain("Receipt:")
+    System.setOut(System.out)
+}
+```
+
+**Importance of Specific Naming and Conditions:**
+
+- Clarity: Specific names and conditions make tests easier to understand and manage.
+- Focus: Helps pinpoint exact scenarios being tested, improving test coverage.
+- Debugging: Clear names and conditions aid in quickly identifying the cause of failures.
+- Documentation: Serves as self-documentation, providing insight into test purpose and scope.
+- Maintenance: Simplifies updates and modifications by clearly defining what each test covers.
+
 
