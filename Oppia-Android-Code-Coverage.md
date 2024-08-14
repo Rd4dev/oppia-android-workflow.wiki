@@ -347,9 +347,9 @@ The report is divided into two sections:
 
 ### Coverage Overview
 
-In the top section of the report, you'll find the following details:
-
 ![image](https://github.com/user-attachments/assets/e366af1f-2f64-4f14-a7e4-f7a592688c6c)
+
+In the top section of the report, you'll find the following details:
 
 - **File Path:** The relative path of the file to the oppia-android codebase.
 - **Coverage Percentage:** The percentage of code covered by tests.
@@ -365,7 +365,7 @@ The subsequent section of the report visually represents the coverage status of 
 - **Red Lines:** Indicate lines not covered by test cases.
 - **Green Lines:** Represent lines that are covered by test cases.
 
-![image](https://github.com/user-attachments/assets/1ab89162-845f-4c30-91ce-f21fee8e692d)
+![image](https://github.com/user-attachments/assets/c1d55cf8-94bf-4ab5-a02b-c95264e854db)
 
 These generated html reports are be used to identify areas of your code that may need additional testing.
 
