@@ -520,3 +520,320 @@ fun testCalculateDiscount_forNegativeDiscount_throwsIllegalArgumentException() {
 
 # Guidelines for Testing Public Methods
 
+A public API (Application Programming Interface) refers to the set of methods, properties, and functionalities exposed by a class or module for use by external code. It defines how other parts of a system or external systems can interact with the functionality provided by that class or module.
+
+Public APIs are essential because they provide a way to interact with the functionality of a class or module without exposing its internal workings. They define how external code can use the functionality offered by the class or module, ensuring that interactions are safe and predictable while keeping the internal implementation hidden and secure.
+
+Let's consider the following example for a public API to withdraw money from the BankAccount.
+
+```
+class BankAccount(
+    private var balance: Double, 
+    private val username: String, 
+    private val password: String 
+) {
+
+    // Public method to withdraw money
+    fun withdraw(
+        requestedUsername: String, // Username provided for the withdrawal
+        requestedPassword: String, // Password provided for the withdrawal
+        file: File? = null // Optional passbook file to upload to note transactions
+        amount: Double, // Amount to withdraw
+        needReceipt: Boolean = false // Flag to indicate if a receipt is needed, defaults to false
+    ) {
+        // Verify user credentials
+        // Validate withdrawal amount
+        // Perform the withdrawal operation
+        // Print a receipt if needed
+        println("Withdrawing $amount for $requestedUsername")
+        if (needReceipt) {
+            println("Receipt: Withdrew $amount.")
+        }
+
+        // Process the file if provided
+        file?.let {
+            processFile(it)
+        }
+    }
+
+    private fun isValidUser(requestedUsername: String, requestedPassword: String): Boolean {
+        return true
+    }
+
+    private fun isValidWithdrawal(amount: Double): Boolean {
+        return true
+    }
+
+    private fun performWithdrawal(amount: Double) {
+        println("Withdrew $amount. New balance is $balance")
+    }
+
+    private fun printReceipt(amount: Double) {
+        println("Receipt: Withdrew $amount. Current balance: $balance")
+    }
+
+    private fun processFile(file: File) {
+        println("Processing file: ${file.name}")
+    }
+}
+```
+
+The **`withdraw`** method serves as the single public entry point for withdrawing money from the account. It handles user validation, amount checking, optional file upload and printing of the receipt. By keeping the internal methods private, the class ensures that the operations are performed in a controlled manner while hiding the complexity of these operations from the user.
+
+## Testing Public API
+
+Testing a public API involves verifying that its methods and functionalities work as expected under various conditions. To ensure comprehensive coverage, it's important to focus on the behavior of the API rather than just individual lines of code.
+
+### 1. Checking Pre-Conditions
+
+Ensure the necessary setup, such as initializing bank data, is completed before running tests.
+
+**Test:**
+
+```
+@Test
+fun testWithdraw_noBankData_initializationError() {
+    val account = BankAccount(null, null, null) // Initialize with null values
+
+    val exception = assertThrows<IllegalStateException> {
+        account.withdraw("user", "password", 200.0)
+    }
+    assertThat(exception.message).contains("Bank data not initialized")
+}
+```
+
+This test ensures that if the bank data is not set up properly, the system throws an appropriate exception. This is important to verify that the API behaves correctly when initialization is incomplete.
+
+### 2. Testing Valid Data
+
+Verify that the API correctly processes valid input data.
+
+```
+@Test
+fun testWithdraw_validData_outputsCorrectBalance() {
+    val account = BankAccount(1000.0, "user", "password")
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0)
+
+    val outputLines = output.toString().trim()
+    assertThat(outputLines).isEqualTo("Withdrew 200.0. New balance is 800.0")
+}
+```
+
+### 3. Testing Invalid Data
+
+Ensure the API handles incorrect or invalid data properly.
+
+```
+@Test
+fun testWithdraw_invalidUserName_throwsException() {
+    val account = BankAccount(1000.0, "user", "password")
+
+    val exception = assertThrows<IllegalArgumentException> {
+        account.withdraw("invalidUser", "password", 200.0)
+    }
+    assertThat(exception).contains("Invalid credentials")
+}
+
+@Test
+fun testWithdraw_invalidPassword_throwsException() {
+    val account = BankAccount(1000.0, "user", "password")
+
+    val exception = assertThrows<IllegalArgumentException> {
+        account.withdraw("user", "invalidPassword", 200.0)
+    }
+    assertThat(exception).contains("Invalid credentials")
+}
+```
+
+### 4. Testing Edge Cases
+
+Verify the API's behavior with edge cases and boundary conditions.
+
+```
+@Test
+fun testWithdraw_emptyUsername_throwsException() {
+    val account = BankAccount(1000.0, "user", "password")
+
+    val exception = assertThrows<IllegalArgumentException> {
+        account.withdraw("", "password", 200.0)
+    }
+    assertThat(exception.message).contains("Username cannot be empty")
+}
+
+@Test
+fun testWithdraw_emptyBalance_throwsException() {
+    val account = BankAccount(0.0, "user", "password")
+
+    val exception = assertThrows<IllegalArgumentException> {
+        account.withdraw("user", "password", 200.0)
+    }
+    assertThat(exception.message).contains("Insufficient balance")
+}
+
+@Test
+fun testWithdraw_emptyAmount_throwsException() {
+    val account = BankAccount(1000.0, "user", "password")
+
+    val exception = assertThrows<IllegalArgumentException> {
+        account.withdraw("user", "password", 0.0)
+    }
+    assertThat(exception.message).contains("Invalid withdrawal amount")
+}
+
+@Test
+fun testWithdraw_amountGreaterThanBalance_throwsException() {
+    val account = BankAccount(1000.0, "user", "password")
+
+    val exception = assertThrows<IllegalArgumentException> {
+        account.withdraw("user", "password", 1500.0)
+    }
+    assertThat(exception.message).contains("Invalid withdrawal amount")
+}
+```
+
+### 5. Testing Default Values
+
+Verify the API's behaviour with different receipt parameter values.
+
+```
+@Test
+fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
+    val account = BankAccount(1000.0, "user", "password")
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0)
+
+    val outputLines = output.toString().trim()
+    assertThat(outputLines).doesNotContain("Receipt: Withdrew 200.0. Current balance: 800.0")
+}
+
+@Test
+fun testWithdraw_withNeedReceipt_receiptPrinted() {
+    val account = BankAccount(1000.0, "user", "password")
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0, needReceipt = true)
+
+    val outputLines = output.toString().trim()
+    assertThat(outputLines).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
+}
+
+@Test
+fun testWithdraw_withoutNeedReceipt_noReceiptPrinted() {
+    val account = BankAccount(1000.0, "user", "password")
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0, needReceipt = false)
+
+    val outputLines = output.toString().trim()
+    assertThat(outputLines).doesNotContain("Receipt: Withdrew 200.0. Current balance: 800.0")
+}
+```
+
+These tests check if the receipt value is correctly processed. They ensure that receipts are printed when requested and not printed otherwise.
+
+### 6. Testing File 
+
+Testing how an API handles file inputs is crucial because:
+
+1. File Format Validation: Ensures that only acceptable file formats are processed, avoiding potential errors or security issues.
+2. File Existence: Confirms that the API properly handles cases where files are missing, preventing unexpected failures.
+3. File Processing: Validates that the API processes files correctly when they are valid, ensuring proper functionality.
+
+**Test:**
+
+a. Testing with Invalid File Format
+
+```
+@Test
+fun testWithdraw_withInvalidFileFormat_throwsException() {
+    val account = BankAccount(1000.0, "user", "password")
+    val invalidFile = File("invalidFile.txt") // File with an invalid format
+
+    val exception = assertThrows<IllegalArgumentException> {
+        account.withdraw("user", "password", 200.0, file = invalidFile)
+    }
+    assertThat(exception).contains("Invalid file format")
+}
+```
+
+b. Testing with Unavailable File
+
+```
+@Test
+fun testWithdraw_withUnavailableFile_throwsException() {
+    val account = BankAccount(1000.0, "user", "password")
+    val unavailableFile = File("nonExistentFile.pdf") // File that does not exist
+
+    val exception = assertThrows<IllegalArgumentException> {
+        account.withdraw("user", "password", 200.0, file = unavailableFile)
+    }
+    assertThat(exception).contains("File not found")
+}
+```
+
+c. Testing with Valid File
+
+```
+@Test
+fun testWithdraw_withValidFile_processesFile() {
+    val account = BankAccount(1000.0, "user", "password")
+    val validFile = File("passbook.pdf")
+    validFile.createNewFile() // Ensure the file exists for the test
+
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0, file = validFile)
+
+    assertThat(output.toString().trim()).isEqualTo("Processing file: passbook.pdf")
+}
+```
+
+These tests collectively cover critical aspects of file handling, ensuring robust and reliable API functionality.
+
+### 7. Testing Absence of Unwanted Output
+
+In addition to validating correct handling of valid and invalid files, it's also important to ensure that unwanted output or behavior does not occur.
+
+**Test:**
+
+a. Ensure No Processing Message for Missing File
+
+```
+@Test
+fun testWithdraw_withNoFile_producesNoFileProcessingOutput() {
+    val account = BankAccount(1000.0, "user", "password")
+
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0) // No file provided
+
+    assertThat(output.toString().trim()).doesNotContain("Processing file")
+}
+```
+
+This test ensures that no unwanted methods, such as file processing, are called when the file parameter is not provided, thereby verifying that the API behaves as expected without unnecessary actions.
+
+b. Ensure No Receipt Message for Default Value
+
+```
+@Test
+fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
+    val account = BankAccount(1000.0, "user", "password")
+    val output = ByteArrayOutputStream()
+    System.setOut(PrintStream(output))
+
+    account.withdraw("user", "password", 200.0) // Using default receipt flag (false)
+
+    assertThat(output.toString().trim()).doesNotContain("Receipt:")
+}
+```
+
