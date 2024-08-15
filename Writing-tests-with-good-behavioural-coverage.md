@@ -1118,6 +1118,9 @@ Flow Diagram
 ```mermaid
 graph TD
     F[printReceipt] --> G[print - Receipt: Withdrew $400]
+
+    style F fill:#cfc,stroke:#333,stroke-width:1px
+    style G fill:#cfc,stroke:#333,stroke-width:1px
 ```
 
 **2. Traceback to the calling point:**
@@ -1163,6 +1166,11 @@ graph TD
     D[Condition - if needReceipt is true] --> E[Method Call - printReceipt]
     E --> F[printReceipt]
     F --> G[print - Receipt: Withdrew $400]
+
+    style D fill:#cfc,stroke:#333,stroke-width:1px
+    style E fill:#cfc,stroke:#333,stroke-width:1px
+    style F fill:#cfc,stroke:#333,stroke-width:1px
+    style G fill:#cfc,stroke:#333,stroke-width:1px
 ```
 
 2.2 Determine the Origin of the Conditional Value
@@ -1192,6 +1200,12 @@ graph TD
     D[Condition - if needReceipt is true] --> E[Method Call - printReceipt]
     E --> F[printReceipt]
     F --> G[print - Receipt: Withdrew $400]
+
+    style B fill:#FFB6C1,stroke:#333,stroke-width:1px, color:#00
+    style D fill:#cfc,stroke:#333,stroke-width:1px
+    style E fill:#cfc,stroke:#333,stroke-width:1px
+    style F fill:#cfc,stroke:#333,stroke-width:1px
+    style G fill:#cfc,stroke:#333,stroke-width:1px
 ```
 
 It can be seen that the **needReceipt** value is passed as a parameter while having a **default value** of **false**. Since the value was **never set to true** in our test case, 
@@ -1233,6 +1247,14 @@ graph TD
     D --> E[Method Call - printReceipt]
     E --> F[printReceipt]
     F --> G[print - Receipt: Withdrew $400]
+
+    style A fill:#87CEEB,stroke:#333,stroke-width:1px, color:#000
+    style B fill:#FFB6C1,stroke:#333,stroke-width:1px, color:#00
+    style C fill:#cfc,stroke:#333,stroke-width:1px
+    style D fill:#cfc,stroke:#333,stroke-width:1px
+    style E fill:#cfc,stroke:#333,stroke-width:1px
+    style F fill:#cfc,stroke:#333,stroke-width:1px
+    style G fill:#cfc,stroke:#333,stroke-width:1px
 ```
 
 **3. Add Test Case to Cover the Line:**
