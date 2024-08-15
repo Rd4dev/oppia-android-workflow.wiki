@@ -396,7 +396,7 @@ This allows to catch and handle issues, allowing the program to continue running
 
 For instance, to handle division by zero error.
 
-```
+```kotlin
 fun divide(a: Int, b: Int): Int {
     if (b == 0) throw ArithmeticException("Division by zero")
     return a / b
