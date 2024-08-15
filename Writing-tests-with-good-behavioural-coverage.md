@@ -26,7 +26,7 @@ Focusing on behavioral coverage is essential because:
 
 Let's understand it better with a sample function. Consider this function that validates a name:
 
-```
+```kotlin
 fun getName(name: String? = " ") =
     name?.takeIf { it.all { char -> char.isLetterOrWhitespace() } }
         ?: throw IllegalArgumentException("Invalid name")
@@ -36,7 +36,7 @@ fun getName(name: String? = " ") =
 
 A basic test case for line coverage might look like this:
 
-```
+```kotlin
 @Test fun testValidName() {
     // Tests line coverage by hitting the line where name is accessed
     assertThat(getName("Alice"), equalTo("Alice")) 
@@ -49,7 +49,7 @@ A basic test case for line coverage might look like this:
 
 To ensure behavioral coverage, the test needs to verify various conditions:
 
-```
+```kotlin
 @Test fun testGetName_withDefaultValue_result(getName()) {
     // Default value when no name is provided
     assertThat(getName(), equalTo(" ")) 
@@ -108,7 +108,7 @@ Before you start writing tests, it's essential to thoroughly understand the requ
 
 The function to determine if an item should be bought based on the price and budget is,
 
-```
+```kotlin
 fun shouldBuyItem(price: Double, budget: Double): Boolean {
     return price <= budget
 }
@@ -118,7 +118,7 @@ fun shouldBuyItem(price: Double, budget: Double): Boolean {
 
 To ensure that the shouldBuyItem function works correctly, we can add the following test cases,
 
-```
+```kotlin
 @Test
 fun testShouldBuyItem_withPriceWithinBudget_returnsTrue() {
     assertTrue(shouldBuyItem(50.0, 100.0))
@@ -138,12 +138,12 @@ Each test case should:
 - Use descriptive names for your test methods.
 
 Naming Convention:
-```
+```kotlin
 testAction_withOneCondition_withSecondCondition_hasExpectedOutcome
 ```
 
 Example:
-```
+```kotlin
 testCheckSign_forPositiveInput_returnsPositive()
 testCheckSign_forNegativeInput_returnsNegative()
 testCheckSign_forZeroInput_returnsNeitherPositiveNorNegative()
@@ -167,7 +167,7 @@ Consider a function that manages a food order process. This function does the fo
 3. Display the order.
 4. Checks if the payment has been made and provides the corresponding message.
 
-```
+```kotlin
 fun processOrder(order: List<String>, paymentMade: Boolean): String {
     // List the food items
     val itemList = order.joinToString(", ")
@@ -196,7 +196,7 @@ Result: Payment successful
 
 **Single Test Case:**
 
-```
+```kotlin
 @Test
 fun testProcessOrder_allSteps_returnsCorrectMessage() {
     val result = processOrder(listOf("Pizza", "Burger"), paymentMade = true)
@@ -213,7 +213,7 @@ fun testProcessOrder_allSteps_returnsCorrectMessage() {
 
 **Test Case 1: Testing Listing items**
 
-```
+```kotlin
 @Test
 fun testProcessOrder_listsItems_correctly() {
     processOrder(listOf("Pizza", "Burger"), paymentMade = true)
@@ -224,7 +224,7 @@ fun testProcessOrder_listsItems_correctly() {
 
 **Test Case 2: Calculates Total**
 
-```
+```kotlin
 @Test
 fun testProcessOrder_calculatesTotal_correctly() {
     processOrder(listOf("Pizza", "Burger"), paymentMade = true)
@@ -235,7 +235,7 @@ fun testProcessOrder_calculatesTotal_correctly() {
 
 **Test Case 3: Payment Success**
 
-```
+```kotlin
 @Test
 fun testProcessOrder_paymentSuccessful() {
     processOrder(listOf("Pizza", "Burger"), paymentMade = true)
@@ -246,7 +246,7 @@ fun testProcessOrder_paymentSuccessful() {
 
 **Test Case 4: Payment Pending**
 
-```
+```kotlin
 @Test
 fun testProcessOrder_paymentPending() {
     processOrder(listOf("Pizza", "Burger"), paymentMade = false)
@@ -267,7 +267,7 @@ To ensure robust testing, it's crucial to cover various scenarios your function 
 
 Consider a function `checkSign` that takes an integer and returns a string indicating whether the number is positive, negative, or zero.
 
-```
+```kotlin
 fun checkSign(number: Int): String {
     return when {
         number > 0 -> "Positive"
@@ -281,7 +281,7 @@ fun checkSign(number: Int): String {
 
 Positive Number: Verifies that the function correctly identifies positive numbers.
 
-```
+```kotlin
 @Test
 fun testCheckNumber_forPositiveInput_returnsPositive() {
     assertThat(checkNumber(5), equalTo("Positive"))
@@ -290,7 +290,7 @@ fun testCheckNumber_forPositiveInput_returnsPositive() {
 
 Negative Number: Ensures that negative numbers are correctly classified.
 
-```
+```kotlin
 @Test
 fun testCheckNumber_forNegativeInput_returnsNegative() {
     assertThat(checkNumber(-3), equalTo("Negative"))
@@ -299,7 +299,7 @@ fun testCheckNumber_forNegativeInput_returnsNegative() {
 
 Zero: Checks that zero is handled correctly.
 
-```
+```kotlin
 @Test
 fun testCheckNumber_forZeroInput_returnsZero() {
     assertThat(checkNumber(0), equalTo("Zero"))
@@ -308,7 +308,7 @@ fun testCheckNumber_forZeroInput_returnsZero() {
 
 Maximum Value: Tests the function with Int.MAX_VALUE to ensure it handles the upper boundary.
 
-```
+```kotlin
 @Test
 fun testCheckNumber_forMaxValue_returnsPositive() {
     assertThat(checkNumber(Int.MAX_VALUE), equalTo("Positive"))
@@ -317,7 +317,7 @@ fun testCheckNumber_forMaxValue_returnsPositive() {
 
 Minimum Value: Tests the function with Int.MIN_VALUE to ensure it handles the lower boundary.
 
-```
+```kotlin
 @Test
 fun testCheckNumber_forMinValue_returnsNegative() {
     assertThat(checkNumber(Int.MIN_VALUE), equalTo("Negative"))
@@ -330,7 +330,7 @@ Testing all branches, paths, and conditions within your code is essential to ens
 
 Let's see the function to evaluate a user's access level based on their age and membership status.
 
-```
+```kotlin
 fun evaluateAccess(age: Int, isMember: Boolean): String {
     var result: String
 
@@ -357,7 +357,7 @@ The different scenarios and the expected outcomes are,
 
 Testing needs to be performed to cover all branches, paths and conditions.
 
-```
+```kotlin
 @Test
 fun testEvaluateAccess_adultMember() {
   assertThat(evaluateAccess(25, true), equalTo("Access granted"))
@@ -411,7 +411,7 @@ This allows to manage situations where the application may not continue running 
 
 For instance, 
 
-```
+```kotlin
 fun simulateError() {
     val arr = IntArray(Int.MAX_VALUE) // May cause OutOfMemoryError
 }
@@ -423,7 +423,7 @@ Ensure that the code handles invalid or unexpected inputs gracefully and verify 
 
 **Functionality:**
 
-```
+```kotlin
 fun divideNumbers(numerator: Int, denominator: Int): Int {
     if (denominator == 0) throw IllegalArgumentException("Denominator cannot be zero")
     return numerator / denominator
@@ -432,7 +432,7 @@ fun divideNumbers(numerator: Int, denominator: Int): Int {
 
 **Test Case:**
 
-```
+```kotlin
 @Test
 fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
     val exception = assertThrows<IllegalArgumentException> {
@@ -448,7 +448,7 @@ Testing exceptions and error handling is vital to ensure that applications behav
 
 Ensure that the correct type of exception is thrown in response to error conditions. This confirms that your error handling logic is specific and accurate.
 
-```
+```kotlin
 @Test
 fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
     assertThrows<IllegalArgumentException> {
@@ -461,7 +461,7 @@ fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
 
 It's crucial that exceptions contain meaningful messages that help diagnose issues. Verify that the exception messages are informative and relevant.
 
-```
+```kotlin
 @Test
 fun testDivideNumbers_forZeroDenominator_containsCorrectMessage() {
     val exception = assertThrows<IllegalArgumentException> {
@@ -475,7 +475,7 @@ fun testDivideNumbers_forZeroDenominator_containsCorrectMessage() {
 
 Exceptions should be thrown only under specific conditions, not during normal operations. Verify that exceptions are correctly managed according to the context.
 
-```
+```kotlin
 @Test
 fun testDivideNumbers_forValidInputs_returnsExpectedResult() {
     val result = divideNumbers(10, 2)
@@ -489,7 +489,7 @@ Test edge cases where exceptions might be thrown, such as boundary values or ext
 
 **Function with Edge Case Handling:**
 
-```
+```kotlin
 fun calculateDiscount(price: Double, discountPercent: Double): Double {
     if (price < 0 || discountPercent < 0) { 
         throw IllegalArgumentException("Price and discount cannot be negative")
@@ -500,7 +500,7 @@ fun calculateDiscount(price: Double, discountPercent: Double): Double {
 
 **Test Case:**
 
-```
+```kotlin
 @Test
 fun testCalculateDiscount_forNegativePrice_throwsIllegalArgumentException() {
     val exception = assertThrows<IllegalArgumentException> {
@@ -526,7 +526,7 @@ Public APIs are essential because they provide a way to interact with the functi
 
 Let's consider the following example for a public API to withdraw money from the BankAccount.
 
-```
+```kotlin
 class BankAccount(
     private var balance: Double, 
     private val username: String, 
@@ -590,7 +590,7 @@ Ensure the necessary setup, such as initializing bank data, is completed before 
 
 **Test:**
 
-```
+```kotlin
 @Test
 fun testWithdraw_noBankData_initializationError() {
     val account = BankAccount(null, null, null) // Initialize with null values
@@ -608,7 +608,7 @@ This test ensures that if the bank data is not set up properly, the system throw
 
 Verify that the API correctly processes valid input data.
 
-```
+```kotlin
 @Test
 fun testWithdraw_validData_outputsCorrectBalance() {
     val account = BankAccount(1000.0, "user", "password")
@@ -627,7 +627,7 @@ fun testWithdraw_validData_outputsCorrectBalance() {
 
 Ensure the API handles incorrect or invalid data properly.
 
-```
+```kotlin
 @Test
 fun testWithdraw_invalidUserName_throwsException() {
     val account = BankAccount(1000.0, "user", "password")
@@ -653,7 +653,7 @@ fun testWithdraw_invalidPassword_throwsException() {
 
 Verify the API's behavior with edge cases and boundary conditions.
 
-```
+```kotlin
 @Test
 fun testWithdraw_emptyUsername_throwsException() {
     val account = BankAccount(1000.0, "user", "password")
@@ -699,7 +699,7 @@ fun testWithdraw_amountGreaterThanBalance_throwsException() {
 
 Verify the API's behaviour with different receipt parameter values.
 
-```
+```kotlin
 @Test
 fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
     val account = BankAccount(1000.0, "user", "password")
@@ -754,7 +754,7 @@ Testing how an API handles file inputs is crucial because:
 
 a. Testing with Invalid File Format
 
-```
+```kotlin
 @Test
 fun testWithdraw_withInvalidFileFormat_throwsException() {
     val account = BankAccount(1000.0, "user", "password")
@@ -769,7 +769,7 @@ fun testWithdraw_withInvalidFileFormat_throwsException() {
 
 b. Testing with Unavailable File
 
-```
+```kotlin
 @Test
 fun testWithdraw_withUnavailableFile_throwsException() {
     val account = BankAccount(1000.0, "user", "password")
@@ -784,7 +784,7 @@ fun testWithdraw_withUnavailableFile_throwsException() {
 
 c. Testing with Valid File
 
-```
+```kotlin
 @Test
 fun testWithdraw_withValidFile_processesFile() {
     val account = BankAccount(1000.0, "user", "password")
@@ -811,7 +811,7 @@ In addition to validating correct handling of valid and invalid files, it's also
 
 a. Ensure No Processing Message for Missing File
 
-```
+```kotlin
 @Test
 fun testWithdraw_withNoFile_producesNoFileProcessingOutput() {
     val account = BankAccount(1000.0, "user", "password")
@@ -830,7 +830,7 @@ This test ensures that no unwanted methods, such as file processing, are called 
 
 b. Ensure No Receipt Message for Default Value
 
-```
+```kotlin
 @Test
 fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
     val account = BankAccount(1000.0, "user", "password")
@@ -854,7 +854,7 @@ When testing a single outcome like a successful withdrawal, you can use multiple
 
 Verifies that after withdrawing $200, the balance is updated to $800. This checks that the core functionality of updating the balance works correctly.
 
-```
+```kotlin
 @Test
 fun testWithdraw_withSufficientBalance_updatesBalance() {
     val output = ByteArrayOutputStream()
@@ -871,7 +871,7 @@ fun testWithdraw_withSufficientBalance_updatesBalance() {
 
 Ensures that when a receipt is requested, it includes the correct balance details of the withdrawal.
 
-```
+```kotlin
 @Test
 fun testWithdraw_withReceipt_generatesReceipt() {
     val output = ByteArrayOutputStream()
@@ -888,7 +888,7 @@ fun testWithdraw_withReceipt_generatesReceipt() {
 
 Confirms balance statement with the passbook file being updated when a file is provided. 
 
-```
+```kotlin
 @Test
 fun testWithdraw_withPassbook_updatesPassbook() {
     val passbookFile = File("passbook.pdf")
@@ -910,7 +910,7 @@ fun testWithdraw_withPassbook_updatesPassbook() {
 
 Validates that the correct message about the withdrawal is logged.
 
-```
+```kotlin
 @Test
 fun testWithdraw_withSufficientBalance_logsCorrectMessage() {
     val output = ByteArrayOutputStream()
@@ -927,7 +927,7 @@ fun testWithdraw_withSufficientBalance_logsCorrectMessage() {
 
 Ensures that the balance is updated correctly after a withdrawal.
 
-```
+```kotlin
 @Test
 fun testWithdraw_withSufficientBalance_updatesBalanceCorrectly() {
     account.withdraw("user", "password", 200.0)
@@ -945,7 +945,7 @@ The following best practices are meant to assist in the organization and executi
 
 Helper functions are crucial for avoiding repetitive code, especially for pre-setup tasks that are used across multiple test cases. In this scenario, initializing the bank data or ensuring the proper state of the BankAccount object can be encapsulated in helper functions.
 
-```
+```kotlin
 // Helper function to initialize a BankAccount with default data
 fun createDefaultBankAccount(): BankAccount {
     return BankAccount(1000.0, "user", "password")
@@ -960,7 +960,7 @@ Using `@Before` and `@After` annotations ensures that common setup and cleanup t
 
 **Example:**
 
-```
+```kotlin
 class BankAccountTests {
 
     private lateinit var account: BankAccount
@@ -987,7 +987,7 @@ class BankAccountTests {
 
 Naming test functions descriptively helps in identifying the purpose and scope of each test. Use names that reflect the specific behavior being tested.
 
-```
+```kotlin
 @Test
 fun testWithdraw_withValidData_updatesBalance() {
     val output = ByteArrayOutputStream()
@@ -1065,7 +1065,7 @@ Consider that our test suite covers the code as follows:
 
 **Test:**
 
-```
+```kotlin
 @Test
 fun testWithdraw_withValidCredentials_printsWithdrawMessage() {
     val account = BankAccount(1000.0, "user", "password")
@@ -1091,7 +1091,7 @@ You can utilize the Oppia Android code coverage tool to assess the coverage for 
 
 Analyzing the report reveals that the line, 
 
-```
+```kotlin
 println("Receipt: Withdrew $amount. Current balance: $balance")
 ``` 
 
@@ -1107,7 +1107,7 @@ Locate to the corresponding line number of the uncovered line in the source file
 
 BankAccount.kt
 
-```
+```kotlin
 private fun printReceipt(amount: Double) {
     println("Receipt: Withdrew $amount. Current balance: $balance")
 }
@@ -1124,7 +1124,7 @@ graph TD
 
 Next, trace the uncovered line back to where it is called in the code. This helps to understand why it wasn’t executed by the test case.
 
-```
+```kotlin
 fun withdraw(
     requestedUsername: String,
     requestedPassword: String,
@@ -1150,7 +1150,7 @@ private fun printReceipt(amount: Double) {
 
 Identify the condition that controls whether the line of code is executed. Here it is the condition to have the value of **needReceipt** set to **true** to call the `printReceipt` method.
 
-```
+```kotlin
 if (needReceipt) {
     printReceipt(amount)
 }
@@ -1169,7 +1169,7 @@ graph TD
 
 Next, trace where this conditional value is set in the method. This helps to identify the requirement of the condition to set a passing value and access the method call.
 
-```
+```kotlin
 fun withdraw(
     requestedUsername: String,
     requestedPassword: String,
@@ -1196,7 +1196,7 @@ graph TD
 
 It can be seen that the **needReceipt** value is passed as a parameter while having a **default value** of **false**. Since the value was **never set to true** in our test case, 
 
-```
+```kotlin
 @Test
 fun testWithdraw_withValidCredentials_printsWithdrawMessage() {
     ...
@@ -1213,7 +1213,7 @@ it defaulted to being false thereby never meeting the condition to perform the `
 
 Identify the method or function that influences the needReceipt parameter and trace it to the public API where it is used. By understanding this connection, you can modify the needReceipt parameter’s default value in withdraw to affect the behavior of the code.
 
-```
+```kotlin
 fun withdraw(
     requestedUsername: String,
     requestedPassword: String,
@@ -1241,7 +1241,7 @@ To ensure that the `printReceipt` method is covered, we need to add a test case 
 
 Test:
 
-```
+```kotlin
 @Test
 fun testWithdraw_withReceipt_printsReceipt() {
     val output = ByteArrayOutputStream()
