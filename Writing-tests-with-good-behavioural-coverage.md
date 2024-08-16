@@ -459,16 +459,110 @@ fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
 
 ### Checking for Proper Exception Messages
 
-It's crucial that exceptions contain meaningful messages that help diagnose issues. Verify that the exception messages are informative and relevant.
+When writing tests, it's crucial to ensure that exceptions thrown by your code contain meaningful and descriptive messages. These messages play a vital role in diagnosing issues, providing clarity on what went wrong and why it happened.
+
+Let's consider a TicketBooking class that has a function to reserve a seat. This function checks if seats are available using Kotlin's check() function. If no seats are available, it throws an exception with a specific message.
+
+Functionality:
+
+```kotlin
+class TicketBooking {
+  fun reserveSeat(seatsAvailable: Int) {
+    check(seatsAvailable > 0) {
+      "No seats are available. Please check other bookings for available seats."
+    }
+    // Additional code to reserve a seat
+  }
+}
+```
+
+In this case, when the **seatsAvailable** becomes 0, the `check()` function will throw an `IllegalStateException` with the message "No seats are available. Please check other bookings for available seats."
+
+Test:
+
+To verify that the exception is thrown with the correct message, we write a test case:
 
 ```kotlin
 @Test
-fun testDivideNumbers_forZeroDenominator_containsCorrectMessage() {
-  val exception = assertThrows<IllegalArgumentException> {
-    divideNumbers(10, 0)
+fun testBookTickets_withUnavailableSeats_throwsException() {
+  val booking = TicketBooking()
+  val exception = assertThrows<IllegalStateException> {
+    booking.reserveSeat(0)
   }
-  assertThat(exception.message).contains("Denominator cannot be zero")
+  assertThat(exception).contains("No seats are available. Please check other bookings for available seats.")
 }
+```
+
+This test case checks that when no seats are available, the reserveSeat() function throws an `IllegalStateException` with the appropriate message.
+
+**Why verify Exception Messages?**
+
+Verifying exception messages is crucial for ensuring the correctness and usefulness of your tests. This is especially important when dealing with generic exceptions, where multiple checks might throw the same type of exception.
+
+To better understand this, let's extend the `TicketBooking` class with an additional function that checks the payment status before confirming a booking. This function uses `check()` to verify if the payment was successful. If not, it throws an exception with a specific message.
+
+Extended Functionality:
+
+```kotlin
+class TicketBooking {
+  fun reserveSeat(seatsAvailable: Int) {
+    check(seatsAvailable > 0) {
+      "No seats are available. Please check other bookings for available seats."
+    }
+    // Additional code to reserve a seat
+  }
+
+  fun confirmPayment(isPaymentSuccessful: Boolean) {
+    check(isPaymentSuccessful) {
+      "Payment not successful. Please try again."
+    }
+    // Additional code to confirm payment
+  }
+}
+```
+
+In this scenario, the `confirmPayment()` function throws an `IllegalStateException` if the payment is not successful, with the message "Payment not successful. Please try again."
+
+**Importance of Specific Error Messages**
+
+Imagine if both checks in the `reserveSeat()` and `confirmPayment()` functions used generic messages like "Error occured" as:
+
+```kotlin
+check(seatsAvailable > 0) { "Error occurred" }
+check(isPaymentSuccessful) { "Error occurred" }
+```
+
+In this case, when an exception is thrown, it becomes very challenging to determine the exact cause of the error. Did the error occur because there were no seats available, or because the payment was not successful? This ambiguity can make debugging difficult and reduce the effectiveness of your tests.
+
+That is why it is necessary to test that each exception throws a specific error message relevant to its particular scenario—to help accurately diagnose where things went wrong. Consider the following test cases:
+
+Test for Seat Availability:
+
+```kotlin
+@Test
+fun testBookTickets_withUnavailableSeats_throwsException() {
+  val booking = TicketBooking()
+  val exception = assertThrows<IllegalStateException> {
+    booking.reserveSeat(0)
+  }
+  assertThat(exception.message).contains("No seats are available. Please check other bookings for available seats.")
+}
+```
+
+This test case ensures that when no seats are available, the correct exception with the appropriate message is thrown.
+
+Test for Payment Status
+
+```kotlin
+@Test
+fun testConfirmPayment_withUnsuccessfulPayment_throwsException() {
+  val booking = TicketBooking()
+  val exception = assertThrows<IllegalStateException> {
+    booking.confirmPayment(false)
+  }
+  assertThat(exception.message).contains("Payment not successful. Please try again.")
+}
+
 ```
 
 ### Ensuring Exceptions Are Thrown at Correct Times
