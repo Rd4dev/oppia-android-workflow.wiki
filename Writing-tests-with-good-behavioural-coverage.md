@@ -215,7 +215,7 @@ fun testProcessOrder_allSteps_returnsCorrectMessage() {
 
 ```kotlin
 @Test
-fun testProcessOrder_listsItems_correctly() {
+fun testProcessOrder_providedWithList_displaysListOfItems() {
   processOrder(listOf("Pizza", "Burger"), paymentMade = true)
   val output = outContent.toString().trim()
   assertThat(output, containsString("Order: Pizza, Burger"))
@@ -226,7 +226,7 @@ fun testProcessOrder_listsItems_correctly() {
 
 ```kotlin
 @Test
-fun testProcessOrder_calculatesTotal_correctly() {
+fun testProcessOrder_forListItems_calculatesCorrectTotalPrice() {
   processOrder(listOf("Pizza", "Burger"), paymentMade = true)
   val output = outContent.toString().trim()
   assertThat(output, containsString("Total: 20.0"))
@@ -237,7 +237,7 @@ fun testProcessOrder_calculatesTotal_correctly() {
 
 ```kotlin
 @Test
-fun testProcessOrder_paymentSuccessful() {
+fun testProcessOrder_whenPaymentMade_displaysPaymentSuccess() {
   processOrder(listOf("Pizza", "Burger"), paymentMade = true)
   val output = outContent.toString().trim()
   assertThat(output, containsString("Payment successful"))
@@ -248,7 +248,7 @@ fun testProcessOrder_paymentSuccessful() {
 
 ```kotlin
 @Test
-fun testProcessOrder_paymentPending() {
+fun testProcessOrder_whenNotPaymentMade_displaysPaymentPending() {
   processOrder(listOf("Pizza", "Burger"), paymentMade = false)
   val output = outContent.toString().trim()
   assertThat(output, containsString("Payment pending"))
@@ -359,22 +359,22 @@ Testing needs to be performed to cover all branches, paths and conditions.
 
 ```kotlin
 @Test
-fun testEvaluateAccess_adultMember() {
+fun testEvaluateAccess_forAdultMember_grantsAccess() {
   assertThat(evaluateAccess(25, true), equalTo("Access granted"))
 }
 
 @Test
-fun testEvaluateAccess_adultNonMember() {
+fun testEvaluateAccess_forAdultNonMember_requiresMembership() {
   assertThat(evaluateAccess(30, false), equalTo("Membership required"))
 }
 
 @Test
-fun testEvaluateAccess_minorMember() {
+fun testEvaluateAccess_forMinorMember_deniesAccess() {
   assertThat(evaluateAccess(16, true), equalTo("Access denied"))
 }
 
 @Test
-fun testEvaluateAccess_minorNonMember() {
+fun testEvaluateAccess_forminorNonMember_deniesAccess() {
   assertThat(evaluateAccess(15, false), equalTo("Access denied"))
 }
 ```
@@ -545,7 +545,7 @@ fun testBookTickets_withUnavailableSeats_throwsException() {
   val exception = assertThrows<IllegalStateException> {
     booking.reserveSeat(0)
   }
-  assertThat(exception.message).contains("No seats are available. Please check other bookings for available seats.")
+  assertThat(exception).contains("No seats are available. Please check other bookings for available seats.")
 }
 ```
 
@@ -560,7 +560,7 @@ fun testConfirmPayment_withUnsuccessfulPayment_throwsException() {
   val exception = assertThrows<IllegalStateException> {
     booking.confirmPayment(false)
   }
-  assertThat(exception.message).contains("Payment not successful. Please try again.")
+  assertThat(exception).contains("Payment not successful. Please try again.")
 }
 
 ```
@@ -600,7 +600,7 @@ fun testCalculateDiscount_forNegativePrice_throwsIllegalArgumentException() {
   val exception = assertThrows<IllegalArgumentException> {
     calculateDiscount(-100.0, 10.0)
   }
-  assertThat(exception.message).contains("Price and discount cannot be negative")
+  assertThat(exception).contains("Price and discount cannot be negative")
 }
 
 @Test
@@ -608,7 +608,7 @@ fun testCalculateDiscount_forNegativeDiscount_throwsIllegalArgumentException() {
   val exception = assertThrows<IllegalArgumentException> {
     calculateDiscount(100.0, -10.0)
   }
-  assertThat(exception.message).contains("Price and discount cannot be negative")
+  assertThat(exception).contains("Price and discount cannot be negative")
 }
 ```
 
@@ -692,7 +692,7 @@ fun testWithdraw_noBankData_initializationError() {
   val exception = assertThrows<IllegalStateException> {
     account.withdraw("user", "password", 200.0)
   }
-  assertThat(exception.message).contains("Bank data not initialized")
+  assertThat(exception).contains("Bank data not initialized")
 }
 ```
 
@@ -755,7 +755,7 @@ fun testWithdraw_emptyUsername_throwsException() {
   val exception = assertThrows<IllegalArgumentException> {
     account.withdraw("", "password", 200.0)
   }
-  assertThat(exception.message).contains("Username cannot be empty")
+  assertThat(exception).contains("Username cannot be empty")
 }
 
 @Test
@@ -765,7 +765,7 @@ fun testWithdraw_emptyBalance_throwsException() {
   val exception = assertThrows<IllegalArgumentException> {
     account.withdraw("user", "password", 200.0)
   }
-  assertThat(exception.message).contains("Insufficient balance")
+  assertThat(exception).contains("Insufficient balance")
 }
 
 @Test
@@ -775,7 +775,7 @@ fun testWithdraw_emptyAmount_throwsException() {
   val exception = assertThrows<IllegalArgumentException> {
     account.withdraw("user", "password", 0.0)
   }
-  assertThat(exception.message).contains("Invalid withdrawal amount")
+  assertThat(exception).contains("Invalid withdrawal amount")
 }
 
 @Test
@@ -785,7 +785,7 @@ fun testWithdraw_amountGreaterThanBalance_throwsException() {
   val exception = assertThrows<IllegalArgumentException> {
     account.withdraw("user", "password", 1500.0)
   }
-  assertThat(exception.message).contains("Invalid withdrawal amount")
+  assertThat(exception).contains("Invalid withdrawal amount")
 }
 ```
 
