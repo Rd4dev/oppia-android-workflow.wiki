@@ -1055,7 +1055,7 @@ fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
 - Documentation: Serves as self-documentation, providing insight into test purpose and scope.
 - Maintenance: Simplifies updates and modifications by clearly defining what each test covers.
 
-# How to Map a Line of Code to Its Corresponding Behaviors?
+# How to Map a Line of Code to Its Corresponding Behaviors
 
 Understanding how to map a line of code to its corresponding behaviors is essential for improving code coverage and writing effective tests. Here’s a structured approach to locate and cover lines of code:
 
