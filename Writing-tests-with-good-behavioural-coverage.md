@@ -444,7 +444,7 @@ fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
 
 Testing exceptions and error handling is vital to ensure that applications behave correctly under error conditions, provide meaningful feedback, and maintain reliability. Without these tests, applications are prone to unpredictable failures, poor user experiences, and potential security issues.
 
-### Verifying Correct Exception Types
+### 1. Verifying Correct Exception Types
 
 Ensure that the correct type of exception is thrown in response to error conditions. This confirms that your error handling logic is specific and accurate.
 
@@ -457,13 +457,13 @@ fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
 }
 ```
 
-### Checking for Proper Exception Messages
+### 2. Checking for Proper Exception Messages
 
 When writing tests, it's crucial to ensure that exceptions thrown by your code contain meaningful and descriptive messages. These messages play a vital role in diagnosing issues, providing clarity on what went wrong and why it happened.
 
 Let's consider a TicketBooking class that has a function to reserve a seat. This function checks if seats are available using Kotlin's check() function. If no seats are available, it throws an exception with a specific message.
 
-Functionality:
+**Functionality:**
 
 ```kotlin
 class TicketBooking {
@@ -478,7 +478,7 @@ class TicketBooking {
 
 In this case, when the **seatsAvailable** becomes 0, the `check()` function will throw an `IllegalStateException` with the message "No seats are available. Please check other bookings for available seats."
 
-Test:
+**Test:**
 
 To verify that the exception is thrown with the correct message, we write a test case:
 
@@ -495,13 +495,13 @@ fun testBookTickets_withUnavailableSeats_throwsException() {
 
 This test case checks that when no seats are available, the reserveSeat() function throws an `IllegalStateException` with the appropriate message.
 
-**Why verify Exception Messages?**
+### Why verify Exception Messages?
 
 Verifying exception messages is crucial for ensuring the correctness and usefulness of your tests. This is especially important when dealing with generic exceptions, where multiple checks might throw the same type of exception.
 
 To better understand this, let's extend the `TicketBooking` class with an additional function that checks the payment status before confirming a booking. This function uses `check()` to verify if the payment was successful. If not, it throws an exception with a specific message.
 
-Extended Functionality:
+**Extended Functionality:**
 
 ```kotlin
 class TicketBooking {
@@ -523,7 +523,7 @@ class TicketBooking {
 
 In this scenario, the `confirmPayment()` function throws an `IllegalStateException` if the payment is not successful, with the message "Payment not successful. Please try again."
 
-**Importance of Specific Error Messages**
+### Importance of Specific Error Messages
 
 Imagine if both checks in the `reserveSeat()` and `confirmPayment()` functions used generic messages like "Error occured" as:
 
@@ -536,7 +536,7 @@ In this case, when an exception is thrown, it becomes very challenging to determ
 
 That is why it is necessary to test that each exception throws a specific error message relevant to its particular scenario—to help accurately diagnose where things went wrong. Consider the following test cases:
 
-Test for Seat Availability:
+**Test for Seat Availability:**
 
 ```kotlin
 @Test
@@ -551,7 +551,7 @@ fun testBookTickets_withUnavailableSeats_throwsException() {
 
 This test case ensures that when no seats are available, the correct exception with the appropriate message is thrown.
 
-Test for Payment Status
+**Test for Payment Status:**
 
 ```kotlin
 @Test
@@ -565,7 +565,7 @@ fun testConfirmPayment_withUnsuccessfulPayment_throwsException() {
 
 ```
 
-### Ensuring Exceptions Are Thrown at Correct Times
+### 3. Ensuring Exceptions Are Thrown at Correct Times
 
 Exceptions should be thrown only under specific conditions, not during normal operations. Verify that exceptions are correctly managed according to the context.
 
@@ -577,7 +577,7 @@ fun testDivideNumbers_forValidInputs_returnsExpectedResult() {
 }
 ```
 
-### Testing Edge Cases
+### 4. Testing Edge Cases
 
 Test edge cases where exceptions might be thrown, such as boundary values or extreme input scenarios.
 
