@@ -193,7 +193,7 @@ This section lists files that failed to acquire coverage data. Failures may occu
 - Bazel failing to collect coverage data for the source file.
 - Bazel lacking a reference to the required source file in the collected data.
 - Other potential reasons are still under exploration.
-  
+
   The table has three columns:
 
 1. **File:** Displays the file for which the error occurred (Clicking the drop-down reveals the file's path in the codebase).
@@ -341,7 +341,7 @@ utility/src/main/java/org/oppia/android/util/parser/math/MathModel.kt --processT
 Let's examine the example coverage.html report (generated using the sample command in the previous section) to understand its contents. The report should be located at ``coverage_reports/utility/src/main/java/org/oppia/android/util/math/MathTokenizer/coverage.html``.
 
 The report is divided into two sections:
-- Coverage Overview 
+- Coverage Overview
 - Line-by-Line Coverage Breakdown
 
 #
@@ -372,7 +372,7 @@ These generated html reports are be used to identify areas of your code that may
 
 ## Increasing Code Coverage Metrics
 
-To improve code coverage, start by identifying which lines are covered and which are not. To effectively increase coverage, trace the uncovered lines back to their calling functions, and ensure these are executed and tested in your test suites. The corresponding test files for the source code are usually located in the same package within the test directories. Add tests that cover all relevant behavioral scenarios for the uncovered lines to achieve comprehensive testing. 
+To improve code coverage, start by identifying which lines are covered and which are not. To effectively increase coverage, trace the uncovered lines back to their calling functions, and ensure these are executed and tested in your test suites. The corresponding test files for the source code are usually located in the same package within the test directories. Add tests that cover all relevant behavioral scenarios for the uncovered lines to achieve comprehensive testing.
 
 For more guidance on best practices, refer to the [Writing Tests with Good Behavioural Coverage](https://github.com/oppia/oppia-android/wiki/Writing-Tests-With-Good-Behavioural-Coverage) wiki page.
 
@@ -397,28 +397,28 @@ To clarify the concept, consider the following example with source files and the
 
 It manages the logic for uploading comments and interacting with the Oppia project’s comment system.
 
-```
+```kotlin
 class OppiaCommentBot {
-    fun uploadComment(comment: String): String {
-        // Uploads a comment to a repository
-        return "Comment uploaded: $comment"
-    }
+  fun uploadComment(comment: String): String {
+    // Uploads a comment to a repository
+    return "Comment uploaded: $comment"
+  }
 }
 ```
 
 **OppiaCommentBotTest.kt (Test file for OppiaCommentBot):**
 
-```
+```kotlin
 import org.junit.Test
 import com.google.common.truth.Truth.assertThat
 
 class OppiaCommentBotTest {
-    @Test
-    fun testUploadComment_returnsExpectedMessage() {
-        val bot = OppiaCommentBot()
-        val result = bot.uploadComment("Great job!")
-        assertThat(result).isEqualTo("Comment uploaded: Great job!")
-    }
+  @Test
+  fun testUploadComment_returnsExpectedMessage() {
+    val bot = OppiaCommentBot()
+    val result = bot.uploadComment("Great job!")
+    assertThat(result).isEqualTo("Comment uploaded: Great job!")
+  }
 }
 ```
 
@@ -426,27 +426,27 @@ class OppiaCommentBotTest {
 
 It handles the creation and submission of review comments, utilizing features from OppiaCommentBot.kt.
 
-```
+```kotlin
 class UploadReviewComment {
-    fun createAndUploadReview(comment: String) {
-        // generates review
-        val bot = OppiaCommentBot()
-        bot.uploadComment(review)
-    }
+  fun createAndUploadReview(comment: String) {
+    // generates review
+    val bot = OppiaCommentBot()
+    bot.uploadComment(review)
+  }
 }
 ```
 
 **UploadReviewCommentTest.kt (Test file for UploadReviewComment):**
 
-```
+```kotlin
 import org.junit.Test
 
 class UploadReviewCommentTest {
-    @Test
-    fun testCreateAndUploadReview_callsUploadComment() {
-        val review = UploadReviewComment()
-        review.createAndUploadReview("Needs revision")
-    }
+  @Test
+  fun testCreateAndUploadReview_callsUploadComment() {
+    val review = UploadReviewComment()
+    review.createAndUploadReview("Needs revision")
+  }
 }
 ```
 
