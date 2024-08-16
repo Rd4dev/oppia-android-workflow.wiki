@@ -121,12 +121,12 @@ To ensure that the shouldBuyItem function works correctly, we can add the follow
 ```kotlin
 @Test
 fun testShouldBuyItem_withPriceWithinBudget_returnsTrue() {
-  assertTrue(shouldBuyItem(50.0, 100.0))
+  assertThat(shouldBuyItem(50.0, 100.0)).isTrue()
 }
 
 @Test
 fun testShouldBuyItem_withPriceAboveBudget_returnsFalse() {
-  assertFalse(shouldBuyItem(150.0, 100.0))
+  assertThat(shouldBuyItem(150.0, 100.0)).isFalse()
 }
 ```
 
