@@ -972,7 +972,7 @@ class BankAccountTests {
     }
 
     @After
-    fun cleanup() {
+    fun tearDown() {
         // Clean up any resources or data after each test
     
         // Restore the original system output stream after test
