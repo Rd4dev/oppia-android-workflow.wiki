@@ -1086,7 +1086,7 @@ fun testPlaceOrder_withValidItems_displaysCorrectTotalBill() {
 
   restaurant.placeOrder(listOf("Burger", "Pizza"))
 
-  assertThat(outputStream.toString()).contains("Total bill: 13.0")
+  assertThat(outputStream.toString().trim()).contains("Total bill: 13.0")
 
   System.setOut(System.out)
 }
@@ -1102,7 +1102,43 @@ However, helper functions should not be used for testing actual behaviors. For e
 
 ### 2. Setup and Teardown using `@Before` and `@After`
 
+The @Before and @After annotations in testing frameworks handle setup and cleanup tasks automatically, ensuring a consistent environment for each test. This separation helps maintain clarity and focus in your test cases.
 
+In the previous example, tasks such as initializing streams and creating a restaurant with a menu are not directly related to the core behavior being tested but are necessary for test execution. These tasks support the testing process and help maintain consistency across test cases.
+
+Here's how to utilize @Before and @After annotations to handle these tasks:
+
+```kotlin
+class RestaurantTests {
+  private lateinit var restaurant: Restaurant
+  private lateinit var outputStream: ByteArrayOutputStream
+
+  @Before
+  fun setUp() {
+    // Initialize the ByteArrayOutputStream to capture output
+    outputStream = ByteArrayOutputStream()
+    System.setOut(PrintStream(outputStream))
+
+    // Initialize Restaurant with a predefined menu
+    restaurant = createRestaurantWithMenu()
+  }
+
+  @After
+  fun tearDown() {
+    // Restore the standard output stream
+    System.setOut(System.out)
+  }
+
+  @Test
+  fun testPlaceOrder_withValidItems_displaysCorrectTotalBill() {
+    restaurant.placeOrder(listOf("Burger", "Pizza"))
+    assertThat(outputStream.toString().trim()).contains("Total bill: 13.0")
+  }
+```
+
+By moving non-test-specific tasks like menu creation and output stream handling to @Before and @After, you keep your test focused on verifying specific behaviors. This approach reduces redundancy and enhances clarity, ensuring that each test case remains precise and relevant to its intended behavior.
+
+While `@Before` and `@After` handle setup and teardown, they should not be used to perform actual test logic or validations. Instead, these annotations are for managing the test environment. The actual test logic should be contained within the test cases themselves
 
 ---
 
