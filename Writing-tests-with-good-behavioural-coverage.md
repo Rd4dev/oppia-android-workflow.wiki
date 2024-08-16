@@ -1248,8 +1248,8 @@ graph TD
     E --> F[printReceipt]
     F --> G[print - Receipt: Withdrew $400]
 
-    style A fill:#87CEEB,stroke:#333,stroke-width:1px, color:#000
-    style B fill:#FFB6C1,stroke:#333,stroke-width:1px, color:#00
+    style A fill:#f5f5f5,stroke:#333,stroke-width:1px, color:#000
+    style B fill:#ffb6c1,stroke:#333,stroke-width:1px, color:#00
     style C fill:#cfc,stroke:#333,stroke-width:1px
     style D fill:#cfc,stroke:#333,stroke-width:1px
     style E fill:#cfc,stroke:#333,stroke-width:1px
