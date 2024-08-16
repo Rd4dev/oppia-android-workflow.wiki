@@ -28,8 +28,8 @@ Let's understand it better with a sample function. Consider this function that v
 
 ```kotlin
 fun getName(name: String? = " ") =
-    name?.takeIf { it.all { char -> char.isLetterOrWhitespace() } }
-        ?: throw IllegalArgumentException("Invalid name")
+  name?.takeIf { it.all { char -> char.isLetterOrWhitespace() } }
+    ?: throw IllegalArgumentException("Invalid name")
 ```
 
 ### Line Coverage Testing
@@ -38,8 +38,8 @@ A basic test case for line coverage might look like this:
 
 ```kotlin
 @Test fun testValidName() {
-    // Tests line coverage by hitting the line where name is accessed
-    assertThat(getName("Alice"), equalTo("Alice")) 
+  // Tests line coverage by hitting the line where name is accessed
+  assertThat(getName("Alice"), equalTo("Alice")) 
 }
 ```
 
@@ -51,28 +51,28 @@ To ensure behavioral coverage, the test needs to verify various conditions:
 
 ```kotlin
 @Test fun testGetName_withDefaultValue_result(getName()) {
-    // Default value when no name is provided
-    assertThat(getName(), equalTo(" ")) 
+  // Default value when no name is provided
+  assertThat(getName(), equalTo(" ")) 
 }
 
 @Test fun testGetName_withNullName_throwsException() {
-    // Exception for null value
-    assertThrows<IllegalArgumentException> { getName(null) } 
+  // Exception for null value
+  assertThrows<IllegalArgumentException> { getName(null) } 
 }
 
 @Test fun testGetName_withSpecialCharacters_throwsException() {
-    // Exception for special characters
-    assertThrows<IllegalArgumentException> { getName("!@#$%^&*()") } 
+  // Exception for special characters
+  assertThrows<IllegalArgumentException> { getName("!@#$%^&*()") } 
 }
 
 @Test fun testGetName_withEmptyName_result(getName("")) {
-    // Empty string should use default value
-    assertThat(getName(""), equalTo(" ")) 
+  // Empty string should use default value
+  assertThat(getName(""), equalTo(" ")) 
 }
 
 @Test fun testGetName_withWhitespaceName_result(getName("   ")) {
-    // Whitespace name
-    assertThat(getName("   "), equalTo("   ")) 
+  // Whitespace name
+  assertThat(getName("   "), equalTo("   ")) 
 }
 ```
 
@@ -110,7 +110,7 @@ The function to determine if an item should be bought based on the price and bud
 
 ```kotlin
 fun shouldBuyItem(price: Double, budget: Double): Boolean {
-    return price <= budget
+  return price <= budget
 }
 ```
 
@@ -121,12 +121,12 @@ To ensure that the shouldBuyItem function works correctly, we can add the follow
 ```kotlin
 @Test
 fun testShouldBuyItem_withPriceWithinBudget_returnsTrue() {
-    assertTrue(shouldBuyItem(50.0, 100.0))
+  assertTrue(shouldBuyItem(50.0, 100.0))
 }
 
 @Test
 fun testShouldBuyItem_withPriceAboveBudget_returnsFalse() {
-    assertFalse(shouldBuyItem(150.0, 100.0))
+  assertFalse(shouldBuyItem(150.0, 100.0))
 }
 ```
 
@@ -169,18 +169,18 @@ Consider a function that manages a food order process. This function does the fo
 
 ```kotlin
 fun processOrder(order: List<String>, paymentMade: Boolean): String {
-    // List the food items
-    val itemList = order.joinToString(", ")
+  // List the food items
+  val itemList = order.joinToString(", ")
     
-    // Calculate total price (mocked here for simplicity)
-    val totalPrice = order.size * 10.0
+  // Calculate total price (mocked here for simplicity)
+  val totalPrice = order.size * 10.0
     
-    // Display order
-    println("Order: $itemList")
-    println("Total: $totalPrice")
+  // Display order
+  println("Order: $itemList")
+  println("Total: $totalPrice")
     
-    // Payment status
-    return if (paymentMade) "Payment successful" else "Payment pending"
+  // Payment status
+  return if (paymentMade) "Payment successful" else "Payment pending"
 }
 ```
 
@@ -199,8 +199,8 @@ Result: Payment successful
 ```kotlin
 @Test
 fun testProcessOrder_allSteps_returnsCorrectMessage() {
-    val result = processOrder(listOf("Pizza", "Burger"), paymentMade = true)
-    assertThat(result).isEqualTo("Payment successful")
+  val result = processOrder(listOf("Pizza", "Burger"), paymentMade = true)
+  assertThat(result).isEqualTo("Payment successful")
 }
 ```
 
@@ -216,9 +216,9 @@ fun testProcessOrder_allSteps_returnsCorrectMessage() {
 ```kotlin
 @Test
 fun testProcessOrder_listsItems_correctly() {
-    processOrder(listOf("Pizza", "Burger"), paymentMade = true)
-    val output = outContent.toString().trim()
-    assertThat(output, containsString("Order: Pizza, Burger"))
+  processOrder(listOf("Pizza", "Burger"), paymentMade = true)
+  val output = outContent.toString().trim()
+  assertThat(output, containsString("Order: Pizza, Burger"))
 }
 ```
 
@@ -227,9 +227,9 @@ fun testProcessOrder_listsItems_correctly() {
 ```kotlin
 @Test
 fun testProcessOrder_calculatesTotal_correctly() {
-    processOrder(listOf("Pizza", "Burger"), paymentMade = true)
-    val output = outContent.toString().trim()
-    assertThat(output, containsString("Total: 20.0"))
+  processOrder(listOf("Pizza", "Burger"), paymentMade = true)
+  val output = outContent.toString().trim()
+  assertThat(output, containsString("Total: 20.0"))
 }
 ```
 
@@ -238,9 +238,9 @@ fun testProcessOrder_calculatesTotal_correctly() {
 ```kotlin
 @Test
 fun testProcessOrder_paymentSuccessful() {
-    processOrder(listOf("Pizza", "Burger"), paymentMade = true)
-    val output = outContent.toString().trim()
-    assertThat(output, containsString("Payment successful"))
+  processOrder(listOf("Pizza", "Burger"), paymentMade = true)
+  val output = outContent.toString().trim()
+  assertThat(output, containsString("Payment successful"))
 }
 ```
 
@@ -249,9 +249,9 @@ fun testProcessOrder_paymentSuccessful() {
 ```kotlin
 @Test
 fun testProcessOrder_paymentPending() {
-    processOrder(listOf("Pizza", "Burger"), paymentMade = false)
-    val output = outContent.toString().trim()
-    assertThat(output, containsString("Payment pending"))
+  processOrder(listOf("Pizza", "Burger"), paymentMade = false)
+  val output = outContent.toString().trim()
+  assertThat(output, containsString("Payment pending"))
 }
 ```
 
@@ -269,11 +269,11 @@ Consider a function `checkSign` that takes an integer and returns a string indic
 
 ```kotlin
 fun checkSign(number: Int): String {
-    return when {
-        number > 0 -> "Positive"
-        number < 0 -> "Negative"
-        else -> "Zero"
-    }
+  return when {
+    number > 0 -> "Positive"
+    number < 0 -> "Negative"
+    else -> "Zero"
+  }
 }
 ```
 
@@ -284,7 +284,7 @@ Positive Number: Verifies that the function correctly identifies positive number
 ```kotlin
 @Test
 fun testCheckNumber_forPositiveInput_returnsPositive() {
-    assertThat(checkNumber(5), equalTo("Positive"))
+  assertThat(checkNumber(5), equalTo("Positive"))
 }
 ```
 
@@ -293,7 +293,7 @@ Negative Number: Ensures that negative numbers are correctly classified.
 ```kotlin
 @Test
 fun testCheckNumber_forNegativeInput_returnsNegative() {
-    assertThat(checkNumber(-3), equalTo("Negative"))
+  assertThat(checkNumber(-3), equalTo("Negative"))
 }
 ```
 
@@ -302,7 +302,7 @@ Zero: Checks that zero is handled correctly.
 ```kotlin
 @Test
 fun testCheckNumber_forZeroInput_returnsZero() {
-    assertThat(checkNumber(0), equalTo("Zero"))
+  assertThat(checkNumber(0), equalTo("Zero"))
 }
 ```
 
@@ -311,7 +311,7 @@ Maximum Value: Tests the function with Int.MAX_VALUE to ensure it handles the up
 ```kotlin
 @Test
 fun testCheckNumber_forMaxValue_returnsPositive() {
-    assertThat(checkNumber(Int.MAX_VALUE), equalTo("Positive"))
+  assertThat(checkNumber(Int.MAX_VALUE), equalTo("Positive"))
 }
 ```
 
@@ -320,7 +320,7 @@ Minimum Value: Tests the function with Int.MIN_VALUE to ensure it handles the lo
 ```kotlin
 @Test
 fun testCheckNumber_forMinValue_returnsNegative() {
-    assertThat(checkNumber(Int.MIN_VALUE), equalTo("Negative"))
+  assertThat(checkNumber(Int.MIN_VALUE), equalTo("Negative"))
 }
 ```
 
@@ -332,17 +332,17 @@ Let's see the function to evaluate a user's access level based on their age and 
 
 ```kotlin
 fun evaluateAccess(age: Int, isMember: Boolean): String {
-    var result: String
+  var result: String
 
-    if (age >= 18 && isMember) {
-        result = "Access granted"
-    } else if (age >= 18 && !isMember) {
-        result = "Membership required"
-    } else {
-        result = "Access denied"
-    }
+  if (age >= 18 && isMember) {
+    result = "Access granted"
+  } else if (age >= 18 && !isMember) {
+    result = "Membership required"
+  } else {
+    result = "Access denied"
+  }
 
-    return result
+  return result
 }
 ```
 
@@ -398,8 +398,8 @@ For instance, to handle division by zero error.
 
 ```kotlin
 fun divide(a: Int, b: Int): Int {
-    if (b == 0) throw ArithmeticException("Division by zero")
-    return a / b
+  if (b == 0) throw ArithmeticException("Division by zero")
+  return a / b
 }
 ```
 
@@ -413,7 +413,7 @@ For instance,
 
 ```kotlin
 fun simulateError() {
-    val arr = IntArray(Int.MAX_VALUE) // May cause OutOfMemoryError
+  val arr = IntArray(Int.MAX_VALUE) // May cause OutOfMemoryError
 }
 ```
 
@@ -425,8 +425,8 @@ Ensure that the code handles invalid or unexpected inputs gracefully and verify 
 
 ```kotlin
 fun divideNumbers(numerator: Int, denominator: Int): Int {
-    if (denominator == 0) throw IllegalArgumentException("Denominator cannot be zero")
-    return numerator / denominator
+  if (denominator == 0) throw IllegalArgumentException("Denominator cannot be zero")
+  return numerator / denominator
 }
 ```
 
@@ -435,10 +435,10 @@ fun divideNumbers(numerator: Int, denominator: Int): Int {
 ```kotlin
 @Test
 fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
-    val exception = assertThrows<IllegalArgumentException> {
-        divideNumbers(10, 0)
-    }
-    assertThat(exception).contains("Denominator cannot be zero")
+  val exception = assertThrows<IllegalArgumentException> {
+    divideNumbers(10, 0)
+  }
+  assertThat(exception).contains("Denominator cannot be zero")
 }
 ```
 
@@ -451,9 +451,9 @@ Ensure that the correct type of exception is thrown in response to error conditi
 ```kotlin
 @Test
 fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
-    assertThrows<IllegalArgumentException> {
-        divideNumbers(10, 0)
-    }
+  assertThrows<IllegalArgumentException> {
+    divideNumbers(10, 0)
+  }
 }
 ```
 
@@ -464,10 +464,10 @@ It's crucial that exceptions contain meaningful messages that help diagnose issu
 ```kotlin
 @Test
 fun testDivideNumbers_forZeroDenominator_containsCorrectMessage() {
-    val exception = assertThrows<IllegalArgumentException> {
-        divideNumbers(10, 0)
-    }
-    assertThat(exception.message).contains("Denominator cannot be zero")
+  val exception = assertThrows<IllegalArgumentException> {
+    divideNumbers(10, 0)
+  }
+  assertThat(exception.message).contains("Denominator cannot be zero")
 }
 ```
 
@@ -478,8 +478,8 @@ Exceptions should be thrown only under specific conditions, not during normal op
 ```kotlin
 @Test
 fun testDivideNumbers_forValidInputs_returnsExpectedResult() {
-    val result = divideNumbers(10, 2)
-    assertThat(result).isEqualTo(5)
+  val result = divideNumbers(10, 2)
+  assertThat(result).isEqualTo(5)
 }
 ```
 
@@ -491,10 +491,10 @@ Test edge cases where exceptions might be thrown, such as boundary values or ext
 
 ```kotlin
 fun calculateDiscount(price: Double, discountPercent: Double): Double {
-    if (price < 0 || discountPercent < 0) { 
-        throw IllegalArgumentException("Price and discount cannot be negative")
-    }
-    return price - (price * discountPercent / 100)
+  if (price < 0 || discountPercent < 0) { 
+    throw IllegalArgumentException("Price and discount cannot be negative")
+  }
+  return price - (price * discountPercent / 100)
 }
 ```
 
@@ -503,18 +503,18 @@ fun calculateDiscount(price: Double, discountPercent: Double): Double {
 ```kotlin
 @Test
 fun testCalculateDiscount_forNegativePrice_throwsIllegalArgumentException() {
-    val exception = assertThrows<IllegalArgumentException> {
-        calculateDiscount(-100.0, 10.0)
-    }
-    assertThat(exception.message).contains("Price and discount cannot be negative")
+  val exception = assertThrows<IllegalArgumentException> {
+    calculateDiscount(-100.0, 10.0)
+  }
+  assertThat(exception.message).contains("Price and discount cannot be negative")
 }
 
 @Test
 fun testCalculateDiscount_forNegativeDiscount_throwsIllegalArgumentException() {
-    val exception = assertThrows<IllegalArgumentException> {
-        calculateDiscount(100.0, -10.0)
-    }
-    assertThat(exception.message).contains("Price and discount cannot be negative")
+  val exception = assertThrows<IllegalArgumentException> {
+    calculateDiscount(100.0, -10.0)
+  }
+  assertThat(exception.message).contains("Price and discount cannot be negative")
 }
 ```
 
@@ -528,53 +528,53 @@ Let's consider the following example for a public API to withdraw money from the
 
 ```kotlin
 class BankAccount(
-    private var balance: Double, 
-    private val username: String, 
-    private val password: String 
+  private var balance: Double, 
+  private val username: String, 
+  private val password: String 
 ) {
 
-    // Public method to withdraw money
-    fun withdraw(
-        requestedUsername: String, // Username provided for the withdrawal
-        requestedPassword: String, // Password provided for the withdrawal
-        file: File? = null // Optional passbook file to upload to note transactions
-        amount: Double, // Amount to withdraw
-        needReceipt: Boolean = false // Flag to indicate if a receipt is needed, defaults to false
-    ) {
-        // Verify user credentials
-        // Validate withdrawal amount
-        // Perform the withdrawal operation
-        // Print a receipt if needed
-        println("Withdrawing $amount for $requestedUsername")
-        if (needReceipt) {
-            printReceipt(amount)
-        }
-
-        // Process the file if provided
-        file?.let {
-            processFile(it)
-        }
+  // Public method to withdraw money
+  fun withdraw(
+    requestedUsername: String, // Username provided for the withdrawal
+    requestedPassword: String, // Password provided for the withdrawal
+    file: File? = null // Optional passbook file to upload to note transactions
+    amount: Double, // Amount to withdraw
+    needReceipt: Boolean = false // Flag to indicate if a receipt is needed, defaults to false
+  ) {
+    // Verify user credentials
+    // Validate withdrawal amount
+    // Perform the withdrawal operation
+    // Print a receipt if needed
+    println("Withdrawing $amount for $requestedUsername")
+    if (needReceipt) {
+      printReceipt(amount)
     }
 
-    private fun isValidUser(requestedUsername: String, requestedPassword: String): Boolean {
-        return true
+    // Process the file if provided
+    file?.let {
+      processFile(it)
     }
+  }
 
-    private fun isValidWithdrawal(amount: Double): Boolean {
-        return true
-    }
+  private fun isValidUser(requestedUsername: String, requestedPassword: String): Boolean {
+    return true
+  }
 
-    private fun performWithdrawal(amount: Double) {
-        println("Withdrew $amount. New balance is $balance")
-    }
+  private fun isValidWithdrawal(amount: Double): Boolean {
+    return true
+  }
 
-    private fun printReceipt(amount: Double) {
-        println("Receipt: Withdrew $amount. Current balance: $balance")
-    }
+  private fun performWithdrawal(amount: Double) {
+    println("Withdrew $amount. New balance is $balance")
+  }
 
-    private fun processFile(file: File) {
-        println("Processing file: ${file.name}")
-    }
+  private fun printReceipt(amount: Double) {
+    println("Receipt: Withdrew $amount. Current balance: $balance")
+  }
+
+  private fun processFile(file: File) {
+    println("Processing file: ${file.name}")
+  }
 }
 ```
 
@@ -593,12 +593,12 @@ Ensure the necessary setup, such as initializing bank data, is completed before 
 ```kotlin
 @Test
 fun testWithdraw_noBankData_initializationError() {
-    val account = BankAccount(null, null, null) // Initialize with null values
-
-    val exception = assertThrows<IllegalStateException> {
-        account.withdraw("user", "password", 200.0)
-    }
-    assertThat(exception.message).contains("Bank data not initialized")
+  val account = BankAccount(null, null, null) // Initialize with null values
+  
+  val exception = assertThrows<IllegalStateException> {
+    account.withdraw("user", "password", 200.0)
+  }
+  assertThat(exception.message).contains("Bank data not initialized")
 }
 ```
 
@@ -611,15 +611,15 @@ Verify that the API correctly processes valid input data.
 ```kotlin
 @Test
 fun testWithdraw_validData_outputsCorrectBalance() {
-    val account = BankAccount(1000.0, "user", "password")
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val account = BankAccount(1000.0, "user", "password")
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0)
+  account.withdraw("user", "password", 200.0)
 
-    val outputLines = output.toString().trim()
-    assertThat(outputLines).isEqualTo("Withdrew 200.0. New balance is 800.0")
-    System.setOut(System.out)
+  val outputLines = output.toString().trim()
+  assertThat(outputLines).isEqualTo("Withdrew 200.0. New balance is 800.0")
+  System.setOut(System.out)
 }
 ```
 
@@ -630,22 +630,22 @@ Ensure the API handles incorrect or invalid data properly.
 ```kotlin
 @Test
 fun testWithdraw_invalidUserName_throwsException() {
-    val account = BankAccount(1000.0, "user", "password")
+  val account = BankAccount(1000.0, "user", "password")
 
-    val exception = assertThrows<IllegalArgumentException> {
-        account.withdraw("invalidUser", "password", 200.0)
-    }
-    assertThat(exception).contains("Invalid credentials")
+  val exception = assertThrows<IllegalArgumentException> {
+    account.withdraw("invalidUser", "password", 200.0)
+  }
+  assertThat(exception).contains("Invalid credentials")
 }
 
 @Test
 fun testWithdraw_invalidPassword_throwsException() {
-    val account = BankAccount(1000.0, "user", "password")
+  val account = BankAccount(1000.0, "user", "password")
 
-    val exception = assertThrows<IllegalArgumentException> {
-        account.withdraw("user", "invalidPassword", 200.0)
-    }
-    assertThat(exception).contains("Invalid credentials")
+  val exception = assertThrows<IllegalArgumentException> {
+    account.withdraw("user", "invalidPassword", 200.0)
+  }
+  assertThat(exception).contains("Invalid credentials")
 }
 ```
 
@@ -656,42 +656,42 @@ Verify the API's behavior with edge cases and boundary conditions.
 ```kotlin
 @Test
 fun testWithdraw_emptyUsername_throwsException() {
-    val account = BankAccount(1000.0, "user", "password")
+  val account = BankAccount(1000.0, "user", "password")
 
-    val exception = assertThrows<IllegalArgumentException> {
-        account.withdraw("", "password", 200.0)
-    }
-    assertThat(exception.message).contains("Username cannot be empty")
+  val exception = assertThrows<IllegalArgumentException> {
+    account.withdraw("", "password", 200.0)
+  }
+  assertThat(exception.message).contains("Username cannot be empty")
 }
 
 @Test
 fun testWithdraw_emptyBalance_throwsException() {
-    val account = BankAccount(0.0, "user", "password")
+  val account = BankAccount(0.0, "user", "password")
 
-    val exception = assertThrows<IllegalArgumentException> {
-        account.withdraw("user", "password", 200.0)
-    }
-    assertThat(exception.message).contains("Insufficient balance")
+  val exception = assertThrows<IllegalArgumentException> {
+    account.withdraw("user", "password", 200.0)
+  }
+  assertThat(exception.message).contains("Insufficient balance")
 }
 
 @Test
 fun testWithdraw_emptyAmount_throwsException() {
-    val account = BankAccount(1000.0, "user", "password")
+  val account = BankAccount(1000.0, "user", "password")
 
-    val exception = assertThrows<IllegalArgumentException> {
-        account.withdraw("user", "password", 0.0)
-    }
-    assertThat(exception.message).contains("Invalid withdrawal amount")
+  val exception = assertThrows<IllegalArgumentException> {
+    account.withdraw("user", "password", 0.0)
+  }
+  assertThat(exception.message).contains("Invalid withdrawal amount")
 }
 
 @Test
 fun testWithdraw_amountGreaterThanBalance_throwsException() {
-    val account = BankAccount(1000.0, "user", "password")
+  val account = BankAccount(1000.0, "user", "password")
 
-    val exception = assertThrows<IllegalArgumentException> {
-        account.withdraw("user", "password", 1500.0)
-    }
-    assertThat(exception.message).contains("Invalid withdrawal amount")
+  val exception = assertThrows<IllegalArgumentException> {
+    account.withdraw("user", "password", 1500.0)
+  }
+  assertThat(exception.message).contains("Invalid withdrawal amount")
 }
 ```
 
@@ -702,41 +702,41 @@ Verify the API's behaviour with different receipt parameter values.
 ```kotlin
 @Test
 fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
-    val account = BankAccount(1000.0, "user", "password")
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val account = BankAccount(1000.0, "user", "password")
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0)
+  account.withdraw("user", "password", 200.0)
 
-    val outputLines = output.toString().trim()
-    assertThat(outputLines).doesNotContain("Receipt: Withdrew 200.0. Current balance: 800.0")
-    System.setOut(System.out)
+  val outputLines = output.toString().trim()
+  assertThat(outputLines).doesNotContain("Receipt: Withdrew 200.0. Current balance: 800.0")
+  System.setOut(System.out)
 }
 
 @Test
 fun testWithdraw_withNeedReceipt_receiptPrinted() {
-    val account = BankAccount(1000.0, "user", "password")
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val account = BankAccount(1000.0, "user", "password")
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0, needReceipt = true)
+  account.withdraw("user", "password", 200.0, needReceipt = true)
 
-    val outputLines = output.toString().trim()
-    assertThat(outputLines).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
-    System.setOut(System.out)
+  val outputLines = output.toString().trim()
+  assertThat(outputLines).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
+  System.setOut(System.out)
 }
 
 @Test
 fun testWithdraw_withoutNeedReceipt_noReceiptPrinted() {
-    val account = BankAccount(1000.0, "user", "password")
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val account = BankAccount(1000.0, "user", "password")
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0, needReceipt = false)
+  account.withdraw("user", "password", 200.0, needReceipt = false)
 
-    val outputLines = output.toString().trim()
-    assertThat(outputLines).doesNotContain("Receipt: Withdrew 200.0. Current balance: 800.0")
-    System.setOut(System.out)
+  val outputLines = output.toString().trim()
+  assertThat(outputLines).doesNotContain("Receipt: Withdrew 200.0. Current balance: 800.0")
+  System.setOut(System.out)
 }
 ```
 
@@ -757,13 +757,13 @@ a. Testing with Invalid File Format
 ```kotlin
 @Test
 fun testWithdraw_withInvalidFileFormat_throwsException() {
-    val account = BankAccount(1000.0, "user", "password")
-    val invalidFile = File("invalidFile.txt") // File with an invalid format
+  val account = BankAccount(1000.0, "user", "password")
+  val invalidFile = File("invalidFile.txt") // File with an invalid format
 
-    val exception = assertThrows<IllegalArgumentException> {
-        account.withdraw("user", "password", 200.0, file = invalidFile)
-    }
-    assertThat(exception).contains("Invalid file format")
+  val exception = assertThrows<IllegalArgumentException> {
+    account.withdraw("user", "password", 200.0, file = invalidFile)
+  }
+  assertThat(exception).contains("Invalid file format")
 }
 ```
 
@@ -772,13 +772,13 @@ b. Testing with Unavailable File
 ```kotlin
 @Test
 fun testWithdraw_withUnavailableFile_throwsException() {
-    val account = BankAccount(1000.0, "user", "password")
-    val unavailableFile = File("nonExistentFile.pdf") // File that does not exist
+  val account = BankAccount(1000.0, "user", "password")
+  val unavailableFile = File("nonExistentFile.pdf") // File that does not exist
 
-    val exception = assertThrows<IllegalArgumentException> {
-        account.withdraw("user", "password", 200.0, file = unavailableFile)
-    }
-    assertThat(exception).contains("File not found")
+  val exception = assertThrows<IllegalArgumentException> {
+    account.withdraw("user", "password", 200.0, file = unavailableFile)
+  }
+  assertThat(exception).contains("File not found")
 }
 ```
 
@@ -787,17 +787,17 @@ c. Testing with Valid File
 ```kotlin
 @Test
 fun testWithdraw_withValidFile_processesFile() {
-    val account = BankAccount(1000.0, "user", "password")
-    val validFile = File("passbook.pdf")
-    validFile.createNewFile() // Ensure the file exists for the test
+  val account = BankAccount(1000.0, "user", "password")
+  val validFile = File("passbook.pdf")
+  validFile.createNewFile() // Ensure the file exists for the test
 
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0, file = validFile)
+  account.withdraw("user", "password", 200.0, file = validFile)
 
-    assertThat(output.toString().trim()).isEqualTo("Processing file: passbook.pdf")
-    System.setOut(System.out)
+  assertThat(output.toString().trim()).isEqualTo("Processing file: passbook.pdf")
+  System.setOut(System.out)
 }
 ```
 
@@ -814,15 +814,15 @@ a. Ensure No Processing Message for Missing File
 ```kotlin
 @Test
 fun testWithdraw_withNoFile_producesNoFileProcessingOutput() {
-    val account = BankAccount(1000.0, "user", "password")
+  val account = BankAccount(1000.0, "user", "password")
 
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0) // No file provided
+  account.withdraw("user", "password", 200.0) // No file provided
 
-    assertThat(output.toString().trim()).doesNotContain("Processing file")
-    System.setOut(System.out)
+  assertThat(output.toString().trim()).doesNotContain("Processing file")
+  System.setOut(System.out)
 }
 ```
 
@@ -833,14 +833,14 @@ b. Ensure No Receipt Message for Default Value
 ```kotlin
 @Test
 fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
-    val account = BankAccount(1000.0, "user", "password")
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val account = BankAccount(1000.0, "user", "password")
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0) // Using default receipt flag (false)
+  account.withdraw("user", "password", 200.0) // Using default receipt flag (false)
 
-    assertThat(output.toString().trim()).doesNotContain("Receipt:")
-    System.setOut(System.out)
+  assertThat(output.toString().trim()).doesNotContain("Receipt:")
+  System.setOut(System.out)
 }
 ```
 
@@ -857,13 +857,13 @@ Verifies that after withdrawing $200, the balance is updated to $800. This check
 ```kotlin
 @Test
 fun testWithdraw_withSufficientBalance_updatesBalance() {
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0)
+  account.withdraw("user", "password", 200.0)
 
-    assertThat(output.toString().trim()).isEqualTo("Withdrew 200.0. New balance is 800.0")
-    System.setOut(System.out)
+  assertThat(output.toString().trim()).isEqualTo("Withdrew 200.0. New balance is 800.0")
+  System.setOut(System.out)
 }
 ```
 
@@ -874,13 +874,13 @@ Ensures that when a receipt is requested, it includes the correct balance detail
 ```kotlin
 @Test
 fun testWithdraw_withReceipt_generatesReceipt() {
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0, needReceipt = true)
+  account.withdraw("user", "password", 200.0, needReceipt = true)
 
-    assertThat(output.toString().trim()).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
-    System.setOut(System.out)
+  assertThat(output.toString().trim()).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
+  System.setOut(System.out)
 }
 ```
 
@@ -891,18 +891,18 @@ Confirms balance statement with the passbook file being updated when a file is p
 ```kotlin
 @Test
 fun testWithdraw_withPassbook_updatesPassbook() {
-    val passbookFile = File("passbook.pdf")
-    passbookFile.createNewFile()
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val passbookFile = File("passbook.pdf")
+  passbookFile.createNewFile()
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0, file = passbookFile)
+  account.withdraw("user", "password", 200.0, file = passbookFile)
 
-    // Read the passbook file and check its contents
-    val fileContents = passbookFile.readText()
-    assertThat(fileContents).contains("Withdrew 200.0. New balance is 800.0")
+  // Read the passbook file and check its contents
+  val fileContents = passbookFile.readText()
+  assertThat(fileContents).contains("Withdrew 200.0. New balance is 800.0")
 
-    System.setOut(System.out)
+  System.setOut(System.out)
 }
 ```
 
@@ -913,13 +913,13 @@ Validates that the correct message about the withdrawal is logged.
 ```kotlin
 @Test
 fun testWithdraw_withSufficientBalance_logsCorrectMessage() {
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0)
+  account.withdraw("user", "password", 200.0)
 
-    assertThat(output.toString().trim()).contains("New balance is 800.0")
-    System.setOut(System.out)
+  assertThat(output.toString().trim()).contains("New balance is 800.0")
+  System.setOut(System.out)
 }
 ```
 
@@ -930,8 +930,8 @@ Ensures that the balance is updated correctly after a withdrawal.
 ```kotlin
 @Test
 fun testWithdraw_withSufficientBalance_updatesBalanceCorrectly() {
-    account.withdraw("user", "password", 200.0)
-    assertThat(account.balance).isEqualTo(800.0)
+  account.withdraw("user", "password", 200.0)
+  assertThat(account.balance).isEqualTo(800.0)
 }
 ```
 
@@ -948,7 +948,7 @@ Helper functions are crucial for avoiding repetitive code, especially for pre-se
 ```kotlin
 // Helper function to initialize a BankAccount with default data
 fun createDefaultBankAccount(): BankAccount {
-    return BankAccount(1000.0, "user", "password")
+  return BankAccount(1000.0, "user", "password")
 }
 ```
 
@@ -963,23 +963,23 @@ Using `@Before` and `@After` annotations ensures that common setup and cleanup t
 ```kotlin
 class BankAccountTests {
 
-    private lateinit var account: BankAccount
+  private lateinit var account: BankAccount
 
-    @Before
-    fun setUp() {
-        // Initialize a BankAccount instance before each test
-        account = createDefaultBankAccount()
-    }
+  @Before
+  fun setUp() {
+    // Initialize a BankAccount instance before each test
+    account = createDefaultBankAccount()
+  }
 
-    @After
-    fun tearDown() {
-        // Clean up any resources or data after each test
+  @After
+  fun tearDown() {
+    // Clean up any resources or data after each test
     
-        // Restore the original system output stream after test
-        System.setOut(System.out)
-    }
+    // Restore the original system output stream after test
+    System.setOut(System.out)
+  }
 
-    // Test cases here
+  // Test cases here
 }
 ```
 
@@ -990,60 +990,60 @@ Naming test functions descriptively helps in identifying the purpose and scope o
 ```kotlin
 @Test
 fun testWithdraw_withValidData_updatesBalance() {
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0)
+  account.withdraw("user", "password", 200.0)
 
-    // Check that the withdrawal output is correct and no exceptions are thrown
-    assertThat(output.toString().trim()).contains("Withdrew 200.0. New balance is 800.0")
-    System.setOut(System.out)
+  // Check that the withdrawal output is correct and no exceptions are thrown
+  assertThat(output.toString().trim()).contains("Withdrew 200.0. New balance is 800.0")
+  System.setOut(System.out)
 }
 
 @Test
 fun testWithdraw_withNoFile_producesNoFileProcessingOutput() {
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0)
+  account.withdraw("user", "password", 200.0)
 
-    // Ensure no file processing message is output when no file is provided
-    assertThat(output.toString().trim()).doesNotContain("Processing file")
-    System.setOut(System.out)
+  // Ensure no file processing message is output when no file is provided
+  assertThat(output.toString().trim()).doesNotContain("Processing file")
+  System.setOut(System.out)
 }
 
 @Test
 fun testWithdraw_withInvalidFileFormat_throwsException() {
-    val invalidFile = File("invalidFile.txt")
+  val invalidFile = File("invalidFile.txt")
 
-    // Verify that an invalid file format results in an appropriate exception
-    val exception = assertThrows<IllegalArgumentException> {
-        account.withdraw("user", "password", 200.0, file = invalidFile)
-    }
-    assertThat(exception.message).contains("Invalid file format")
+  // Verify that an invalid file format results in an appropriate exception
+  val exception = assertThrows<IllegalArgumentException> {
+    account.withdraw("user", "password", 200.0, file = invalidFile)
+  }
+  assertThat(exception.message).contains("Invalid file format")
 }
 
 @Test
 fun testWithdraw_withUnavailableFile_throwsException() {
-    val unavailableFile = File("nonExistentFile.pdf")
+  val unavailableFile = File("nonExistentFile.pdf")
 
-    // Verify that attempting to use a non-existent file results in an exception
-    val exception = assertThrows<IllegalArgumentException> {
-        account.withdraw("user", "password", 200.0, file = unavailableFile)
-    }
-    assertThat(exception.message).contains("File not found")
+  // Verify that attempting to use a non-existent file results in an exception
+  val exception = assertThrows<IllegalArgumentException> {
+    account.withdraw("user", "password", 200.0, file = unavailableFile)
+  }
+  assertThat(exception.message).contains("File not found")
 }
 
 @Test
 fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0)
+  account.withdraw("user", "password", 200.0)
 
-    // Ensure that no receipt is printed when the default receipt flag is used
-    assertThat(output.toString().trim()).doesNotContain("Receipt:")
-    System.setOut(System.out)
+  // Ensure that no receipt is printed when the default receipt flag is used
+  assertThat(output.toString().trim()).doesNotContain("Receipt:")
+  System.setOut(System.out)
 }
 ```
 
@@ -1068,16 +1068,16 @@ Consider that our test suite covers the code as follows:
 ```kotlin
 @Test
 fun testWithdraw_withValidCredentials_printsWithdrawMessage() {
-    val account = BankAccount(1000.0, "user", "password")
-    val file = File("file.pdf")
+  val account = BankAccount(1000.0, "user", "password")
+  val file = File("file.pdf")
 
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    account.withdraw("user", "password", 200.0, file = file)
+  account.withdraw("user", "password", 200.0, file = file)
 
-    assertThat(output.toString().trim()).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
-    System.setOut(System.out)
+  assertThat(output.toString().trim()).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
+  System.setOut(System.out)
 }
 ```
 
@@ -1109,7 +1109,7 @@ BankAccount.kt
 
 ```kotlin
 private fun printReceipt(amount: Double) {
-    println("Receipt: Withdrew $amount. Current balance: $balance")
+  println("Receipt: Withdrew $amount. Current balance: $balance")
 }
 ```
 
@@ -1129,23 +1129,23 @@ Next, trace the uncovered line back to where it is called in the code. This help
 
 ```kotlin
 fun withdraw(
-    requestedUsername: String,
-    requestedPassword: String,
-    amount: Double,
-    needReceipt: Boolean = false, // Defaults to false
-    file: File? = null
+  requestedUsername: String,
+  requestedPassword: String,
+  amount: Double,
+  needReceipt: Boolean = false, // Defaults to false
+  file: File? = null
 ) {
-    // Other code here
+  // Other code here
 
-    if (needReceipt) {                               --------------------.         
-        printReceipt(amount)                                             :
-    }                                                                    :
+  if (needReceipt) {                                 --------------------.         
+    printReceipt(amount)                                                 :
+  }                                                                      :
 }                                                                        :
                                                                          :
 ...                                                                      :
                                                       < -----------------`
 private fun printReceipt(amount: Double) {           
-    println("Receipt: Withdrew $amount. Current balance: $balance")
+  println("Receipt: Withdrew $amount. Current balance: $balance")
 }
 ```
 
@@ -1155,7 +1155,7 @@ Identify the condition that controls whether the line of code is executed. Here 
 
 ```kotlin
 if (needReceipt) {
-    printReceipt(amount)
+  printReceipt(amount)
 }
 ```
 
@@ -1179,16 +1179,16 @@ Next, trace where this conditional value is set in the method. This helps to ide
 
 ```kotlin
 fun withdraw(
-    requestedUsername: String,
-    requestedPassword: String,
-    amount: Double,
-    needReceipt: Boolean = false, // Defaults to false   ---------.
-    file: File? = null                                            :
+  requestedUsername: String,
+  requestedPassword: String,
+  amount: Double,
+  needReceipt: Boolean = false, // Defaults to false     ---------.
+  file: File? = null                                              :
 ) {                                                               :
                                                                   :  
-    if (needReceipt) {                    <-----------------------`
-        printReceipt(amount)
-    }
+  if (needReceipt) {                      <-----------------------`
+    printReceipt(amount)
+  }
 }
 ```
 
@@ -1213,11 +1213,11 @@ It can be seen that the **needReceipt** value is passed as a parameter while hav
 ```kotlin
 @Test
 fun testWithdraw_withValidCredentials_printsWithdrawMessage() {
-    ...
+  ...
 
-    account.withdraw("user", "password", 200.0, file = file)
+  account.withdraw("user", "password", 200.0, file = file)
 
-    ...
+  ...
 }
 ```
 
@@ -1229,11 +1229,11 @@ Identify the method or function that influences the needReceipt parameter and tr
 
 ```kotlin
 fun withdraw(
-    requestedUsername: String,
-    requestedPassword: String,
-    amount: Double,
-    needReceipt: Boolean = false, // Defaults to false   
-    file: File? = null                                          
+  requestedUsername: String,
+  requestedPassword: String,
+  amount: Double,
+  needReceipt: Boolean = false, // Defaults to false   
+  file: File? = null                                          
 ) {  }
 ```
 
@@ -1266,15 +1266,15 @@ Test:
 ```kotlin
 @Test
 fun testWithdraw_withReceipt_printsReceipt() {
-    val output = ByteArrayOutputStream()
-    System.setOut(PrintStream(output))
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
 
-    // Call withdraw with needReceipt set to true
-    account.withdraw("user", "password", 200.0, needReceipt = true)
+  // Call withdraw with needReceipt set to true
+  account.withdraw("user", "password", 200.0, needReceipt = true)
 
-    // Verify that receipt was printed
-    assertThat(output.toString().trim()).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
-    System.setOut(System.out)
+  // Verify that receipt was printed
+  assertThat(output.toString().trim()).contains("Receipt: Withdrew 200.0. Current balance: 800.0")
+  System.setOut(System.out)
 }
 ```
 
