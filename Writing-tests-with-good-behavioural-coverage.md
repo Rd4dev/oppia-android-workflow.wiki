@@ -8,7 +8,7 @@
   - [Focusing on Specific Test Cases](#3-focusing-on-specific-test-cases)
   - [Covering Different Scenarios](#4-covering-different-scenarios)
   - [Covering All Branches, Paths, and Conditions](#5-covering-all-branches-paths-and-conditions)
-  - [Exception and Error Handling](#6-exception-and-error-handling)
+  - [Exception and Error Handling](#6-exception-handling)
 - [Structuring Test Functionalities](#structuring-test-functionalities)
   - [When and How to Divide Responsibilities](#1-when-and-how-to-divide-responsibilities)
   - [When Not to Divide Responsibilities](#2-when-not-to-divide-responsibilities)
