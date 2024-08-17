@@ -86,6 +86,29 @@ To ensure behavioral coverage, the test needs to verify various conditions:
 
 While line coverage might reach 100% with a single test, it doesn’t ensure that all scenarios are tested. Behavioral coverage ensures quality by validating all possible scenarios and edge cases, which is more important for reliable software.
 
+**Evaluation and Enhancement Flow:**
+
+```sh
+
+                         +-------------------+
+                         | Coverage Analysis |
+                         +-------------------+
+                                   ↓
++---------------------------+              +--------------------------------+
+|    100% Line Coverage     |              |    Less Than 100% Coverage     |
+|  Does not guarantee full  |              |    Guarantees at least one     |
+|   behavioural coverage    |              | important behaviour is missing |
++---------------------------+              +--------------------------------+
+                                                     
+              ↓                                            ↓
++------------------------------+           +---------------------------------+
+| Add tests for lines that     |           | Find uncovered lines and add    |
+| misses behavioural coverages |   <---    | tests that cover all behaviours |
+| even if stated as covered    |           | and not just line coverages     |
++------------------------------+           +---------------------------------+
+
+```
+
 **Coverage and Behaviour:**
 
 - 100% Line Coverage: Does not guarantee that all critical behaviors and edge cases are tested. It merely shows that each line of code has been executed.
