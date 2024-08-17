@@ -10,11 +10,11 @@
   - [Covering All Branches, Paths, and Conditions](#5-covering-all-branches-paths-and-conditions)
   - [Exception and Error Handling](#6-exception-and-error-handling)
   - [Absence of Unwanted Output](#7-absence-of-unwanted-output)
+- [Testing Public API](#testing-public-api)
 - [Structuring Test Functionalities](#structuring-test-functionalities)
   - [When and How to Divide Responsibilities](#1-when-and-how-to-divide-responsibilities)
   - [When Not to Divide Responsibilities](#2-when-not-to-divide-responsibilities)
   - [Importance of Descriptive Test Names](#3-importance-of-descriptive-test-names)
-- [Guidelines for Testing Public API](#guidelines-for-testing-public-api)
 - [How to Map a Line of Code to Its Corresponding Behaviors?](#how-to-map-a-line-of-code-to-its-corresponding-behaviors)
 
 # What is Behavioral Coverage?
@@ -727,7 +727,9 @@ class Pizza {
 }
 ```
 
-**Test 1:** Ensure No Cheese Message When **addCheese** is **false**
+**Test:** 
+
+Ensure No Cheese Message When **addCheese** is **false**
 
 ```kotlin
 @Test
@@ -746,7 +748,9 @@ fun testOrderPizza_withNoCheese_doesNotPrintCheeseMessage() {
 }
 ```
 
-**Test 2:** Ensure No Takeaway Message When **takeaway** is **false**
+**Test:** 
+
+Ensure No Takeaway Message When **takeaway** is **false**
 
 ```kotlin
 @Test
@@ -767,7 +771,7 @@ fun testOrderPizza_withNoTakeaway_doesNotPrintTakeawayMessage() {
 
 These tests confirm that the class behaves as expected without producing unnecessary outputs.
 
-# Guidelines for Testing Public API
+# Testing Public API
 
 A public API (Application Programming Interface) refers to the set of methods, properties, and functionalities exposed by a class or module for use by external code. It defines how other parts of a system or external systems can interact with the functionality provided by that class or module.
 
@@ -830,6 +834,13 @@ class BankAccount(
 The **`withdraw`** method serves as the single public entry point for withdrawing money from the account. It handles user validation, amount checking, optional file upload and printing of the receipt. By keeping the internal methods private, the class ensures that the operations are performed in a controlled manner while hiding the complexity of these operations from the user.
 
 ## How to Write Tests for Public API
+
+```sh
++---------+    +---------------+    +-----------+    +--------+
+| Analyze | -> | Map Behaviors | -> | Add Tests | -> | Refine |
++---------+    +---------------+    +-----------+    +--------+
+
+```
 
 ### 1. Analyze the Public API
 
