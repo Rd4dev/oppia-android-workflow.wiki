@@ -168,7 +168,7 @@ Consider a function that manages a food order process. This function does the fo
 
 1. Lists the food items.
 2. Calculates the total price.
-3. Display the order.
+3. Displays the order.
 4. Checks if the payment has been made and provides the corresponding message.
 
 ```kotlin
@@ -211,7 +211,7 @@ fun testProcessOrder_allSteps_returnsCorrectMessage() {
 **Difficulties in Testing All Aspects Together:**
 
 - Complex Failure Diagnosis: If this test fails, you need to diagnose whether the issue lies in listing items, calculating the total, displaying the order, or payment status.
-- Less Focused: It does not target individual aspects of the function, making it harder to identify which specific action failed.
+- Less Focused: It does not target individual aspects of the function, making it harder to identify which specific action failed for cases when the test overall is failing.
 
 ### Testing Specific Aspects
 
@@ -413,7 +413,7 @@ Errors are more severe issues indicating fundamental problems with the program's
 
 This allows to manage situations where the application may not continue running properly, ensuring the program does not enter an unstable state.
 
-For instance, 
+For instance,
 
 ```kotlin
 fun simulateError() {
@@ -840,7 +840,7 @@ fun testWithdraw_withoutNeedReceipt_noReceiptPrinted() {
 
 These tests check if the receipt value is correctly processed. They ensure that receipts are printed when requested and not printed otherwise.
 
-### 6. Testing Validity of File 
+### 6. Testing Validity of File
 
 Testing how an API handles file inputs is crucial because:
 
@@ -984,7 +984,7 @@ fun testWithdraw_withReceipt_generatesReceipt() {
 
 **c. To verify with passbook details:**
 
-Confirms balance statement with the passbook file being updated when a file is provided. 
+Confirms balance statement with the passbook file being updated when a file is provided.
 
 ```kotlin
 @Test
@@ -1175,7 +1175,7 @@ fun createDiscount(): Triple<Boolean, String, YearQuarter> {
 }
 
 @Test
-fun testDiscountedBill_withHelper() {
+fun testDiscountedBill_withCreateDiscountHelper_returnsDiscountedBill() {
   val restaurant = createRestaurantWithMenu()
   val discountDetails = createDiscount()
 
@@ -1186,12 +1186,12 @@ fun testDiscountedBill_withHelper() {
 }
 ```
 
-**The Drawbacks of This Approach** 
+**The Drawbacks of This Approach**
 - Hidden Logic: The helper function `createDiscount()` hides critical logic affecting the test outcome. This makes the test harder to understand and debug.
 - Complexity: The helper function handles multiple scenarios, which should be tested separately. This introduces complexity and reduces clarity.
 - Clarity: Hidden logic in a helper function makes the test less transparent and harder to interpret, compromising its readability.
 
-**Approach to write test with clarity:** 
+**Approach to write test with clarity:**
 
 In test code, being explicit often trumps being concise. This means defining the necessary conditions and actions directly within the test case, so the test's intent is immediately clear to anyone reading it.
 
@@ -1211,7 +1211,7 @@ fun testDiscountedBill_withAppliedDicount_returnsDiscountedBill() {
   assertThat((outputStream.toString().trim()).contains("Total bill after discount: 4.5")
 }
 ```
- 
+
 Laying out the logic and conditions directly within the test makes it independent of external functions or files, which makes the test easier to understand, maintain, and debug.
 
 Unlike production code, where duplication is often avoided, in test code, it’s sometimes better to duplicate code if it leads to clearer, more understandable tests. This ensures that the behavior being tested is directly represented in the test case.
@@ -1300,7 +1300,7 @@ You can utilize the Oppia Android code coverage tool to assess the coverage for 
 
 ![image](https://github.com/user-attachments/assets/53bde5dd-3f96-4454-8ed8-159fb090f20e)
 
-Analyzing the report reveals that the line, 
+Analyzing the report reveals that the line,
 
 ```kotlin
 println("Receipt: Withdrew $amount. Current balance: $balance")
@@ -1419,7 +1419,7 @@ graph TD
     style G fill:#cfc,stroke:#333,stroke-width:1px
 ```
 
-It can be seen that the **needReceipt** value is passed as a parameter while having a **default value** of **false**. Since the value was **never set to true** in our test case, 
+It can be seen that the **needReceipt** value is passed as a parameter while having a **default value** of **false**. Since the value was **never set to true** in our test case,
 
 ```kotlin
 @Test
@@ -1444,7 +1444,7 @@ fun withdraw(
   requestedPassword: String,
   amount: Double,
   needReceipt: Boolean = false, // Defaults to false   
-  file: File? = null                                          
+  file: File? = null
 ) {  }
 ```
 
