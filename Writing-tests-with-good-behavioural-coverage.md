@@ -1085,9 +1085,9 @@ enum class YearQuarter {
 
 It's important to understand how to segment or split functionalities in your tests to maintain clarity and avoid confusion. Knowing when to use helper functions and @Before/@After annotations effectively, and when to keep logic within the test cases themselves, ensures that your tests are both clear and maintainable. Let’s explore these concepts with a Restaurant Ordering System example.
 
-## When and How to Divide Responsibilities
+## 1. When and How to Divide Responsibilities
 
-### 1. Helper Functions
+### a. Helper Functions
 
 Helper Functions are valuable for reducing redundancy in tests. They encapsulate **non-behavioral tasks**, ensuring that the focus remains on testing the core logic.
 
@@ -1122,7 +1122,7 @@ fun testPlaceOrder_withValidItems_displaysCorrectTotalBill() {
 }
 ```
 
-### 2. `@Before` and `@After` Annotations
+### b. `@Before` and `@After` Annotations
 
 `@Before` and `@After` Annotations help in managing setup and teardown tasks, ensuring consistency and reducing redundancy in test cases.
 
@@ -1155,7 +1155,7 @@ class RestaurantTests {
 
 Use `@Before` and `@After` for tasks that need to be performed before and after every test case, such as setting up streams, initializing objects, or restoring states. These tasks should not contain logic that is part of the actual test behavior.
 
-## When Not to Divide Responsibilities
+## 2. When Not to Divide Responsibilities
 
 ### Prioritizing Clarity Over Conciseness in Tests
 
@@ -1217,60 +1217,51 @@ Unlike production code, where duplication is often avoided, in test code, it’s
 
 Naming test functions descriptively helps in identifying the purpose and scope of each test. Use names that reflect the specific behavior being tested.
 
+Oppia Android follows a naming convention where the test names should read like a sentence, and be consistent with other nearby test names to facilitate easily coming up with new tests. Consider using a format similar to the following for naming test functions:
+
+```
+testAction_withOneCondition_withSecondCondition_hasExpectedOutcome
+```
+
 ```kotlin
 @Test
 fun testPlaceOrder_withValidItems_orderPlacedSuccessfully() {
-  // Logic: Order should be placed with given items
+  // Test Logic: Order should be placed with given items
 }
 
 @Test
 fun testPlaceOrder_withEmptyItems_orderNotPlaced() {
-  // Logic: Handle empty order gracefully
+  // Test Logic: Handle empty order gracefully
 }
 
 @Test
 fun testCalculateBill_withValidItems_correctBillCalculated() {
-  // Logic: Calculate correct bill for ordered items
-}
-
-@Test
-fun testCalculateBill_withNoItems_zeroBillCalculated() {
-  // Logic: Bill should be zero for no items
+  // Test Logic: Calculate correct bill for ordered items
 }
 
 @Test
 fun testApplyDiscount_withMemberAndValidCode_discountApplied() {
-  // Logic: Apply 10% discount for valid code and membership
+  // Test Logic: Apply 10% discount for valid code and membership
 }
 
 @Test
 fun testApplyDiscount_withNonMemberAndValidCode_noDiscountApplied() {
-  // Logic: No discount applied for non-member
-}
-
-@Test
-fun testApplyDiscount_withMemberAndInvalidCode_noDiscountApplied() {
-  // Logic: Handle invalid discount code
+  // Test Logic: No discount applied for non-member
 }
 
 @Test
 fun testApplyDiscount_withMemberAndQuarter2_discountApplied() {
-  // Logic: Apply discount for valid code in Quarter 2
-}
-
-@Test
-fun testApplyDiscount_withMemberAndQuarter3_discountNotApplied() {
-  // Logic: No discount applied in Quarter 3
+  // Test Logic: Apply discount for valid code in Quarter 2
 }
 ```
 
-**Importance of Specific Naming and Conditions:**
+### Benefits of Descriptive Naming Conventions
 
-- Clarity: Specific names and conditions make tests easier to understand and manage.
-- Focus: Helps pinpoint exact scenarios being tested, improving test coverage.
-- Debugging: Clear names and conditions aid in quickly identifying the cause of failures.
-- Documentation: Serves as self-documentation, providing insight into test purpose and scope.
-- Maintenance: Simplifies updates and modifications by clearly defining what each test covers.
+- **Clarity:** Specific names and conditions make tests easier to understand and manage.
+- **Focus:** Helps pinpoint exact scenarios being tested, improving test coverage.
+- **Debugging:** Clear names and conditions aid in quickly identifying the cause of failures.
+- **Documentation:** Serves as self-documentation, providing insight into test purpose and scope.
+- **Maintenance:** Simplifies updates and modifications by clearly defining what each test covers.
 
 # How to Map a Line of Code to Its Corresponding Behaviors
 
