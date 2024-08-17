@@ -9,6 +9,7 @@
   - [Covering Different Scenarios](#4-covering-different-scenarios)
   - [Covering All Branches, Paths, and Conditions](#5-covering-all-branches-paths-and-conditions)
   - [Exception and Error Handling](#6-exception-and-error-handling)
+  - [Absence of Unwanted Output](#7-absence-of-unwanted-output)
 - [Structuring Test Functionalities](#structuring-test-functionalities)
   - [When and How to Divide Responsibilities](#1-when-and-how-to-divide-responsibilities)
   - [When Not to Divide Responsibilities](#2-when-not-to-divide-responsibilities)
@@ -699,6 +700,73 @@ fun testCalculateDiscount_forNegativeDiscount_throwsIllegalArgumentException() {
 }
 ```
 
+## 7. Absence of Unwanted Output
+
+In addition to validating correct handling of valid and invalid files, it's also important to ensure that unwanted output or behavior does not occur.
+
+Let's use a simple `Pizza` class with an `orderPizza` function that has optional parameters like **addCheese** and **takeaway**. The idea is to test that when these options are set to **false**, no corresponding messages are printed.
+
+**Functionality:**
+
+```kotlin
+class Pizza {
+  fun orderPizza(addCheese: Boolean = false, takeaway: Boolean = false): String {
+    var orderDetails = "Ordered a pizza"
+        
+    if (addCheese) {
+      orderDetails += " with extra cheese"
+    }
+        
+    if (takeaway) {
+      orderDetails += " for takeaway"
+    }
+
+    println(orderDetails)
+    return orderDetails
+  }
+}
+```
+
+**Test 1:** Ensure No Cheese Message When **addCheese** is **false**
+
+```kotlin
+@Test
+fun testOrderPizza_withNoCheese_doesNotPrintCheeseMessage() {
+  val pizza = Pizza()
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
+
+  // Order pizza without cheese, default value is false
+  pizza.orderPizza(addCheese = false)
+
+  // Verify that "with extra cheese" is not printed
+  assertThat(output.toString().trim()).doesNotContain("with extra cheese")
+
+  System.setOut(System.out)
+}
+```
+
+**Test 2:** Ensure No Takeaway Message When **takeaway** is **false**
+
+```kotlin
+@Test
+fun testOrderPizza_withNoTakeaway_doesNotPrintTakeawayMessage() {
+  val pizza = Pizza()
+  val output = ByteArrayOutputStream()
+  System.setOut(PrintStream(output))
+
+  // Order pizza without takeaway, default value is false
+  pizza.orderPizza(takeaway = false)
+
+  // Verify that "with extra cheese" is not printed
+  assertThat(output.toString().trim()).doesNotContain("for takeaway")
+
+  System.setOut(System.out)
+}
+```
+
+These tests confirm that the class behaves as expected without producing unnecessary outputs.
+
 # Guidelines for Testing Public API
 
 A public API (Application Programming Interface) refers to the set of methods, properties, and functionalities exposed by a class or module for use by external code. It defines how other parts of a system or external systems can interact with the functionality provided by that class or module.
@@ -896,52 +964,7 @@ Goal: Ensure all scenarios are covered and tests are effective.
 
 By systematically analyzing the public API, mapping expected behaviors to test cases, and writing tests based on these mappings, you can ensure comprehensive and effective testing. This structured approach helps in covering all scenarios and provides clarity on how to test the API thoroughly.
 
-## Key Considerations for Testing Public API
-
-### Testing Absence of Unwanted Output
-
-In addition to validating correct handling of valid and invalid files, it's also important to ensure that unwanted output or behavior does not occur.
-
-**Test:**
-
-a. Ensure No Processing Message for Missing File
-
-```kotlin
-@Test
-fun testWithdraw_withNoFile_producesNoFileProcessingOutput() {
-  val account = BankAccount(1000.0, "user", "password")
-
-  val output = ByteArrayOutputStream()
-  System.setOut(PrintStream(output))
-
-  account.withdraw("user", "password", 200.0) // No file provided
-
-  assertThat(output.toString().trim()).doesNotContain("Processing file")
-  System.setOut(System.out)
-}
-```
-
-This test ensures that no unwanted methods, such as file processing, are called when the file parameter is not provided, thereby verifying that the API behaves as expected without unnecessary actions.
-
-b. Ensure No Receipt Message for Default Value
-
-```kotlin
-@Test
-fun testWithdraw_withDefaultReceipt_noReceiptPrinted() {
-  val account = BankAccount(1000.0, "user", "password")
-  val output = ByteArrayOutputStream()
-  System.setOut(PrintStream(output))
-
-  account.withdraw("user", "password", 200.0) // Using default receipt flag (false)
-
-  assertThat(output.toString().trim()).doesNotContain("Receipt:")
-  System.setOut(System.out)
-}
-```
-
-This test verifies that no receipt message is output when the default receipt flag is in use, ensuring that the API respects the default behavior and does not produce unintended output.
-
-### Testing a Single Outcome in Multiple Ways
+## Testing a Single Outcome in Multiple Ways
 
 When testing a single outcome like a successful withdrawal, you can use multiple approaches to verify the if the balance is updated correctly. Here are different ways to ensure the single outcome of withdrawal was processed correctly, each following a distinct approach.
 
