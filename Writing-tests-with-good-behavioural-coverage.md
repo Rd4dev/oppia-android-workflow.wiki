@@ -86,6 +86,22 @@ To ensure behavioral coverage, the test needs to verify various conditions:
 
 While line coverage might reach 100% with a single test, it doesn’t ensure that all scenarios are tested. Behavioral coverage ensures quality by validating all possible scenarios and edge cases, which is more important for reliable software.
 
+**Coverage and Behaviour:**
+
+- 100% Line Coverage: Does not guarantee that all critical behaviors and edge cases are tested. It merely shows that each line of code has been executed.
+- Less Than 100% Coverage: Guarantees that some part of the code is not covered by tests, which likely means that at least one important behavior or edge case is missing from the tests.
+
+**Line Coverage as a Starting Point:**
+
+- Use line coverage metrics as a starting point to identify which parts of the code have not been tested.
+- Analyze these uncovered lines to determine which behaviors are associated with them. While line coverage helps locate untested code, it is crucial to ensure that all significant behaviors are tested, especially for volatile or complex scenarios.
+
+**Improving Coverage:**
+
+- Testing a specific line of code is useful, but it’s equally important to check for other missing behaviors or edge cases even if a line is stated as covered with coverage analysis. 
+- If a line of code is covered but does not account for all potential scenarios, add tests to cover those additional important behaviors.
+- Ensure that tests are comprehensive by addressing various scenarios, including edge cases and error conditions, which might not be immediately obvious from line coverage alone.
+
 For more details on testing methodologies specific to Oppia Android, please refer to the [Oppia Android Testing](https://github.com/oppia/oppia-android/wiki/Oppia-Android-Testing).
 
 # Writing Effective Tests
