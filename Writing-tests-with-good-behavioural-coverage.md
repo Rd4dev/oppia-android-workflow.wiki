@@ -401,47 +401,11 @@ fun testEvaluateAccess_forminorNonMember_deniesAccess() {
 
 Testing all branches and conditions ensures that your function can handle all possible scenarios, making it more reliable and easier to maintain.
 
-## 6. Exception and Error Handling
+## 6. Exception Handling
 
-**Exception Handling:**
+### Exceptions
 
-Exceptions are unexpected conditions or events that disrupt the normal flow of a program. They handle situations not part of the regular program flow, like invalid user input or file operation issues.
-
-Examples:
-- `NullPointerException` (accessing a null reference)
-- `IllegalArgumentException` (invalid function argument)
-- `IOException` (I/O operation failure)
-
-This allows to catch and handle issues, allowing the program to continue running or fail in a controlled manner.
-
-For instance, to handle division by zero error.
-
-```kotlin
-fun divide(a: Int, b: Int): Int {
-  if (b == 0) throw ArithmeticException("Division by zero")
-  return a / b
-}
-```
-
-**Error Handling:**
-
-Errors are more severe issues indicating fundamental problems with the program's environment or state, often beyond the program's control. In Java/Kotlin, these are represented by classes extending Error, like `OutOfMemoryError` or `StackOverflowError`.
-
-This allows to manage situations where the application may not continue running properly, ensuring the program does not enter an unstable state.
-
-For instance,
-
-```kotlin
-fun simulateError() {
-  val arr = IntArray(Int.MAX_VALUE) // May cause OutOfMemoryError
-}
-```
-
-### Testing Exceptions
-
-Ensure that the code handles invalid or unexpected inputs gracefully and verify that appropriate errors or exceptions are triggered.
-
-**Functionality:**
+Exceptions are unexpected events or errors that occur during the execution of a program, disrupting the normal flow of instructions. These are typically conditions that a program cannot anticipate or recover from easily, such as a division by zero, accessing an invalid index in an array, or trying to open a file that doesn’t exist. When an exception occurs, the program may terminate abruptly unless the exception is properly handled.
 
 ```kotlin
 fun divideNumbers(numerator: Int, denominator: Int): Int {
@@ -450,7 +414,13 @@ fun divideNumbers(numerator: Int, denominator: Int): Int {
 }
 ```
 
-**Test Case:**
+In this example, if the denominator is zero, an `IllegalArgumentException` is thrown. This is a standard way to handle situations where continuing the program as usual doesn’t make sense due to an error in the input.
+
+**Testing Exceptions:**
+
+The primary focus when testing exceptions is ensuring that the correct exception is thrown in the appropriate circumstances and that the program can handle it gracefully.
+
+**Test:**
 
 ```kotlin
 @Test
@@ -461,6 +431,80 @@ fun testDivideNumbers_forZeroDenominator_throwsIllegalArgumentException() {
   assertThat(exception).contains("Denominator cannot be zero")
 }
 ```
+
+This test verifies that the divideNumbers function throws an IllegalArgumentException when the denominator is zero. It also checks that the exception message contains the expected text. Testing exceptions involves confirming that the application correctly identifies and handles these unexpected situations.
+
+### Domain Errors
+
+Domain errors are errors related to the business logic or rules of the application, rather than technical issues like those covered by exceptions. These errors occur when the data or conditions within the domain do not meet the specific rules or constraints defined by the business. Domain errors are expected conditions and are handled within the normal flow of the application, rather than through exceptions.
+
+Let's understand this with a sample snippet from the source **[FractionParser.kt](https://github.com/oppia/oppia-android/blob/develop/utility/src/main/java/org/oppia/android/util/math/FractionParser.kt)**
+
+```kotlin
+fun getSubmitTimeError(text: String): FractionParsingError {
+  if (text.isNullOrBlank()) {
+    return FractionParsingError.EMPTY_INPUT
+  }
+  if (invalidCharsLengthRegex.find(text) != null) {
+    return FractionParsingError.NUMBER_TOO_LONG
+  }
+  if (text.endsWith("/")) {
+    return FractionParsingError.INVALID_FORMAT
+  }
+  val fraction = parseFraction(text)
+  return when {
+    fraction == null -> FractionParsingError.INVALID_FORMAT
+    fraction.denominator == 0 -> FractionParsingError.DIVISION_BY_ZERO
+    else -> FractionParsingError.VALID
+  }
+}
+```
+
+This function checks various conditions on the input string text to determine whether it meets the criteria for a valid fraction. Each condition that fails returns a specific domain error from the FractionParsingError enum. Unlike exceptions, these errors are expected as part of the application's logic and represent specific, recoverable conditions that the application can handle.
+
+**Testing Domain Errors:**
+
+The goal when testing domain errors is to ensure that the application correctly identifies and responds to these errors as part of its normal operation.
+
+**Test samples from [FractionParserTest.kt](https://github.com/oppia/oppia-android/blob/develop/utility/src/test/java/org/oppia/android/util/math/FractionParserTest.kt):**
+
+```kotlin
+@Test
+fun testSubmitTimeError_tenDigitNumber_returnsNumberTooLong() {
+  val error = getSubmitTimeError("0123456789")
+  assertThat(error).isEqualTo(FractionParsingError.NUMBER_TOO_LONG)
+}
+
+@Test
+fun testSubmitTimeError_nonDigits_returnsInvalidFormat() {
+  val error = getSubmitTimeError("jdhfc")
+  assertThat(error).isEqualTo(FractionParsingError.INVALID_FORMAT)
+}
+
+@Test
+fun testSubmitTimeError_divisionByZero_returnsDivisionByZero() {
+  val error = getSubmitTimeError("123/0")
+  assertThat(error).isEqualTo(FractionParsingError.DIVISION_BY_ZERO)
+}
+
+@Test
+fun testSubmitTimeError_ambiguousSpacing_returnsInvalidFormat() {
+  val error = getSubmitTimeError("1 2 3/4")
+  assertThat(error).isEqualTo(FractionParsingError.INVALID_FORMAT)
+}
+```
+
+These tests check various inputs to ensure the getSubmitTimeError function correctly identifies and returns the appropriate FractionParsingError. Each test case focuses on a specific condition that is expected and handled within the domain logic, ensuring the application behaves as intended.
+
+### Handling Exceptions and Domain Errors
+
+- **Nature:** Exceptions are typically unforeseen disruptions in program execution, whereas domain errors are expected results of business logic conditions.
+
+- **Focus:** When testing exceptions, the focus is on ensuring proper handling and recovery from unexpected situations. In contrast, testing domain errors involves verifying that the application correctly identifies and manages these expected conditions.
+
+- **Handling and Recovery:** Exceptions often require special recovery mechanisms, such as try-catch blocks, while domain errors are managed through normal application logic and flow control.
+
+## Key Considerations for Testing Exception / Error Scenarios
 
 Testing exceptions and error handling is vital to ensure that applications behave correctly under error conditions, provide meaningful feedback, and maintain reliability. Without these tests, applications are prone to unpredictable failures, poor user experiences, and potential security issues.
 
