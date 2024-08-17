@@ -10,6 +10,9 @@
   - [Covering All Branches, Paths, and Conditions](#5-covering-all-branches-paths-and-conditions)
   - [Exception and Error Handling](#6-exception-and-error-handling)
 - [Structuring Test Functionalities](#structuring-test-functionalities)
+  - [When and How to Divide Responsibilities](#1-when-and-how-to-divide-responsibilities)
+  - [When Not to Divide Responsibilities](#2-when-not-to-divide-responsibilities)
+  - [Importance of Descriptive Test Names](#3-importance-of-descriptive-test-names)
 - [Guidelines for Testing Public API](#guidelines-for-testing-public-api)
 - [How to Map a Line of Code to Its Corresponding Behaviors?](#how-to-map-a-line-of-code-to-its-corresponding-behaviors)
 
@@ -1083,7 +1086,7 @@ enum class YearQuarter {
 }
 ```
 
-It's important to understand how to segment or split functionalities in your tests to maintain clarity and avoid confusion. Knowing when to use helper functions and @Before/@After annotations effectively, and when to keep logic within the test cases themselves, ensures that your tests are both clear and maintainable. Let’s explore these concepts with a Restaurant Ordering System example.
+It's important to understand how to segment or split functionalities in your tests to maintain clarity and avoid confusion. Knowing when to use helper functions and `@Before` / `@After` annotations effectively, and when to keep logic within the test cases themselves, ensures that your tests are both clear and maintainable. Let’s explore these concepts with a Restaurant Ordering System example.
 
 ## 1. When and How to Divide Responsibilities
 
@@ -1179,7 +1182,7 @@ fun testDiscountedBill_withHelper() {
   restaurant.applyDiscount(discountDetails.first, discountDetails.second, discountDetails.third)
   restaurant.placeOrder(listOf("Burger"))
 
-  assertThat(captureOutput()).contains("Total bill after discount: 4.5")
+  assertThat((outputStream.toString().trim()).contains("Total bill after discount: 4.5")
 }
 ```
 
