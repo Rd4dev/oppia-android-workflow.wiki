@@ -89,24 +89,32 @@ While line coverage might reach 100% with a single test, it doesn’t ensure tha
 
 **Evaluation and Enhancement Flow:**
 
-```sh
+```mermaid
+block-beta
+columns 2 
+  A[["Coverage Analysis"]]:2
+  block:Coverage1
+    B["100% Line Coverage<br>Does not guarantee full<br>behavioural coverage"]
+  end
+  block:Coverage2
+    C["Less Than 100% Coverage<br>Guarantees at least one<br>important behaviour is missing"]
+  end
+  block:Action1
+    D["Add tests for lines that<br>miss behavioural coverages<br>even if stated as covered"]
+  end
+  block:Action2
+    E["Find uncovered lines and add<br>tests that cover all behaviours<br>and not just line coverages"]
+  end
+  space
+  Coverage1 --> D
+  Coverage2 --> E
+  E --> D
 
-                         +-------------------+
-                         | Coverage Analysis |
-                         +-------------------+
-                                   ↓
-+---------------------------+              +--------------------------------+
-|    100% Line Coverage     |              |    Less Than 100% Coverage     |
-|  Does not guarantee full  |              |    Guarantees at least one     |
-|   behavioural coverage    |              | important behaviour is missing |
-+---------------------------+              +--------------------------------+
-                                                     
-              ↓                                            ↓
-+------------------------------+           +---------------------------------+
-| Add tests for lines that     |           | Find uncovered lines and add    |
-| misses behavioural coverages |   <---    | tests that cover all behaviours |
-| even if stated as covered    |           | and not just line coverages     |
-+------------------------------+           +---------------------------------+
+  style A fill:#f3f3f3,stroke:#333,stroke-width:1px
+  style B fill:#e8fcde,stroke:#333,stroke-width:1px
+  style C fill:#ffdad4,stroke:#333,stroke-width:1px
+  style D fill:#d8fac5,stroke:#333,stroke-width:1px
+  style E fill:#e2fcd4,stroke:#333,stroke-width:1px
 
 ```
 
@@ -262,7 +270,7 @@ fun testProcessOrder_allSteps_returnsCorrectMessage() {
 fun testProcessOrder_providedWithList_displaysListOfItems() {
   processOrder(listOf("Pizza", "Burger"), paymentMade = true)
   val output = outContent.toString().trim()
-  assertThat(output, containsString("Order: Pizza, Burger"))
+  assertThat(output).contains("Order: Pizza, Burger")
 }
 ```
 
@@ -273,7 +281,7 @@ fun testProcessOrder_providedWithList_displaysListOfItems() {
 fun testProcessOrder_forListItems_calculatesCorrectTotalPrice() {
   processOrder(listOf("Pizza", "Burger"), paymentMade = true)
   val output = outContent.toString().trim()
-  assertThat(output, containsString("Total: 20.0"))
+  assertThat(output).contains("Total: 20.0")
 }
 ```
 
@@ -284,7 +292,7 @@ fun testProcessOrder_forListItems_calculatesCorrectTotalPrice() {
 fun testProcessOrder_whenPaymentMade_displaysPaymentSuccess() {
   processOrder(listOf("Pizza", "Burger"), paymentMade = true)
   val output = outContent.toString().trim()
-  assertThat(output, containsString("Payment successful"))
+  assertThat(output).contains("Payment successful")
 }
 ```
 
@@ -295,7 +303,7 @@ fun testProcessOrder_whenPaymentMade_displaysPaymentSuccess() {
 fun testProcessOrder_whenNotPaymentMade_displaysPaymentPending() {
   processOrder(listOf("Pizza", "Burger"), paymentMade = false)
   val output = outContent.toString().trim()
-  assertThat(output, containsString("Payment pending"))
+  assertThat(output).contains("Payment pending")
 }
 ```
 
@@ -490,7 +498,7 @@ This function checks various conditions on the input string text to determine wh
 
 The goal when testing domain errors is to ensure that the application correctly identifies and responds to these errors as part of its normal operation.
 
-**Test samples from [FractionParserTest.kt](https://github.com/oppia/oppia-android/blob/develop/utility/src/test/java/org/oppia/android/util/math/FractionParserTest.kt):**
+**Test samples from [FractionParserTest.kt](https://github.com/oppia/oppia-android/blob/f9106d91297abd09b24da25d5485deb8473b0125/utility/src/test/java/org/oppia/android/util/math/FractionParserTest.kt#L19):**
 
 ```kotlin
 @Test
@@ -777,7 +785,7 @@ A public API (Application Programming Interface) refers to the set of methods, p
 
 Public APIs are essential because they provide a way to interact with the functionality of a class or module without exposing its internal workings. They define how external code can use the functionality offered by the class or module, ensuring that interactions are safe and predictable while keeping the internal implementation hidden and secure.
 
-Let's consider the following example for a public API to withdraw money from the BankAccount.
+Let's consider the following example for a public API to withdraw money from a BankAccount.
 
 ```kotlin
 class BankAccount(
@@ -833,12 +841,18 @@ class BankAccount(
 
 The **`withdraw`** method serves as the single public entry point for withdrawing money from the account. It handles user validation, amount checking, optional file upload and printing of the receipt. By keeping the internal methods private, the class ensures that the operations are performed in a controlled manner while hiding the complexity of these operations from the user.
 
-## How to Write Tests for Public API
+## How to Write Tests for a Public API
 
-```sh
-+---------+    +---------------+    +-----------+    +--------+
-| Analyze | -> | Map Behaviors | -> | Add Tests | -> | Refine |
-+---------+    +---------------+    +-----------+    +--------+
+```mermaid
+graph LR
+    A[Analyze] --> B[Map Behaviors]
+    B --> C[Add Tests]
+    C --> D[Refine]
+
+    style A fill:#f5f5f5,stroke:#333,stroke-width:1px
+    style B fill:#f2fced,stroke:#333,stroke-width:1px
+    style C fill:#e8fcde,stroke:#333,stroke-width:1px
+    style D fill:#dcf5d0,stroke:#333,stroke-width:1px
 
 ```
 
@@ -1070,15 +1084,15 @@ These tests cover various aspects of the withdrawal functionality, ensuring that
 
 In testing, it's crucial to ensure that your tests verify implementation code while maintaining clarity and readability. Tests validate the correctness of the code, but it is humans who verify the correctness of the test code itself. Therefore, striking a balance between clarity and conciseness in test writing is essential.
 
-```sh
-+------------+     verify     +--------------+
-|   Tests    |   --------->   |  Source Code |
-+------------+                +--------------+
+```mermaid
+graph LR
+    A[&ensp;&nbsp;Tests&ensp;] -..->|verify| B[Source Code]
+    C[Humans] -..->|verify| D[&emsp;&ensp;Tests&ensp;&emsp;]
 
-+------------+     verify     +--------------+
-|   Human    |   ---------->  |    Tests     |
-+------------+                +--------------+
-
+    style A fill:#e8e8e8,stroke:#333,stroke-width:1px
+    style B fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style C fill:#e8e8e8,stroke:#333,stroke-width:1px
+    style D fill:#e0f7d7,stroke:#333,stroke-width:1px
 ```
 
 Tests should focus on verifying the behavior of the implementation code, while humans should be able to easily understand and verify the correctness of the test code itself.
@@ -1361,8 +1375,8 @@ Flow Diagram
 graph TD
     F[printReceipt] --> G[print - Receipt: Withdrew $400]
 
-    style F fill:#cfc,stroke:#333,stroke-width:1px
-    style G fill:#cfc,stroke:#333,stroke-width:1px
+    style F fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style G fill:#e0f7d7,stroke:#333,stroke-width:1px
 ```
 
 **2. Traceback to the calling point:**
@@ -1409,10 +1423,10 @@ graph TD
     E --> F[printReceipt]
     F --> G[print - Receipt: Withdrew $400]
 
-    style D fill:#cfc,stroke:#333,stroke-width:1px
-    style E fill:#cfc,stroke:#333,stroke-width:1px
-    style F fill:#cfc,stroke:#333,stroke-width:1px
-    style G fill:#cfc,stroke:#333,stroke-width:1px
+    style D fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style E fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style F fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style G fill:#e0f7d7,stroke:#333,stroke-width:1px
 ```
 
 2.2 Determine the Origin of the Conditional Value
@@ -1444,10 +1458,10 @@ graph TD
     F --> G[print - Receipt: Withdrew $400]
 
     style B fill:#FFB6C1,stroke:#333,stroke-width:1px, color:#00
-    style D fill:#cfc,stroke:#333,stroke-width:1px
-    style E fill:#cfc,stroke:#333,stroke-width:1px
-    style F fill:#cfc,stroke:#333,stroke-width:1px
-    style G fill:#cfc,stroke:#333,stroke-width:1px
+    style D fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style E fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style F fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style G fill:#e0f7d7,stroke:#333,stroke-width:1px
 ```
 
 It can be seen that the **needReceipt** value is passed as a parameter while having a **default value** of **false**. Since the value was **never set to true** in our test case,
@@ -1492,11 +1506,11 @@ graph TD
 
     style A fill:#f5f5f5,stroke:#333,stroke-width:1px, color:#000
     style B fill:#ffb6c1,stroke:#333,stroke-width:1px, color:#00
-    style C fill:#cfc,stroke:#333,stroke-width:1px
-    style D fill:#cfc,stroke:#333,stroke-width:1px
-    style E fill:#cfc,stroke:#333,stroke-width:1px
-    style F fill:#cfc,stroke:#333,stroke-width:1px
-    style G fill:#cfc,stroke:#333,stroke-width:1px
+    style C fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style D fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style E fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style F fill:#e0f7d7,stroke:#333,stroke-width:1px
+    style G fill:#e0f7d7,stroke:#333,stroke-width:1px
 ```
 
 **3. Add Test Case to Cover the Line:**
