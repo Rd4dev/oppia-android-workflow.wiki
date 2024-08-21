@@ -42,7 +42,8 @@ fun getName(name: String? = " ") =
 A basic test case for line coverage might look like this:
 
 ```kotlin
-@Test fun testValidName() {
+@Test 
+fun testValidName() {
   // Tests line coverage by hitting the line where name is accessed
   assertThat(getName("Alice")).isEqualTo("Alice") 
 }
@@ -50,38 +51,43 @@ A basic test case for line coverage might look like this:
 
 **Line Coverage Result:** This test covers the line of code but doesn’t test all scenarios.
 
-### Behavioural Coverage Testing
+### Behavioral Coverage Testing
 
 To ensure behavioral coverage, the test needs to verify various conditions:
 
 ```kotlin
-@Test fun testGetName_withDefaultValue_result(getName()) {
+@Test 
+fun testGetName_withDefaultValue_result(getName()) {
   // Default value when no name is provided
   assertThat(getName()).isEqualTo(" ") 
 }
 
-@Test fun testGetName_withNullName_throwsException() {
+@Test 
+fun testGetName_withNullName_throwsException() {
   // Exception for null value
   assertThrows<IllegalArgumentException> { getName(null) } 
 }
 
-@Test fun testGetName_withSpecialCharacters_throwsException() {
+@Test 
+fun testGetName_withSpecialCharacters_throwsException() {
   // Exception for special characters
   assertThrows<IllegalArgumentException> { getName("!@#$%^&*()") } 
 }
 
-@Test fun testGetName_withEmptyName_result(getName("")) {
+@Test 
+fun testGetName_withEmptyName_result(getName("")) {
   // Empty string should use default value
   assertThat(getName("")).isEqualTo(" ")
 }
 
-@Test fun testGetName_withWhitespaceName_result(getName("   ")) {
+@Test 
+fun testGetName_withWhitespaceName_result(getName("   ")) {
   // Whitespace name
   assertThat(getName("   ")).isEqualTo("   ")
 }
 ```
 
-**Behavioural Coverage Result:** These tests ensure that all potential behaviors, including edge cases and exceptions, are covered, providing a more thorough validation.
+**Behavioral Coverage Result:** These tests ensure that all potential behaviors, including edge cases and exceptions, are covered, providing a more thorough validation.
 
 ### Quality > Percentage
 
@@ -94,16 +100,16 @@ block-beta
 columns 2 
   A[["Coverage Analysis"]]:2
   block:Coverage1
-    B["100% Line Coverage<br>Does not guarantee full<br>behavioural coverage"]
+    B["100% Line Coverage<br>Does not guarantee full<br>behavioral coverage"]
   end
   block:Coverage2
-    C["Less Than 100% Coverage<br>Guarantees at least one<br>important behaviour is missing"]
+    C["Less Than 100% Coverage<br>Guarantees at least one<br>important behavior is missing"]
   end
   block:Action1
-    D["Add tests for lines that<br>miss behavioural coverages<br>even if stated as covered"]
+    D["Add tests for lines that<br>miss behavioral coverages<br>even if stated as covered"]
   end
   block:Action2
-    E["Find uncovered lines and add<br>tests that cover all behaviours<br>and not just line coverages"]
+    E["Find uncovered lines and add<br>tests that cover all behaviors<br>and not just line coverages"]
   end
   space
   Coverage1 --> D
@@ -118,7 +124,7 @@ columns 2
 
 ```
 
-**Coverage and Behaviour:**
+**Coverage and Behavior:**
 
 - 100% Line Coverage: Does not guarantee that all critical behaviors and edge cases are tested. It merely shows that each line of code has been executed.
 - Less Than 100% Coverage: Guarantees that some part of the code is not covered by tests, which likely means that at least one important behavior or edge case is missing from the tests.
@@ -468,7 +474,7 @@ This test verifies that the divideNumbers function throws an IllegalArgumentExce
 
 ### Domain Errors
 
-Domain errors are errors related to the business logic or rules of the application, rather than technical issues like those covered by exceptions. These errors occur when the data or conditions within the domain do not meet the specific rules or constraints defined by the business. Domain errors are expected conditions and are handled within the normal flow of the application, rather than through exceptions.
+Domain errors are errors related to the logic or rules of the application, rather than technical issues like those covered by exceptions. These errors occur when the data or conditions within the domain do not meet the specific rules or constraints defined during application design. Domain errors are expected conditions and are handled within the normal flow of the application, rather than through exceptions.
 
 Let's understand this with a sample snippet from the source **[FractionParser.kt](https://github.com/oppia/oppia-android/blob/develop/utility/src/main/java/org/oppia/android/util/math/FractionParser.kt)**
 
@@ -1285,7 +1291,7 @@ Unlike production code, where duplication is often avoided, in test code, it’s
 
 Naming test functions descriptively helps in identifying the purpose and scope of each test. Use names that reflect the specific behavior being tested.
 
-Oppia Android follows a naming convention where the test names should read like a sentence, and be consistent with other nearby test names to facilitate easily coming up with new tests. Consider using a format similar to the following for naming test functions:
+Oppia Android follows a naming convention where the test names should read like a sentence, and be consistent with other nearby test names to facilitate easily coming up with new tests. It's preferred that the following format be used for naming test functions:
 
 ```
 testAction_withOneCondition_withSecondCondition_hasExpectedOutcome
@@ -1318,7 +1324,7 @@ fun testApplyDiscount_withNonMemberAndValidCode_noDiscountApplied() {
 }
 
 @Test
-fun testApplyDiscount_withMemberAndQuarter2_discountApplied() {
+fun testApplyDiscount_withMemberAndValidCode_inQuarter2_discountApplied() {
   // Test Logic: Apply discount for valid code in Quarter 2
 }
 ```
@@ -1357,7 +1363,7 @@ fun testWithdraw_withValidCredentials_printsWithdrawMessage() {
 }
 ```
 
-This validates the code behaviour to function properly with valid inputs.
+This validates the code behavior to function properly with valid inputs.
 
 ### 1. Identify the Line of Code
 
